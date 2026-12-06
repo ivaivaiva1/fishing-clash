@@ -41,6 +41,7 @@ shader_parameter/saturation = 1.50000007125
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lx0f2"]
 shader = ExtResource("23_gkrq6")
+shader_parameter/grayscale_enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w7lom"]
 shader = ExtResource("7_gee14")

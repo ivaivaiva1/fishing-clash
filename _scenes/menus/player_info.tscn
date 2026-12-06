@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cq4o85mwl4g24" path="res://artes joao/player_icon png.png" id="1_62fok"]
 [ext_resource type="Script" uid="uid://bn1xedqdio14w" path="res://Scripts/Menus/player_info.gd" id="1_pb44k"]
 [ext_resource type="FontFile" uid="uid://dctkm18d5afd7" path="res://Fonts/dungeonmode/dungeon-mode.ttf" id="2_pb44k"]
-[ext_resource type="Texture2D" uid="uid://b2f2rmiut0qmt" path="res://artes joao/trophy.png" id="3_e4k1k"]
+[ext_resource type="Texture2D" uid="uid://crxeojxt04yb0" path="res://artes joao/trofeu_tubbi.png" id="4_e4k1k"]
 [ext_resource type="Texture2D" uid="uid://c2qok0ti30xks" path="res://Sprites/UI/press to play.png" id="5_e4k1k"]
 
 [sub_resource type="FontVariation" id="FontVariation_6urtb"]
@@ -64,9 +64,9 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Trophy" type="Sprite2D" parent="active_ui" unique_id=373556107]
-position = Vector2(30.188385, 44.605938)
-scale = Vector2(0.07790516, 0.077905156)
-texture = ExtResource("3_e4k1k")
+position = Vector2(30.188385, 45.000004)
+scale = Vector2(1.528, 1.528)
+texture = ExtResource("4_e4k1k")
 
 [node name="empty_ui" type="Node2D" parent="." unique_id=803360265]
 unique_name_in_owner = true

@@ -1,11 +1,11 @@
 shader_type canvas_item;
 
-uniform sampler2D screen_texture : hint_screen_texture;
+uniform bool grayscale_enabled = true;
 
 void fragment() {
-    vec4 col = texture(screen_texture, SCREEN_UV);
-
-    col.rgb = col.ggg;
-
-    COLOR = col;
+    vec4 c = COLOR;
+    if (grayscale_enabled) {
+        c.rgb = c.ggg;
+    }
+    COLOR = c;
 }

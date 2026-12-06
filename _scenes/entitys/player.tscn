@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bb6ifiejbxjb7"]
 
 [ext_resource type="Script" uid="uid://d1b1fte72co05" path="res://Scripts/player.gd" id="1_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://deetwhllewwc1" path="res://artes joao/barco testeeerr.png" id="3_lr3ee"]
 [ext_resource type="Texture2D" uid="uid://dkcvk4uojtq6w" path="res://artes joao/13-04-2026/barco 2 joao.png" id="3_smehm"]
 [ext_resource type="Script" uid="uid://doo5vo7pdfnxe" path="res://Scripts/Player/skin_handler.gd" id="4_qfm1y"]
 [ext_resource type="PackedScene" uid="uid://b3t4xw41cxb2n" path="res://_scenes/misc/bait.tscn" id="8_smehm"]
@@ -132,6 +133,16 @@ shape = SubResource("RectangleShape2D_tuyoq")
 
 [node name="Sprite" type="Sprite2D" parent="Sprite_Container" unique_id=1452784344]
 unique_name_in_owner = true
+z_index = -60
+z_as_relative = false
+material = SubResource("ShaderMaterial_a8ls1")
+position = Vector2(-0.39568335, -42.09476)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("3_lr3ee")
+
+[node name="Sprite2" type="Sprite2D" parent="Sprite_Container" unique_id=127124267]
+unique_name_in_owner = true
+visible = false
 z_index = -60
 z_as_relative = false
 material = SubResource("ShaderMaterial_a8ls1")
