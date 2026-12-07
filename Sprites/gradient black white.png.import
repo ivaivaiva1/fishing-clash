@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://deetwhllewwc1"
-path="res://.godot/imported/barco testeeerr.png-38e6d6b73e1a524b294b0d901f9a11ea.ctex"
+uid="uid://dpgokqim1kbal"
+path="res://.godot/imported/gradient black white.png-f2cb33014390e23d93df924bc805ba57.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://artes joao/barco testeeerr.png"
-dest_files=["res://.godot/imported/barco testeeerr.png-38e6d6b73e1a524b294b0d901f9a11ea.ctex"]
+source_file="res://Sprites/gradient black white.png"
+dest_files=["res://.godot/imported/gradient black white.png-f2cb33014390e23d93df924bc805ba57.ctex"]
 
 [params]
 

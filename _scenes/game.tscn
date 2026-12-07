@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bb6ifiejbxjb7" path="res://_scenes/entitys/player.tscn" id="2_trtic"]
 [ext_resource type="PackedScene" uid="uid://by4oxgbthjk4u" path="res://_scenes/fish/big_fish.tscn" id="2_yqjtg"]
 [ext_resource type="Script" uid="uid://ddvlq8luidfup" path="res://Scripts/fish_spawner.gd" id="3_lnu2h"]
-[ext_resource type="Texture2D" uid="uid://cpjcbme3mfnnl" path="res://Sprites/mar 1.png" id="4_1kice"]
 [ext_resource type="Shader" uid="uid://dftd0pk6ql231" path="res://Shaders/water_distortion.gdshader" id="7_gee14"]
 [ext_resource type="PackedScene" uid="uid://dy5jp3gig3bp8" path="res://_scenes/fish/gold_fish.tscn" id="7_ir15t"]
 [ext_resource type="Script" uid="uid://8ibfv0m8mvo7" path="res://Scripts/Entitys/spawn_treasure.gd" id="8_w7lom"]
@@ -15,7 +14,10 @@
 [ext_resource type="Script" uid="uid://dnf7xjxrhtet3" path="res://Scripts/Events/cegonha_spawner.gd" id="11_3fbtg"]
 [ext_resource type="Script" uid="uid://vt3ganurqkyu" path="res://Scripts/Player/boat_clone.gd" id="11_ca42v"]
 [ext_resource type="Script" uid="uid://by1ljeh6kvemg" path="res://Scripts/Events/event_starter.gd" id="12_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://8eqegqf0gvmk" path="res://Ceu01.png" id="13_6urtb"]
+[ext_resource type="Texture2D" uid="uid://cqddnnvhn0r5c" path="res://nuvens double.png" id="14_j2pq6"]
 [ext_resource type="Texture2D" uid="uid://5qv7nmcjftw2" path="res://Sprites/mar 2.png" id="15_4suqf"]
+[ext_resource type="Script" uid="uid://cvsnu68h37b16" path="res://_scenes/4_background_clouds.gd" id="15_lkaj3"]
 [ext_resource type="Texture2D" uid="uid://c3w6d0f0471i5" path="res://Sprites/mar 3.png" id="16_orwkc"]
 [ext_resource type="FontFile" uid="uid://jftlu6i4v8kh" path="res://Fonts/madspixel/madspixel.ttf" id="17_1kice"]
 [ext_resource type="Texture2D" uid="uid://cyj8rt37sxm2f" path="res://Sprites/mar5.png" id="17_orwkc"]
@@ -23,9 +25,10 @@
 [ext_resource type="Texture2D" uid="uid://bbhh048s27tqx" path="res://Sprites/mar profundo 1.png" id="19_prxok"]
 [ext_resource type="Script" uid="uid://c0vxvn8t5gu1x" path="res://Scripts/clone_boats.gd" id="21_5newe"]
 [ext_resource type="Shader" uid="uid://biug62tv1oe0q" path="res://Shaders/Post Processing/color_limitation.gdshader" id="21_gkrq6"]
-[ext_resource type="Texture2D" uid="uid://x0glq3m2m7jv" path="res://Sprites/GRAFXKID/Tropics/4 - Background_clouds.png" id="22_aght6"]
 [ext_resource type="Shader" uid="uid://bimqhb28ph5g" path="res://Shaders/Post Processing/emerald_shader.gdshader" id="23_gkrq6"]
+[ext_resource type="Texture2D" uid="uid://b7li6toutie14" path="res://Aqua mar muito legal legal B.png" id="23_j2pq6"]
 [ext_resource type="Texture2D" uid="uid://dkpesntnrp5ug" path="res://Sprites/GRAFXKID/Tropics/3 - Floating_clouds.png" id="23_w7lom"]
+[ext_resource type="Texture2D" uid="uid://dfrnxcdg02msw" path="res://Aqua mar muito legal legal A.png" id="25_j2pq6"]
 [ext_resource type="PackedScene" uid="uid://bcrse5ombb3ow" path="res://_scenes/menus/player_info.tscn" id="27_sntvj"]
 [ext_resource type="Texture2D" uid="uid://btyhn1ur144p6" path="res://Sprites/mar corpo 1.png" id="29_fdh18"]
 [ext_resource type="Texture2D" uid="uid://8mucsh0a1otk" path="res://Sprites/Splash Screen/reimagined-large-light.png" id="30_prxok"]
@@ -41,7 +44,6 @@ shader_parameter/saturation = 1.50000007125
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lx0f2"]
 shader = ExtResource("23_gkrq6")
-shader_parameter/grayscale_enabled = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_w7lom"]
 shader = ExtResource("7_gee14")
@@ -109,14 +111,20 @@ offset_right = 555.2409
 offset_bottom = 114.89375
 color = Color(0.18431373, 0.73333335, 1, 1)
 
-[node name="4BackgroundClouds" type="Sprite2D" parent="Céu" unique_id=536658208]
+[node name="Sky" type="Sprite2D" parent="Céu" unique_id=1985969898]
 z_index = -4080
-position = Vector2(268.49268, 29.161354)
-rotation = -3.1415925
-scale = Vector2(1.8866041, 1.8866038)
-texture = ExtResource("22_aght6")
+position = Vector2(271, 179)
+texture = ExtResource("13_6urtb")
+
+[node name="4BackgroundClouds" type="Sprite2D" parent="Céu" unique_id=536658208]
+visible = false
+z_index = -4080
+position = Vector2(345, -255)
+texture = ExtResource("14_j2pq6")
+script = ExtResource("15_lkaj3")
 
 [node name="3FloatingClouds" type="Sprite2D" parent="Céu" unique_id=1137145952]
+visible = false
 z_index = -1000
 position = Vector2(267.56274, -13.731842)
 scale = Vector2(2.040282, 2.0402818)
@@ -184,11 +192,28 @@ offset_right = 598.2001
 offset_bottom = 563.6592
 color = Color(0.495, 0.61875, 0.99, 0.11764706)
 
-[node name="mar" type="Sprite2D" parent="SHADERS" unique_id=1899638409]
+[node name="Parallax2D2" type="Parallax2D" parent="SHADERS" unique_id=147046596]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-70, 0)
+repeat_times = 2
+
+[node name="mar2" type="Sprite2D" parent="SHADERS/Parallax2D2" unique_id=1506439885]
 z_index = -100
-position = Vector2(275.3258, 286.94034)
-scale = Vector2(0.8896102, 0.6383503)
-texture = ExtResource("4_1kice")
+position = Vector2(324, 328.6)
+scale = Vector2(1, 0.855)
+texture = ExtResource("23_j2pq6")
+
+[node name="Parallax2D" type="Parallax2D" parent="SHADERS" unique_id=1254904288]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(130, 0)
+repeat_times = 2
+
+[node name="mar" type="Sprite2D" parent="SHADERS/Parallax2D" unique_id=1899638409]
+modulate = Color(0.92, 0.92266667, 1, 1)
+z_index = -100
+position = Vector2(326, 334.6)
+scale = Vector2(1, 0.855)
+texture = ExtResource("25_j2pq6")
 
 [node name="mar 2" type="Sprite2D" parent="SHADERS" unique_id=2138885595]
 visible = false
@@ -348,7 +373,7 @@ limit_enabled = false
 
 [node name="shark" parent="." unique_id=2121875249 instance=ExtResource("1_gee14")]
 unique_name_in_owner = true
-position = Vector2(-98.288, 130)
+position = Vector2(-98, 147)
 
 [node name="PLAYERS INFO" type="HBoxContainer" parent="." unique_id=267023238]
 offset_left = 21.459335

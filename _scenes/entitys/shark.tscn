@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://5hhk5hgreilw" path="res://Scripts/default_shark_behaviour.gd" id="1_po4rd"]
 [ext_resource type="Shader" uid="uid://d1yqqtu208nmx" path="res://Shaders/blink.gdshader" id="2_d6m34"]
 [ext_resource type="Texture2D" uid="uid://ci6nr1yv30juf" path="res://Sprites/Fish Sprites/shark.png" id="2_po4rd"]
+[ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_tviky"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m5x1b"]
 shader = ExtResource("2_d6m34")
@@ -249,5 +250,12 @@ position = Vector2(-65, 15.223)
 [node name="mouth-left-bottom" type="Marker2D" parent="." unique_id=371769003]
 unique_name_in_owner = true
 position = Vector2(-65, -15.223)
+
+[node name="sea_zigzag" type="Node2D" parent="." unique_id=974231816]
+script = ExtResource("4_tviky")
+zigzag_distance = 3.0
+zigzag_time = 1.5
+is_horizontal = false
+is_fish = true
 
 [connection signal="area_entered" from="body_area" to="." method="_on_body_area_area_entered"]

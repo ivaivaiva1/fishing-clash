@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://oxc2xlbgd8xw" path="res://Sprites/Fish Sprites/gold_fish.png" id="3_q6l0k"]
 [ext_resource type="Texture2D" uid="uid://dgxpd2sca0c1o" path="res://Sprites/Fish Sprites/gold_fish_shiny2.png" id="3_wqbv3"]
 [ext_resource type="PackedScene" uid="uid://5n5ruuiimy7b" path="res://_scenes/entitys/pingente.tscn" id="5_8783r"]
+[ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="6_kgg0y"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oc0xf"]
 shader = ExtResource("2_ktlce")
@@ -188,5 +189,12 @@ position = Vector2(-14, 3)
 unique_name_in_owner = true
 visible = false
 position = Vector2(3.782792, 6.598893)
+
+[node name="sea_zigzag" type="Node2D" parent="." unique_id=2109485943]
+script = ExtResource("6_kgg0y")
+zigzag_distance = 1.5
+zigzag_time = 0.25
+is_horizontal = false
+is_fish = true
 
 [editable path="Pingente"]
