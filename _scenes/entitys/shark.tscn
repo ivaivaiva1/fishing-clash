@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5hhk5hgreilw" path="res://Scripts/default_shark_behaviour.gd" id="1_po4rd"]
 [ext_resource type="Shader" uid="uid://d1yqqtu208nmx" path="res://Shaders/blink.gdshader" id="2_d6m34"]
-[ext_resource type="Texture2D" uid="uid://ci6nr1yv30juf" path="res://Sprites/Fish Sprites/shark.png" id="2_po4rd"]
+[ext_resource type="Texture2D" uid="uid://ci6nr1yv30juf" path="res://Sprites/Fish Sprites/Sharks/shark.png" id="2_po4rd"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_tviky"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m5x1b"]

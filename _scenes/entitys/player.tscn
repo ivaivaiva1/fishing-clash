@@ -21,6 +21,11 @@ shader = ExtResource("12_f1ej7")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_pct = 0.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lr3ee"]
+shader = ExtResource("12_f1ej7")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_pct = 0.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_itioc"]
 atlas = ExtResource("4_lr3ee")
 region = Rect2(0, 0, 54, 33)
@@ -153,8 +158,7 @@ shape = SubResource("RectangleShape2D_tuyoq")
 
 [node name="Sprite_Container" type="Node2D" parent="." unique_id=1050047663]
 
-[node name="Sprite" type="Sprite2D" parent="Sprite_Container" unique_id=1452784344]
-unique_name_in_owner = true
+[node name="SpriteOld" type="Sprite2D" parent="Sprite_Container" unique_id=1452784344]
 visible = false
 z_index = -60
 z_as_relative = false
@@ -163,7 +167,9 @@ position = Vector2(-0.39568335, -24.937)
 scale = Vector2(1.865, 1.865)
 texture = ExtResource("3_smehm")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprite_Container" unique_id=1933868422]
+[node name="Sprite" type="AnimatedSprite2D" parent="Sprite_Container" unique_id=1933868422]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_lr3ee")
 position = Vector2(0, -18.09476)
 scale = Vector2(1.81, 1.81)
 sprite_frames = SubResource("SpriteFrames_1tq3v")

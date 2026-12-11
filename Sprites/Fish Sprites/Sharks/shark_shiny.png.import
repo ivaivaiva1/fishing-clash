@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ci6nr1yv30juf"
-path="res://.godot/imported/shark.png-eae34eda01d50c04aa74dc93f943569d.ctex"
+uid="uid://dhhqnahi2hm13"
+path="res://.godot/imported/shark_shiny.png-c55bc8e668ba2a1e4c9017d66f9df6c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Fish Sprites/shark.png"
-dest_files=["res://.godot/imported/shark.png-eae34eda01d50c04aa74dc93f943569d.ctex"]
+source_file="res://Sprites/Fish Sprites/Sharks/shark_shiny.png"
+dest_files=["res://.godot/imported/shark_shiny.png-c55bc8e668ba2a1e4c9017d66f9df6c7.ctex"]
 
 [params]
 

@@ -372,7 +372,7 @@ limit_enabled = false
 
 [node name="shark" parent="." unique_id=2121875249 instance=ExtResource("1_gee14")]
 unique_name_in_owner = true
-position = Vector2(-98, 147)
+position = Vector2(-98, 138)
 
 [node name="PLAYERS INFO" type="HBoxContainer" parent="." unique_id=267023238]
 offset_left = 21.459335
