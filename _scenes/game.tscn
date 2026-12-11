@@ -199,7 +199,7 @@ repeat_times = 2
 
 [node name="mar2" type="Sprite2D" parent="SHADERS/Parallax2D2" unique_id=1506439885]
 z_index = -100
-position = Vector2(324, 328.6)
+position = Vector2(320, 327)
 scale = Vector2(1, 0.855)
 texture = ExtResource("23_j2pq6")
 
@@ -209,7 +209,6 @@ autoscroll = Vector2(130, 0)
 repeat_times = 2
 
 [node name="mar" type="Sprite2D" parent="SHADERS/Parallax2D" unique_id=1899638409]
-modulate = Color(0.92, 0.92266667, 1, 1)
 z_index = -100
 position = Vector2(326, 334.6)
 scale = Vector2(1, 0.855)

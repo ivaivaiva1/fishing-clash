@@ -14,6 +14,7 @@ var max_shine_time: float = 10
 
 
 func  _ready() -> void:
+	return
 	randomize()
 	spawn_shine()
 	await get_tree().create_timer(randf_range(0.1, 0.3)).timeout 
@@ -27,6 +28,7 @@ func  _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	return
 	time_to_spawn -= delta
 	if time_to_spawn < 0:
 		spawn_shine()

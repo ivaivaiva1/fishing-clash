@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1b1fte72co05" path="res://Scripts/player.gd" id="1_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://dkcvk4uojtq6w" path="res://artes joao/13-04-2026/barco 2 joao.png" id="3_smehm"]
+[ext_resource type="Texture2D" uid="uid://db3er3wkcanpw" path="res://Sprites/Player/Boats/barco_anim1.png" id="4_lr3ee"]
 [ext_resource type="Script" uid="uid://doo5vo7pdfnxe" path="res://Scripts/Player/skin_handler.gd" id="4_qfm1y"]
 [ext_resource type="PackedScene" uid="uid://b3t4xw41cxb2n" path="res://_scenes/misc/bait.tscn" id="8_smehm"]
 [ext_resource type="Script" uid="uid://blwugyiwwking" path="res://Scripts/Player/player_movement.gd" id="9_ur7pv"]
@@ -19,6 +20,28 @@ size = Vector2(89.44316, 10.4589615)
 shader = ExtResource("12_f1ej7")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_pct = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_itioc"]
+atlas = ExtResource("4_lr3ee")
+region = Rect2(0, 0, 54, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7m3e"]
+atlas = ExtResource("4_lr3ee")
+region = Rect2(54, 0, 54, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1tq3v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_itioc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7m3e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
 
 [sub_resource type="Animation" id="Animation_a8ls1"]
 length = 0.001
@@ -132,12 +155,20 @@ shape = SubResource("RectangleShape2D_tuyoq")
 
 [node name="Sprite" type="Sprite2D" parent="Sprite_Container" unique_id=1452784344]
 unique_name_in_owner = true
+visible = false
 z_index = -60
 z_as_relative = false
 material = SubResource("ShaderMaterial_a8ls1")
 position = Vector2(-0.39568335, -24.937)
 scale = Vector2(1.865, 1.865)
 texture = ExtResource("3_smehm")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Sprite_Container" unique_id=1933868422]
+position = Vector2(0, -18.09476)
+scale = Vector2(1.81, 1.81)
+sprite_frames = SubResource("SpriteFrames_1tq3v")
+autoplay = "default"
+frame_progress = 0.74465543
 
 [node name="PumpAnimation" type="AnimationPlayer" parent="." unique_id=331040727]
 unique_name_in_owner = true
