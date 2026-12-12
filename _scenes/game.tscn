@@ -63,6 +63,14 @@ size = Vector2(89.443, 38.67)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1j6l"]
 size = Vector2(49, 64)
 
+[sub_resource type="Gradient" id="Gradient_sntvj"]
+interpolation_mode = 2
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6urtb"]
+gradient = SubResource("Gradient_sntvj")
+width = 222
+height = 543
+
 [node name="game" type="Node2D" unique_id=760273511]
 
 [node name="Game_Manager" type="Node2D" parent="." unique_id=75664626]
@@ -446,6 +454,13 @@ texture = ExtResource("30_prxok")
 [node name="SpriteNames" type="Sprite2D" parent="." unique_id=961108562]
 position = Vector2(1056, 213)
 texture = ExtResource("31_3fbtg")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2053128144]
+position = Vector2(269, 420)
+rotation = 1.5707964
+energy = 0.7
+blend_mode = 1
+texture = SubResource("GradientTexture2D_6urtb")
 
 [editable path="PLAYERS INFO/PLAYER1INFO"]
 [editable path="PLAYERS INFO/PLAYER2INFO"]

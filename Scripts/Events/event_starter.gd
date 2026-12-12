@@ -1,11 +1,21 @@
 extends Node2D
 
+enum EVENTS_LIST{
+	RED_RAIN,
+	SHINY_RAIN,
+	BIG_TREASURE,
+	CEGONHAS,
+	CHEST_FISH,
+	PINGENTE
+}
+
 @onready var fish_spawner: FishSpawner = %Fish_Spawner
 @onready var spawn_treasure: SpawnTreasure = %SpawnTreasure
 @onready var cegonha_spawner: CegonhasSpawner = %CegonhaSpawner
 var banished_events: Array[int] = []
 @onready var spawn_event_counter: float = randf_range(20, 40)
 var last_event_is_checked: bool = false
+
 
 func _ready() -> void:
 	randomize()
@@ -37,7 +47,7 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	event_index = 3
+	#event_index = 3
 	
 	match event_index:
 		0:
@@ -73,13 +83,3 @@ func set_event_counter(big_cooldown: bool):
 		min_cooldown = 20
 		max_cooldown = 35
 	spawn_event_counter = randf_range(min_cooldown, max_cooldown)
-
-
-enum EVENTS_LIST{
-	RED_RAIN,
-	SHINY_RAIN,
-	BIG_TREASURE,
-	CEGONHAS,
-	CHEST_FISH,
-	PINGENTE
-}

@@ -85,6 +85,7 @@ radius = 39.802376
 
 [node name="coin_jumping" type="CharacterBody2D" unique_id=30085995]
 z_index = -50
+position = Vector2(-1, 0)
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_wkm1w")
 max_pos_y = 800.0

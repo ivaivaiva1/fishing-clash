@@ -154,7 +154,6 @@ material = SubResource("ShaderMaterial_354b3")
 position = Vector2(0, 0.052099228)
 scale = Vector2(1.311, 1.311)
 sprite_frames = SubResource("SpriteFrames_6u8uh")
-animation = &"shiny"
 autoplay = "default"
 flip_h = true
 
