@@ -12,7 +12,7 @@ var points_label_scene: PackedScene = preload("res://_scenes/effects/points_labe
 
 
 
-func spawn_blood(shark: Shark, is_blood: bool, target_pos: Vector2, flip_h: bool, flip_v: bool):
+func spawn_blood(shark: Shark, is_blood: int, target_pos: Vector2, flip_h: bool, flip_v: bool):
 	var blood_instance = blood_scene.instantiate()
 	shark.add_child(blood_instance)
 	blood_instance.global_position = target_pos

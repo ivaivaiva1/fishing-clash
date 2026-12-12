@@ -117,9 +117,8 @@ position = Vector2(271, 179)
 texture = ExtResource("13_6urtb")
 
 [node name="4BackgroundClouds" type="Sprite2D" parent="Céu" unique_id=536658208]
-visible = false
 z_index = -4080
-position = Vector2(345, -255)
+position = Vector2(343, -6)
 texture = ExtResource("14_j2pq6")
 script = ExtResource("15_lkaj3")
 
@@ -251,7 +250,6 @@ scale = Vector2(1, 0.5992739)
 texture = ExtResource("29_fdh18")
 
 [node name="MarProfundoBack" type="Sprite2D" parent="SHADERS" unique_id=1790718723]
-visible = false
 z_index = -190
 position = Vector2(284.01764, 243.56773)
 texture = ExtResource("19_prxok")

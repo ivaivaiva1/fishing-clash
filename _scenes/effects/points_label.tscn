@@ -24,6 +24,7 @@ offset_bottom = 29.003521
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
+theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/normal_font = SubResource("FontVariation_r7rwk")

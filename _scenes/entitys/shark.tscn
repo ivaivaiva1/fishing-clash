@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://d1yqqtu208nmx" path="res://Shaders/blink.gdshader" id="2_d6m34"]
 [ext_resource type="Texture2D" uid="uid://ci6nr1yv30juf" path="res://Sprites/Fish Sprites/Sharks/shark.png" id="2_po4rd"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_tviky"]
+[ext_resource type="Texture2D" uid="uid://bs61yujx1wgaw" path="res://Sprites/Fish Sprites/Sharks/shark_shiny2.png" id="4_ujamc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m5x1b"]
 shader = ExtResource("2_d6m34")
@@ -42,6 +43,38 @@ region = Rect2(384, 64, 64, 64)
 atlas = ExtResource("2_po4rd")
 region = Rect2(448, 64, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujamc"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u8ice"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqxyb"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cw02h"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ly52j"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whvft"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(320, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhn8x"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(384, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3stiu"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(448, 64, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_po4rd"]
 atlas = ExtResource("2_po4rd")
 region = Rect2(0, 0, 64, 64)
@@ -74,6 +107,38 @@ region = Rect2(384, 0, 64, 64)
 atlas = ExtResource("2_po4rd")
 region = Rect2(448, 0, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xamrj"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c5mts"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2v40"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_habrk"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vq7uk"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_be85a"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akoht"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8a8p"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(448, 0, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ojl2t"]
 atlas = ExtResource("2_po4rd")
 region = Rect2(0, 128, 64, 64)
@@ -104,6 +169,38 @@ region = Rect2(384, 128, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5g25l"]
 atlas = ExtResource("2_po4rd")
+region = Rect2(448, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2pl4"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ec1cv"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhmv7"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlx4w"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(192, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_520xp"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(256, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ijyu"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(320, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynwwb"]
+atlas = ExtResource("4_ujamc")
+region = Rect2(384, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ji110"]
+atlas = ExtResource("4_ujamc")
 region = Rect2(448, 128, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_irb4t"]
@@ -139,6 +236,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ujamc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u8ice")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqxyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cw02h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ly52j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_whvft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhn8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3stiu")
+}],
+"loop": 1,
+"name": &"attack_shiny",
+"speed": 25.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_po4rd")
 }, {
 "duration": 1.0,
@@ -168,6 +294,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xamrj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c5mts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g2v40")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_habrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vq7uk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_be85a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akoht")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8a8p")
+}],
+"loop": 1,
+"name": &"default_shiny",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_ojl2t")
 }, {
 "duration": 1.0,
@@ -194,6 +349,35 @@ animations = [{
 "loop": 1,
 "name": &"resting",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2pl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ec1cv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhmv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlx4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_520xp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ijyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynwwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ji110")
+}],
+"loop": 1,
+"name": &"resting_shiny",
+"speed": 3.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_po4rd"]
@@ -209,7 +393,7 @@ unique_name_in_owner = true
 material = SubResource("ShaderMaterial_m5x1b")
 scale = Vector2(1.953, 1.953)
 sprite_frames = SubResource("SpriteFrames_irb4t")
-animation = &"resting"
+animation = &"attack_shiny"
 autoplay = "default"
 
 [node name="body_area" type="Area2D" parent="." unique_id=1632854817 groups=["shark"]]

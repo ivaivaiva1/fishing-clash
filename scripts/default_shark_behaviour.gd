@@ -14,8 +14,20 @@ var dir: int = 1
 @onready var vision_area_right: Area2D = %vision_area_right
 @onready var vision_area_left: Area2D = %vision_area_left
 
+var is_shiny: bool = false
+var shiny_chance: float = 10
+
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
+	if randf() < (shiny_chance / 100.0):
+		is_shiny = true
+		sprite.play("default_shiny")
+		shark_speed = 130
+		attack_speed = 240
+		rest_speed = 3
+		rest_duration = 15
+		attack_duration = 5
+		target_speed = shark_speed
 
 
 func _process(delta: float) -> void:
@@ -57,12 +69,15 @@ func find_fish():
 
 
 func start_attack():
-	attack_timer = attack_cooldown
+	attack_timer = attack_duration
 	shark_state = SHARK_STATE.ATTACK
+	if is_shiny:
+		sprite.play("attack_shiny")
+		return
 	sprite.play("attack")
 
 var attack_timer: float
-var attack_cooldown: float = 10
+var attack_duration: float = 10
 func shark_attack(delta: float):
 	target_speed = attack_speed
 	if attack_timer > 0:
@@ -73,12 +88,15 @@ func shark_attack(delta: float):
 
 
 func start_rest():
-	rest_timer = rest_cooldown
+	rest_timer = rest_duration
 	shark_state = SHARK_STATE.REST
+	if is_shiny:
+		sprite.play("resting_shiny")
+		return
 	sprite.play("resting")
 
 var rest_timer: float
-var rest_cooldown: float = 8
+var rest_duration: float = 8
 func resting(delta: float):
 	target_speed = rest_speed
 	if rest_timer > 0:
@@ -91,6 +109,9 @@ func resting(delta: float):
 func start_idle():
 	target_speed = shark_speed
 	shark_state = SHARK_STATE.IDLE
+	if is_shiny:
+		sprite.play("default_shiny")
+		return
 	sprite.play("default")
 
 
@@ -116,17 +137,17 @@ func _on_body_area_area_entered(area: Area2D) -> void:
 	if(area.is_in_group("fish_on_bait")):
 		var bait: Bait = area.get_parent()
 		if(bait.points != 0):
-			var is_blood: bool
+			var is_blood: int = 0
 			if bait.bait_state == "treasure":
-				is_blood = false
-			else:
-				is_blood = true
+				is_blood = 2
+			elif is_shiny:
+				is_blood = 1
 			eat_fish(is_blood)
 			bait.reset()
 
 
 
-func eat_fish(is_blood: bool):
+func eat_fish(is_blood: int):
 	start_attack()
 	spawn_blood(is_blood)
 	pump_yuumy()
@@ -138,7 +159,7 @@ func eat_fish(is_blood: bool):
 @onready var mouth_right_bottom: Marker2D = %"mouth-right-bottom"
 @onready var mouth_left_top: Marker2D = %"mouth-left-top"
 @onready var mouth_left_bottom: Marker2D = %"mouth-left-bottom"
-func spawn_blood(is_blood: bool):
+func spawn_blood(is_blood: int):
 	var blood_pos: Vector2
 	#var need_flip: bool
 	if sprite.flip_h && sprite.flip_v:
