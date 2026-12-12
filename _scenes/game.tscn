@@ -184,6 +184,7 @@ offset_bottom = 559.6411
 
 [node name="WATER_COLOR" type="ColorRect" parent="SHADERS" unique_id=266838565]
 visible = false
+modulate = Color(0.0627451, 0.8117647, 1, 1)
 z_index = 4000
 offset_left = -30.130035
 offset_top = 82.2857

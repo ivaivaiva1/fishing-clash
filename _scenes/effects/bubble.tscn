@@ -93,7 +93,7 @@ animations = [{
 }]
 
 [node name="Bubble" type="CharacterBody2D" unique_id=165428783]
-modulate = Color(1, 1, 1, 0.6666667)
+modulate = Color(1, 1, 1, 0.5882353)
 z_index = 101
 script = ExtResource("1_bk5m0")
 min_speed = -31.0

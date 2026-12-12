@@ -31,11 +31,11 @@ var move_direction
 @export var yellow_chance: float
 
 @export_category("Value Vars")
-@export var purple_value: float = 50
-@export var red_value: float = 20
-@export var blue_value: float = 10
-@export var yellow_value: float = 5
-@export var mini_value: float = 1
+var purple_value: float = 50
+var red_value: float = 20
+var blue_value: float = 10
+var yellow_value: float = 5
+var mini_value: float = 1
 
 
 func _ready() -> void:

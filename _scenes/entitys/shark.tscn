@@ -400,7 +400,7 @@ autoplay = "default"
 visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="body_area" unique_id=1429452857]
-polygon = PackedVector2Array(-10, -23, 0, -14, 34, -1, 52, 0, 52, 5, 31, 5, 26, 13, 18, 13, 18, 16, -5, 16, -5, 13, -13, 13, -18, 18, -26, 18, -26, 16, -20, 13, -28, 8, -38, 8, -42, 13, -49, 13, -49, 10, -43, 5, -52, -9, -52, -11, -46, -11, -46, -11, -38, -1, -32, -1, -11, -13)
+polygon = PackedVector2Array(-13, -25, -4, -16, 3, -16, 24, -4, 44, -4, 47, 0, 42, 3, 28, 4, 21, 12, 14, 16, -6, 16, -14, 20, -26, 19, -21, 15, -22, 12, -28, 8, -33, 8, -38, 14, -49, 15, -43, 7, -43, -2, -49, -10, -41, -10, -33, -3, -28, -3, -14, -10)
 
 [node name="vision_area_right" type="Area2D" parent="." unique_id=312031767]
 unique_name_in_owner = true

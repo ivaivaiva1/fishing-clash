@@ -134,7 +134,7 @@ func _on_body_area_area_entered(area: Area2D) -> void:
 		bubble.destroy_bubble()
 		SfxManager.play_sfx(SoundsList.get_random_bubble())
 	
-	if(area.is_in_group("fish_on_bait")):
+	if(area.is_in_group("bait")):
 		var bait: Bait = area.get_parent()
 		if(bait.points != 0):
 			var is_blood: int = 0

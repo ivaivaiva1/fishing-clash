@@ -422,11 +422,11 @@ position = Vector2(7, 24.5)
 shape = SubResource("RectangleShape2D_5newe")
 
 [node name="red_fish" type="CollisionShape2D" parent="FishsArea" unique_id=1335921711]
-position = Vector2(7, 20.5)
+position = Vector2(7, 22)
 shape = SubResource("RectangleShape2D_37s47")
 
 [node name="golden_fish" type="CollisionShape2D" parent="FishsArea" unique_id=1761967323]
-position = Vector2(-0.5, 35)
+position = Vector2(-0.5, 36)
 shape = SubResource("RectangleShape2D_bt5mj")
 
 [node name="blue fishs" type="Node2D" parent="." unique_id=1324939844]
