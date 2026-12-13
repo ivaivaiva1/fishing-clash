@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cwmul7yh3bf7t"]
+
+[ext_resource type="PackedScene" uid="uid://cabhoqgdta3is" path="res://_scenes/teste2.tscn" id="1_ptqjm"]
+
+[node name="teste3" type="Node2D" unique_id=438158627]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1991960378]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1651872146]
+offset_left = -735.0
+offset_top = 1338.0
+offset_right = 1332.0
+offset_bottom = 2538.0
+
+[node name="SubViewportContainer" parent="." unique_id=2127629606 instance=ExtResource("1_ptqjm")]
+texture_filter = 1
+offset_left = 426.0
+offset_top = 47.0
+offset_right = 1446.0
+offset_bottom = 1047.0
+stretch = true
+stretch_shrink = 2

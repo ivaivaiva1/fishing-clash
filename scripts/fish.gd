@@ -49,8 +49,13 @@ func _ready():
 	var reduction_percent = (10 - rendering_index) * 0.01
 	reduction_percent = clamp(reduction_percent, 0.0, 0.10)
 	
-	var final_scale = 1.0 - reduction_percent
-	scale *= final_scale
+	var final_scale = sprite.scale * (1.0 - reduction_percent)
+	sprite.scale = Vector2(
+		snappedf(final_scale.x, 0.01),
+		snappedf(final_scale.y, 0.01)
+	)
+	
+	print(sprite.scale)
 
 
 func _process(delta):

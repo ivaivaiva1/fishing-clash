@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bbhh048s27tqx" path="res://Sprites/mar profundo 1.png" id="19_prxok"]
 [ext_resource type="Script" uid="uid://c0vxvn8t5gu1x" path="res://Scripts/clone_boats.gd" id="21_5newe"]
 [ext_resource type="Shader" uid="uid://biug62tv1oe0q" path="res://Shaders/Post Processing/color_limitation.gdshader" id="21_gkrq6"]
+[ext_resource type="Shader" uid="uid://dxah2eq0yyd4l" path="res://Shaders/test_test_test.gdshader" id="23_6urtb"]
 [ext_resource type="Shader" uid="uid://bimqhb28ph5g" path="res://Shaders/Post Processing/emerald_shader.gdshader" id="23_gkrq6"]
 [ext_resource type="Texture2D" uid="uid://b7li6toutie14" path="res://Aqua mar muito legal legal B.png" id="23_j2pq6"]
 [ext_resource type="Texture2D" uid="uid://dkpesntnrp5ug" path="res://Sprites/GRAFXKID/Tropics/3 - Floating_clouds.png" id="23_w7lom"]
@@ -50,6 +51,17 @@ shader = ExtResource("7_gee14")
 shader_parameter/frequency = 8.0
 shader_parameter/intensity = 0.005
 shader_parameter/speed = 0.9
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sntvj"]
+shader = ExtResource("23_6urtb")
+shader_parameter/curvature = 0.1
+shader_parameter/scanline_count = 270.0
+shader_parameter/scanline_strength = 0.12
+shader_parameter/vignette_strength = 0.35
+shader_parameter/edge_darkening = 0.15
+shader_parameter/reflection_strength = 0.1
+shader_parameter/reflection_size = 0.35
+shader_parameter/glass_tint = Color(0.92, 0.96, 1, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
 size = Vector2(852, 25.634823)
@@ -190,14 +202,15 @@ offset_top = 85.71173
 offset_right = 599.2001
 offset_bottom = 559.6411
 
-[node name="WATER_COLOR" type="ColorRect" parent="SHADERS" unique_id=266838565]
+[node name="CRT" type="ColorRect" parent="SHADERS" unique_id=266838565]
 visible = false
 modulate = Color(0.0627451, 0.8117647, 1, 1)
 z_index = 4000
-offset_left = -30.130035
-offset_top = 82.2857
-offset_right = 598.2001
-offset_bottom = 563.6592
+material = SubResource("ShaderMaterial_sntvj")
+offset_left = -1.0
+offset_top = -51.000008
+offset_right = 540.0
+offset_bottom = 495.0
 color = Color(0.495, 0.61875, 0.99, 0.11764706)
 
 [node name="Parallax2D2" type="Parallax2D" parent="SHADERS" unique_id=147046596]
@@ -208,7 +221,7 @@ repeat_times = 2
 [node name="mar2" type="Sprite2D" parent="SHADERS/Parallax2D2" unique_id=1506439885]
 z_index = -100
 position = Vector2(320, 327)
-scale = Vector2(1, 0.855)
+scale = Vector2(0.99, 0.847)
 texture = ExtResource("23_j2pq6")
 
 [node name="Parallax2D" type="Parallax2D" parent="SHADERS" unique_id=1254904288]
@@ -219,7 +232,7 @@ repeat_times = 2
 [node name="mar" type="Sprite2D" parent="SHADERS/Parallax2D" unique_id=1899638409]
 z_index = -100
 position = Vector2(326, 334.6)
-scale = Vector2(1, 0.855)
+scale = Vector2(1, 0.85)
 texture = ExtResource("25_j2pq6")
 
 [node name="mar 2" type="Sprite2D" parent="SHADERS" unique_id=2138885595]
@@ -429,9 +442,25 @@ vertical_alignment = 1
 
 [node name="BLACK MARGINS" type="Node2D" parent="." unique_id=1766270913]
 
+[node name="BLACK COLOR RECTS3" type="ColorRect" parent="BLACK MARGINS" unique_id=492680641]
+z_index = 4010
+offset_left = -268.0
+offset_top = 493.0
+offset_right = 846.0
+offset_bottom = 1039.186
+color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+
+[node name="BLACK COLOR RECTS4" type="ColorRect" parent="BLACK MARGINS" unique_id=1897365595]
+z_index = 4010
+offset_left = -256.0
+offset_top = -597.0
+offset_right = 858.0
+offset_bottom = -50.813965
+color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+
 [node name="BLACK COLOR RECTS" type="ColorRect" parent="BLACK MARGINS" unique_id=1340791473]
 z_index = 4010
-offset_left = -209.59259
+offset_left = -282.0
 offset_top = -53.405777
 offset_right = 0.10498047
 offset_bottom = 492.78027
@@ -441,7 +470,7 @@ color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 z_index = 4010
 offset_left = 540.3882
 offset_top = -51.88469
-offset_right = 754.4785
+offset_right = 871.0
 offset_bottom = 497.1761
 color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 
