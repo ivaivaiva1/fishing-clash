@@ -35,6 +35,8 @@
 [ext_resource type="Texture2D" uid="uid://8mucsh0a1otk" path="res://Sprites/Splash Screen/reimagined-large-light.png" id="30_prxok"]
 [ext_resource type="Texture2D" uid="uid://bjgivjbi6ryan" path="res://Sprites/SpearFishing Assets Pack/Sprite names.png" id="31_3fbtg"]
 [ext_resource type="Texture2D" uid="uid://7t1e0od1dsbw" path="res://Sprites/Sea/Superficie.png" id="31_mj01u"]
+[ext_resource type="Texture2D" uid="uid://b3wp5jqy4fu0q" path="res://regua.png" id="34_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://cc12sce76nb2e" path="res://hjjfhsldfs.png" id="37_lkaj3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2lena"]
 shader = ExtResource("21_gkrq6")
@@ -84,6 +86,11 @@ width = 222
 height = 543
 
 [node name="game" type="Node2D" unique_id=760273511]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=937120604]
+position = Vector2(270, 226)
+zoom = Vector2(0.9, 0.9)
+limit_enabled = false
 
 [node name="Game_Manager" type="Node2D" parent="." unique_id=75664626]
 unique_name_in_owner = true
@@ -385,11 +392,6 @@ z_index = 4096
 position = Vector2(686, 197)
 shape = SubResource("RectangleShape2D_e1j6l")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=937120604]
-position = Vector2(270, 220)
-zoom = Vector2(0.95, 0.95)
-limit_enabled = false
-
 [node name="shark" parent="." unique_id=2121875249 instance=ExtResource("1_gee14")]
 unique_name_in_owner = true
 position = Vector2(-98, 138)
@@ -404,17 +406,29 @@ offset_bottom = -5.5980988
 unique_name_in_owner = true
 position = Vector2(-2.3173065, -39.97368)
 
+[node name="active_ui" parent="PLAYERS INFO/PLAYER1INFO" index="0" unique_id=2054770254]
+visible = true
+
 [node name="PLAYER2INFO" parent="PLAYERS INFO" unique_id=2001832068 instance=ExtResource("27_sntvj")]
 unique_name_in_owner = true
 position = Vector2(112.389755, -39.104683)
+
+[node name="active_ui" parent="PLAYERS INFO/PLAYER2INFO" index="0" unique_id=2054770254]
+visible = true
 
 [node name="PLAYER3INFO" parent="PLAYERS INFO" unique_id=152538890 instance=ExtResource("27_sntvj")]
 unique_name_in_owner = true
 position = Vector2(229.53296, -38.889297)
 
+[node name="empty_ui" parent="PLAYERS INFO/PLAYER3INFO" index="1" unique_id=803360265]
+visible = true
+
 [node name="PLAYER4INFO" parent="PLAYERS INFO" unique_id=672852278 instance=ExtResource("27_sntvj")]
 unique_name_in_owner = true
 position = Vector2(342.63562, -38.9487)
+
+[node name="empty_ui" parent="PLAYERS INFO/PLAYER4INFO" index="1" unique_id=803360265]
+visible = true
 
 [node name="game_countdown" type="Label" parent="." unique_id=1392337292]
 unique_name_in_owner = true
@@ -440,27 +454,42 @@ label_settings = ExtResource("18_1kice")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Regua2" type="Sprite2D" parent="." unique_id=933583339]
+visible = false
+z_index = 4011
+position = Vector2(-171, 231)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("34_j2pq6")
+
+[node name="Regua3" type="Sprite2D" parent="." unique_id=256537058]
+visible = false
+z_index = 4011
+position = Vector2(710, 231)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("34_j2pq6")
+
 [node name="BLACK MARGINS" type="Node2D" parent="." unique_id=1766270913]
 
 [node name="BLACK COLOR RECTS3" type="ColorRect" parent="BLACK MARGINS" unique_id=492680641]
 z_index = 4010
-offset_left = -268.0
+offset_left = -436.0
 offset_top = 493.0
-offset_right = 846.0
+offset_right = 1085.0
 offset_bottom = 1039.186
 color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 
 [node name="BLACK COLOR RECTS4" type="ColorRect" parent="BLACK MARGINS" unique_id=1897365595]
 z_index = 4010
-offset_left = -256.0
+offset_left = -403.0
 offset_top = -597.0
-offset_right = 858.0
-offset_bottom = -50.813965
+offset_right = 1033.0
+offset_bottom = -42.0
 color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 
 [node name="BLACK COLOR RECTS" type="ColorRect" parent="BLACK MARGINS" unique_id=1340791473]
 z_index = 4010
-offset_left = -282.0
+offset_left = -406.0
 offset_top = -53.405777
 offset_right = 0.10498047
 offset_bottom = 492.78027
@@ -470,7 +499,7 @@ color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 z_index = 4010
 offset_left = 540.3882
 offset_top = -51.88469
-offset_right = 871.0
+offset_right = 1036.0
 offset_bottom = 497.1761
 color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 
@@ -490,6 +519,20 @@ rotation = 1.5707964
 energy = 0.7
 blend_mode = 1
 texture = SubResource("GradientTexture2D_6urtb")
+
+[node name="Hjjfhsldfs" type="Sprite2D" parent="." unique_id=244591340]
+visible = false
+z_index = 4020
+position = Vector2(222.27502, -72)
+scale = Vector2(61.285, 2)
+texture = ExtResource("37_lkaj3")
+
+[node name="Hjjfhsldfs2" type="Sprite2D" parent="." unique_id=770251229]
+visible = false
+z_index = 4020
+position = Vector2(222.27502, 523)
+scale = Vector2(61.285, 2)
+texture = ExtResource("37_lkaj3")
 
 [editable path="PLAYERS INFO/PLAYER1INFO"]
 [editable path="PLAYERS INFO/PLAYER2INFO"]
