@@ -22,21 +22,23 @@ func _ready() -> void:
 	if randf_range(0, 100) < father_obj.purple_chance:
 		sprite.texture = texture_purple
 		points = father_obj.purple_value
-		father_obj.scale = Vector2(0.8, 0.8)
+		father_obj.scale = Vector2(0.11, 0.11)
 	elif randf_range(0, 100) < father_obj.red_chance:
 		sprite.texture = texture_red
 		points = father_obj.red_value
+		father_obj.scale = Vector2(1.3, 1.3)
 	elif randf_range(0, 100) < father_obj.blue_chance:
 		sprite.texture = texture_blue
 		points = father_obj.blue_value
-		father_obj.scale = Vector2(1.05, 1.05)
+		father_obj.scale = Vector2(1.35, 1.35)
 	elif randf_range(0, 100) < father_obj.yellow_chance:
 		sprite.texture = texture_gold
 		points = father_obj.yellow_value
+		father_obj.scale = Vector2(1.3, 1.3)
 	else:
 		sprite.texture = texture_mini
 		points = father_obj.mini_value
-		father_obj.scale = Vector2(0.65, 0.65)
+		father_obj.scale = Vector2(0.9, 0.9)
 
 
 

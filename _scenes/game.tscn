@@ -36,6 +36,8 @@
 [ext_resource type="Texture2D" uid="uid://bjgivjbi6ryan" path="res://Sprites/SpearFishing Assets Pack/Sprite names.png" id="31_3fbtg"]
 [ext_resource type="Texture2D" uid="uid://7t1e0od1dsbw" path="res://Sprites/Sea/Superficie.png" id="31_mj01u"]
 [ext_resource type="Texture2D" uid="uid://b3wp5jqy4fu0q" path="res://regua.png" id="34_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://j7nb3jfsx55w" path="res://Sprites/Arcade/arcade art - california.png" id="35_22kd2"]
+[ext_resource type="Texture2D" uid="uid://0i807x0je5ed" path="res://Sprites/Arcade/arcade screen.png" id="36_75lj5"]
 [ext_resource type="Texture2D" uid="uid://cc12sce76nb2e" path="res://hjjfhsldfs.png" id="37_lkaj3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2lena"]
@@ -457,7 +459,7 @@ vertical_alignment = 1
 [node name="Regua2" type="Sprite2D" parent="." unique_id=933583339]
 visible = false
 z_index = 4011
-position = Vector2(-171, 231)
+position = Vector2(-171, 232)
 rotation = 3.1415927
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("34_j2pq6")
@@ -477,31 +479,51 @@ offset_left = -436.0
 offset_top = 493.0
 offset_right = 1085.0
 offset_bottom = 1039.186
-color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+color = Color(1, 1, 0.93, 1)
+
+[node name="BLACK COLOR RECTS5" type="ColorRect" parent="BLACK MARGINS" unique_id=838513848]
+z_index = 4010
+offset_left = 1552.0
+offset_top = -1005.0
+offset_right = 2837.0
+offset_bottom = -173.0
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 
 [node name="BLACK COLOR RECTS4" type="ColorRect" parent="BLACK MARGINS" unique_id=1897365595]
 z_index = 4010
-offset_left = -403.0
+offset_left = -435.0
 offset_top = -597.0
-offset_right = 1033.0
+offset_right = 1084.0
 offset_bottom = -42.0
-color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+color = Color(1, 1, 0.93, 1)
 
 [node name="BLACK COLOR RECTS" type="ColorRect" parent="BLACK MARGINS" unique_id=1340791473]
 z_index = 4010
-offset_left = -406.0
+offset_left = -436.0
 offset_top = -53.405777
 offset_right = 0.10498047
 offset_bottom = 492.78027
-color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+color = Color(1, 1, 0.93, 1)
 
 [node name="BLACK COLOR RECTS2" type="ColorRect" parent="BLACK MARGINS" unique_id=1627553549]
 z_index = 4010
 offset_left = 540.3882
 offset_top = -51.88469
-offset_right = 1036.0
+offset_right = 1084.0
 offset_bottom = 497.1761
-color = Color(0.12225223, 0.12225223, 0.12225223, 1)
+color = Color(1, 1, 0.93, 1)
+
+[node name="ArcadeArtCalifornia" type="Sprite2D" parent="BLACK MARGINS" unique_id=902775992]
+z_index = 4096
+position = Vector2(270, 226)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("35_22kd2")
+
+[node name="ArcadeScreen" type="Sprite2D" parent="BLACK MARGINS" unique_id=1915652462]
+z_index = 4096
+position = Vector2(270, 226)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("36_75lj5")
 
 [node name="ReimaginedLargeLight" type="Sprite2D" parent="." unique_id=1574185517]
 visible = false
@@ -510,7 +532,9 @@ scale = Vector2(0.24878474, 0.24878472)
 texture = ExtResource("30_prxok")
 
 [node name="SpriteNames" type="Sprite2D" parent="." unique_id=961108562]
-position = Vector2(1056, 213)
+z_index = 4096
+position = Vector2(2161, -588)
+scale = Vector2(3, 3)
 texture = ExtResource("31_3fbtg")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2053128144]
