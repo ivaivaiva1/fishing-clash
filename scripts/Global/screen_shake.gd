@@ -16,7 +16,7 @@ func do_screen_shake(intensity: int, time: float):
 	noise.seed = randi()
 	noise.frequency = 2.0
 	
-	shake_intensity = intensity
+	shake_intensity = intensity 
 	active_shake_time = time
 	shake_time = 0.0
 

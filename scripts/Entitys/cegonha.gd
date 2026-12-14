@@ -35,6 +35,7 @@ func _physics_process(delta: float) -> void:
 
 
 func let_bag():
+	sprite.play("no_coin")
 	has_money_bag = false
 	moneybag_sprite.visible = false
 	var moneybag_intance = moneybag.instantiate()

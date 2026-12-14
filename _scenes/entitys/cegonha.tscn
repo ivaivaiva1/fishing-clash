@@ -2,41 +2,74 @@
 
 [ext_resource type="Script" uid="uid://c71houkraycft" path="res://Scripts/Entitys/cegonha.gd" id="1_2j00t"]
 [ext_resource type="Texture2D" uid="uid://cuhmvu3b7rbtd" path="res://Sprites/Entitys/Cegonha/saco dinhero.png" id="2_sbwa8"]
-[ext_resource type="Texture2D" uid="uid://drbg40fl537sc" path="res://Sprites/Entitys/Cegonha/Passoro.png" id="5_sfruv"]
+[ext_resource type="Texture2D" uid="uid://c2v0q036gh2ok" path="res://Sprites/Entitys/Cegonha/cegonha_new.png" id="3_lwl5p"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7uyc0"]
-atlas = ExtResource("5_sfruv")
+[sub_resource type="AtlasTexture" id="AtlasTexture_sbwa8"]
+atlas = ExtResource("3_lwl5p")
 region = Rect2(0, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lo7xn"]
-atlas = ExtResource("5_sfruv")
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfruv"]
+atlas = ExtResource("3_lwl5p")
 region = Rect2(48, 0, 48, 48)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_643kk"]
-atlas = ExtResource("5_sfruv")
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uyc0"]
+atlas = ExtResource("3_lwl5p")
 region = Rect2(96, 0, 48, 48)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lo7xn"]
+atlas = ExtResource("3_lwl5p")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwl5p"]
+atlas = ExtResource("3_lwl5p")
+region = Rect2(48, 48, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_643kk"]
+atlas = ExtResource("3_lwl5p")
+region = Rect2(96, 48, 48, 48)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_fet5y"]
-atlas = ExtResource("5_sfruv")
-region = Rect2(144, 0, 48, 48)
+atlas = ExtResource("3_lwl5p")
+region = Rect2(0, 96, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4l2s"]
+atlas = ExtResource("3_lwl5p")
+region = Rect2(48, 96, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sbwa8"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_sbwa8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sfruv")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_7uyc0")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_lo7xn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwl5p")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_643kk")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fet5y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4l2s")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"no_coin",
 "speed": 10.0
 }]
 
@@ -54,6 +87,7 @@ position = Vector2(1.2800007, 18.28)
 
 [node name="moneybag" type="Sprite2D" parent="." unique_id=1916255952]
 unique_name_in_owner = true
+visible = false
 position = Vector2(55.28, 17.28)
 scale = Vector2(1.205, 1.205)
 texture = ExtResource("2_sbwa8")
@@ -63,6 +97,7 @@ unique_name_in_owner = true
 position = Vector2(27.999998, 8)
 scale = Vector2(1.865, 1.865)
 sprite_frames = SubResource("SpriteFrames_sbwa8")
+animation = &"no_coin"
 autoplay = "default"
-frame_progress = 0.015690241
+frame_progress = 0.7985945
 flip_h = true

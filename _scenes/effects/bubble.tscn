@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dyruejh301o1y"]
 
 [ext_resource type="Script" uid="uid://cm0u58majwih8" path="res://Scripts/Effects/vertical_basic_movement.gd" id="1_bk5m0"]
-[ext_resource type="Texture2D" uid="uid://d0gat5xnfnf7h" path="res://Sprites/bolha_16x16.png" id="2_3jkn6"]
 [ext_resource type="Texture2D" uid="uid://qb5owawq05gt" path="res://Sprites/SpearFishing Assets Pack/Sprites/Bubble - 8x8.png" id="2_6h5b0"]
 [ext_resource type="Script" uid="uid://ckfagl1vsm3lg" path="res://Scripts/Effects/bubble.gd" id="3_3jkn6"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_crspo"]
@@ -93,7 +92,7 @@ animations = [{
 }]
 
 [node name="Bubble" type="CharacterBody2D" unique_id=165428783]
-modulate = Color(1, 1, 1, 0.5882353)
+modulate = Color(1, 1, 1, 0.6666667)
 z_index = 101
 script = ExtResource("1_bk5m0")
 min_speed = -31.0
@@ -112,11 +111,6 @@ sprite_frames = SubResource("SpriteFrames_qnb83")
 autoplay = "default"
 frame = 4
 frame_progress = 1.0
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1360004054]
-visible = false
-scale = Vector2(0.425, 0.425)
-texture = ExtResource("2_3jkn6")
 
 [node name="bubble_behaviour" type="Node2D" parent="." unique_id=1367413273]
 script = ExtResource("3_3jkn6")

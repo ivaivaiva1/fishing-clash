@@ -6,4 +6,4 @@
 font = ExtResource("1_6c2jb")
 font_size = 23
 outline_size = 4
-outline_color = Color(0.7, 0, 0, 0.5882353)
+outline_color = Color(0.7, 0, 0, 1)
