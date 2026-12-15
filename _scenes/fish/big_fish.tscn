@@ -146,10 +146,11 @@ speed = 15.0
 auto_destruction_timer = 100.0
 peso = 0.267
 points = 100.0
-effect_size = 1.8
+effect_size = 1.626
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=720800471]
 unique_name_in_owner = true
+z_index = 100
 z_as_relative = false
 material = SubResource("ShaderMaterial_j2pq6")
 position = Vector2(1, 0)

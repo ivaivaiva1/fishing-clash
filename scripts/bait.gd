@@ -23,6 +23,12 @@ var treasure_scale: Vector2
 @onready var middle_pos: Marker2D = %middle_pos
 
 
+# Areas
+@onready var blue_fish_area: CollisionShape2D = %blue_fish_area
+@onready var red_fish_area: CollisionShape2D = %red_fish_area
+@onready var golden_fish_area: CollisionShape2D = %golden_fish_area
+@onready var treasure_fish_area: CollisionShape2D = %treasure_fish_area
+
 
 func _ready() -> void:
 	player = get_parent()
@@ -139,6 +145,11 @@ func update_fishs(fish_name: String, is_shiny: bool = false):
 			treasure_sprite.visible = true
 		_:
 			pass
+	
+	blue_fish_area.disabled = false if has_blue_fishs > 1 else true
+	red_fish_area.disabled = false if has_red_fishs > 1 else true
+	golden_fish_area.disabled = false if has_golden_fishs > 1 else true
+	treasure_fish_area.disabled = true if bait_state == "treasure"  else false
 
 
 func reset_fishs():
@@ -226,15 +237,12 @@ func chest_feedback():
 	var bait_mat = bait_sprite.material as ShaderMaterial
 	bait_mat.set_shader_parameter("amplitude", 0.03)
 	
-	# inicializa scale base se necessário
 	if treasure_scale == null or treasure_scale.length() == 0:
 		treasure_scale = treasure_sprite.scale
 	
-	# mata tween anterior
 	if feedback_tween and feedback_tween.is_running():
 		feedback_tween.kill()
 	
-	# garante estado limpo
 	treasure_sprite.scale = treasure_scale
 	
 	feedback_tween = create_tween()
@@ -249,7 +257,6 @@ func chest_feedback():
 		target_x = randf_range(0.7, 0.9)
 		target_y = randf_range(1.1, 1.3)
 	
-	# 🔥 squash mais forte e rápido
 	feedback_tween.tween_property(
 		treasure_sprite,
 		"scale",
@@ -257,7 +264,6 @@ func chest_feedback():
 		0.1
 	)
 	
-	# volta mais rápido também
 	feedback_tween.tween_property(
 		treasure_sprite,
 		"scale",
@@ -266,7 +272,6 @@ func chest_feedback():
 	).set_trans(Tween.TRANS_BOUNCE)\
 	 .set_ease(Tween.EASE_OUT)
 	
-	# 👇 zera o shader no final
 	feedback_tween.tween_callback(func():
 		treasure_mat.set_shader_parameter("amplitude", 0.0)
 		bait_mat.set_shader_parameter("amplitude", 0.0)
@@ -301,3 +306,14 @@ func _on_bait_area_area_entered(area: Area2D) -> void:
 		EffectSpawner.points_label(coin.points, coin.global_position)
 		player.add_points(coin.points)
 		coin.is_collected()
+
+
+func _on_fishs_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("bubble"):
+		var bubble: Bubble
+		for child in area.get_parent().get_children():
+			if child is Bubble:
+				bubble = child as Bubble
+				break
+		bubble.destroy_bubble()
+		SfxManager.play_sfx(SoundsList.get_random_bubble())

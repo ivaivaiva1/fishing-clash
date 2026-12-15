@@ -61,7 +61,7 @@ func blink_tween():
 	
 	await tween.finished
 	sprite.material = null 
-	await get_tree().create_timer(randf_range(2, 4)).timeout
+	await get_tree().create_timer(0.1).timeout
 	
 	modulate.a = 0.0
 	await get_tree().create_timer(0.2).timeout

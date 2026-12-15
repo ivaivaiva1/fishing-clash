@@ -99,5 +99,5 @@ scale = Vector2(1.865, 1.865)
 sprite_frames = SubResource("SpriteFrames_sbwa8")
 animation = &"no_coin"
 autoplay = "default"
-frame_progress = 0.7985945
+frame_progress = 0.51359445
 flip_h = true

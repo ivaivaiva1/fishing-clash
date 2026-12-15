@@ -33,6 +33,9 @@ size = Vector2(14, 25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bt5mj"]
 size = Vector2(43, 54)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rhwt"]
+size = Vector2(35, 39)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kp7mt"]
 atlas = ExtResource("6_xq470")
 region = Rect2(0, 0, 32, 32)
@@ -416,17 +419,29 @@ polygon = PackedVector2Array(6.443405, -0.054451942, 11.037558, -0.007088661, 13
 [node name="FishsArea" type="Area2D" parent="." unique_id=437022260 groups=["fish_on_bait"]]
 visible = false
 
-[node name="blue_fish" type="CollisionShape2D" parent="FishsArea" unique_id=1173155383]
+[node name="blue_fish_area" type="CollisionShape2D" parent="FishsArea" unique_id=1173155383]
+unique_name_in_owner = true
 position = Vector2(7, 24.5)
 shape = SubResource("RectangleShape2D_5newe")
+disabled = true
 
-[node name="red_fish" type="CollisionShape2D" parent="FishsArea" unique_id=1335921711]
+[node name="red_fish_area" type="CollisionShape2D" parent="FishsArea" unique_id=1335921711]
+unique_name_in_owner = true
 position = Vector2(7, 22)
 shape = SubResource("RectangleShape2D_37s47")
+disabled = true
 
-[node name="golden_fish" type="CollisionShape2D" parent="FishsArea" unique_id=1761967323]
+[node name="golden_fish_area" type="CollisionShape2D" parent="FishsArea" unique_id=1761967323]
+unique_name_in_owner = true
 position = Vector2(-0.5, 36)
 shape = SubResource("RectangleShape2D_bt5mj")
+disabled = true
+
+[node name="treasure_fish_area" type="CollisionShape2D" parent="FishsArea" unique_id=375303246]
+unique_name_in_owner = true
+position = Vector2(3.5, 17.5)
+shape = SubResource("RectangleShape2D_5rhwt")
+disabled = true
 
 [node name="blue fishs" type="Node2D" parent="." unique_id=1324939844]
 
@@ -780,4 +795,5 @@ unique_name_in_owner = true
 position = Vector2(7.9215126, 9.993877)
 
 [connection signal="area_entered" from="BaitArea" to="." method="_on_bait_area_area_entered"]
+[connection signal="area_entered" from="FishsArea" to="." method="_on_fishs_area_area_entered"]
 [connection signal="area_entered" from="magnetic_behaviour/magnetic_area" to="magnetic_behaviour" method="_on_magnetic_area_area_entered"]

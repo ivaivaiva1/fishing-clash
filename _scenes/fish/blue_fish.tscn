@@ -149,6 +149,7 @@ effect_size = 1.414
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=152551972]
 unique_name_in_owner = true
+z_index = 100
 z_as_relative = false
 material = SubResource("ShaderMaterial_354b3")
 position = Vector2(0, 0.052099228)
