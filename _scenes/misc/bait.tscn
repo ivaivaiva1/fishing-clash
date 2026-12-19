@@ -417,7 +417,6 @@ visible = false
 polygon = PackedVector2Array(6.443405, -0.054451942, 11.037558, -0.007088661, 13.074144, 1.982132, 13.074144, 3.734542, 12.174257, 3.6871786, 12.221621, 6.6236486, 15.016001, 8.660232, 15.016001, 14.248997, 11.132284, 18.085354, 4.5962715, 18.22744, -0.2820568, 13.207025, -0.42414474, 9.654843, 3.6016598, 5.8658495, 3.6016598, 5.8658495, 6.396042, 5.913213, 4.4541836, 4.7291517, 4.4541836, 1.982132)
 
 [node name="FishsArea" type="Area2D" parent="." unique_id=437022260 groups=["fish_on_bait"]]
-visible = false
 
 [node name="blue_fish_area" type="CollisionShape2D" parent="FishsArea" unique_id=1173155383]
 unique_name_in_owner = true

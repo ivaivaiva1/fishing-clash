@@ -54,8 +54,6 @@ func _ready():
 		snappedf(final_scale.x, 0.01),
 		snappedf(final_scale.y, 0.01)
 	)
-	
-	print(sprite.scale)
 
 
 func _process(delta):

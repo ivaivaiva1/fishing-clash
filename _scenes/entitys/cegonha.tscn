@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c71houkraycft" path="res://Scripts/Entitys/cegonha.gd" id="1_2j00t"]
 [ext_resource type="Texture2D" uid="uid://cuhmvu3b7rbtd" path="res://Sprites/Entitys/Cegonha/saco dinhero.png" id="2_sbwa8"]
 [ext_resource type="Texture2D" uid="uid://c2v0q036gh2ok" path="res://Sprites/Entitys/Cegonha/cegonha_new.png" id="3_lwl5p"]
+[ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_sbwa8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sbwa8"]
 atlas = ExtResource("3_lwl5p")
@@ -95,9 +96,15 @@ texture = ExtResource("2_sbwa8")
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1827192215]
 unique_name_in_owner = true
 position = Vector2(27.999998, 8)
-scale = Vector2(1.865, 1.865)
+scale = Vector2(1.86, 1.86)
 sprite_frames = SubResource("SpriteFrames_sbwa8")
 animation = &"no_coin"
 autoplay = "default"
 frame_progress = 0.51359445
 flip_h = true
+
+[node name="sea_zigzag" type="Node2D" parent="." unique_id=502828844]
+script = ExtResource("4_sbwa8")
+zigzag_time = 0.4
+is_horizontal = false
+is_fish = true

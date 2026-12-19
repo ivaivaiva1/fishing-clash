@@ -88,27 +88,20 @@ size = Vector2(49, 64)
 
 [node name="game" type="Node2D" unique_id=760273511]
 
-[node name="ArcadeNodes" type="CanvasLayer" parent="." unique_id=1652421793]
+[node name="Artes Iniciais" type="ColorRect" parent="." unique_id=838513848]
+visible = false
+z_index = 4010
+offset_left = 1552.0
+offset_top = -1005.0
+offset_right = 2837.0
+offset_bottom = -173.0
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 
-[node name="Control" type="Control" parent="ArcadeNodes" unique_id=853950399]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="ArcadeNodes/Control" unique_id=924065829]
-layout_mode = 0
-offset_right = 960.0
-offset_bottom = 540.0
-texture = ExtResource("35_22kd2")
-
-[node name="TextureRect2" type="TextureRect" parent="ArcadeNodes/Control" unique_id=737277816]
-layout_mode = 0
-offset_right = 960.0
-offset_bottom = 540.0
-texture = ExtResource("36_75lj5")
+[node name="sprite" type="Sprite2D" parent="Artes Iniciais" unique_id=961108562]
+z_index = 4096
+position = Vector2(609, 417)
+scale = Vector2(3, 3)
+texture = ExtResource("31_3fbtg")
 
 [node name="BLACK MARGINS" type="Node2D" parent="." unique_id=1766270913]
 visible = false
@@ -188,19 +181,27 @@ position = Vector2(710.00006, 231)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("34_j2pq6")
 
-[node name="Artes Iniciais" type="ColorRect" parent="." unique_id=838513848]
-z_index = 4010
-offset_left = 1552.0
-offset_top = -1005.0
-offset_right = 2837.0
-offset_bottom = -173.0
-color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+[node name="ArcadeNodes" type="CanvasLayer" parent="." unique_id=1652421793]
 
-[node name="sprite" type="Sprite2D" parent="Artes Iniciais" unique_id=961108562]
-z_index = 4096
-position = Vector2(609, 417)
-scale = Vector2(3, 3)
-texture = ExtResource("31_3fbtg")
+[node name="Control" type="Control" parent="ArcadeNodes" unique_id=853950399]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="ArcadeNodes/Control" unique_id=924065829]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("35_22kd2")
+
+[node name="TextureRect2" type="TextureRect" parent="ArcadeNodes/Control" unique_id=737277816]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("36_75lj5")
 
 [node name="Game" type="Node2D" parent="." unique_id=1737794335]
 

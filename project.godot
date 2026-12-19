@@ -47,6 +47,7 @@ shark=""
 coin=""
 fish=""
 bubble=""
+player_boat=""
 
 [input]
 

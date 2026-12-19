@@ -1,12 +1,16 @@
 extends Node2D
 
+const GOLDEN_CLOUD = preload("uid://cn1bth23ec8ki")
+
 enum EVENTS_LIST{
 	RED_RAIN,
 	SHINY_RAIN,
 	BIG_TREASURE,
 	CEGONHAS,
 	CHEST_FISH,
-	PINGENTE
+	PINGENTE,
+	GOOD_CLOUD,
+	BAD_CLOUD
 }
 
 @onready var fish_spawner: FishSpawner = %Fish_Spawner
@@ -47,7 +51,6 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	event_index = 3
 	
 	match event_index:
 		0:
@@ -68,6 +71,12 @@ func spawn_event():
 		5:
 			banished_events.append(event_index)
 			fish_spawner.do_pingente()
+		6:
+			banished_events.append(event_index)
+			spawn_good_cloud()
+		7:
+			banished_events.append(event_index)
+			spawn_bad_cloud()
 		null:
 			push_error("evento invalido")
 	set_event_counter(big_cooldown)
@@ -83,3 +92,17 @@ func set_event_counter(big_cooldown: bool):
 		min_cooldown = 20
 		max_cooldown = 35
 	spawn_event_counter = randf_range(min_cooldown, max_cooldown)
+
+
+func spawn_good_cloud():
+	var good_cloud_instance := GOLDEN_CLOUD.instantiate()
+	add_child(good_cloud_instance)
+	var good_cloud: GoldenCloud = good_cloud_instance as GoldenCloud
+	good_cloud.start(false)
+
+
+func spawn_bad_cloud():
+	var bad_cloud_instance := GOLDEN_CLOUD.instantiate()
+	add_child(bad_cloud_instance)
+	var bad_cloud: GoldenCloud = bad_cloud_instance as GoldenCloud
+	bad_cloud.start(true)

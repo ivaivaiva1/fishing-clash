@@ -146,10 +146,21 @@ func update_fishs(fish_name: String, is_shiny: bool = false):
 		_:
 			pass
 	
-	blue_fish_area.disabled = false if has_blue_fishs > 1 else true
-	red_fish_area.disabled = false if has_red_fishs > 1 else true
-	golden_fish_area.disabled = false if has_golden_fishs > 1 else true
-	treasure_fish_area.disabled = true if bait_state == "treasure"  else false
+	#print("Blue fishs: ", has_blue_fishs)
+	#print("Red fishs: ", has_red_fishs)
+	#print("Golden fishs: ", has_golden_fishs)
+	#
+	#print("Blue fish area disabled: ", has_blue_fishs == 0)
+	blue_fish_area.set_deferred("disabled", has_blue_fishs == 0)
+
+	#print("Red fish area disabled: ", has_red_fishs == 0)
+	red_fish_area.set_deferred("disabled", has_red_fishs == 0)
+
+	#print("Golden fish area disabled: ", has_golden_fishs == 0)
+	golden_fish_area.set_deferred("disabled", has_golden_fishs == 0)
+
+	#print("Treasure fish area disabled: ", bait_state == "treasure")
+	treasure_fish_area.set_deferred("disabled", bait_state == "treasure")
 
 
 func reset_fishs():

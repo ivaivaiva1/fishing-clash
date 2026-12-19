@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://cn1bth23ec8ki"]
+
+[ext_resource type="Script" uid="uid://bjbleopqb6yk6" path="res://Scripts/Entitys/golden_cloud.gd" id="1_w16we"]
+[ext_resource type="Texture2D" uid="uid://cgs6qo6k4yec0" path="res://Sprites/Entitys/Golden Cloud/nuvem_dourada.png" id="2_c67si"]
+[ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="3_a7hx4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vy8g4"]
+atlas = ExtResource("2_c67si")
+region = Rect2(0, 96, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7hx4"]
+atlas = ExtResource("2_c67si")
+region = Rect2(0, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c67si"]
+atlas = ExtResource("2_c67si")
+region = Rect2(64, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0og4"]
+atlas = ExtResource("2_c67si")
+region = Rect2(64, 48, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wh3sf"]
+atlas = ExtResource("2_c67si")
+region = Rect2(128, 0, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5aoc"]
+atlas = ExtResource("2_c67si")
+region = Rect2(0, 48, 64, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a2u2h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vy8g4")
+}],
+"loop": 1,
+"name": &"bad",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7hx4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c67si")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j0og4")
+}],
+"loop": 1,
+"name": &"good",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wh3sf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5aoc")
+}],
+"loop": 1,
+"name": &"tired",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tq3v"]
+size = Vector2(74, 107)
+
+[node name="golden_cloud" type="CharacterBody2D" unique_id=1426476275]
+script = ExtResource("1_w16we")
+
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1485589954]
+unique_name_in_owner = true
+scale = Vector2(1.4, 1.4)
+sprite_frames = SubResource("SpriteFrames_a2u2h")
+animation = &"tired"
+autoplay = "default"
+
+[node name="sprite2" type="AnimatedSprite2D" parent="." unique_id=647703953]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(2, 1.5)
+sprite_frames = SubResource("SpriteFrames_a2u2h")
+animation = &"bad"
+autoplay = "default"
+
+[node name="sea_zigzag" type="Node2D" parent="." unique_id=713207932]
+script = ExtResource("3_a7hx4")
+zigzag_time = 0.6
+is_horizontal = false
+is_fish = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=206495329]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1129142438]
+position = Vector2(0, 43.5)
+shape = SubResource("RectangleShape2D_1tq3v")
