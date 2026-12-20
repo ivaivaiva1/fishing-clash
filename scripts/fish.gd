@@ -32,7 +32,7 @@ func _ready():
 		make_shiny(true)
 	
 	if pingente_rain:
-		if randf_range(0, 100) <= 30:
+		if randf_range(0, 100) <= 100:
 			pingente.visible = true
 			has_pingente = true
 	
