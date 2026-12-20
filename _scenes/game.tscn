@@ -77,6 +77,8 @@ shader_parameter/glass_tint = Color(0.92, 0.96, 1, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
 size = Vector2(852, 25.634823)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ug3l"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ir15t"]
 size = Vector2(89.443, 41.139)
 
@@ -419,6 +421,7 @@ position = Vector2(274, 121)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=1182121680]
+material = SubResource("ShaderMaterial_3ug3l")
 position = Vector2(274, 81.161804)
 shape = SubResource("RectangleShape2D_264po")
 
@@ -569,7 +572,6 @@ vertical_alignment = 1
 
 [node name="game_fps" type="Label" parent="Game" unique_id=1344983389]
 unique_name_in_owner = true
-visible = false
 offset_top = 224.0
 offset_right = 537.0
 offset_bottom = 256.0
@@ -578,6 +580,15 @@ text = "60 FPS"
 label_settings = ExtResource("18_1kice")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="blink" type="ColorRect" parent="Game" unique_id=526980852]
+unique_name_in_owner = true
+z_index = 4096
+offset_left = -114.0
+offset_top = -54.0
+offset_right = 806.0
+offset_bottom = 641.0
+color = Color(0, 0, 0, 0)
 
 [editable path="Game/PLAYERS INFO/PLAYER1INFO"]
 [editable path="Game/PLAYERS INFO/PLAYER2INFO"]

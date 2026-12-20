@@ -19,6 +19,7 @@ enum EVENTS_LIST{
 var banished_events: Array[int] = []
 @onready var spawn_event_counter: float = randf_range(20, 40)
 var last_event_is_checked: bool = false
+@onready var game_fps: Label = %game_fps
 
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _process(delta: float) -> void:
 		if spawn_event_counter < 10:
 			spawn_event()
 	
+	game_fps.text = str(int(spawn_event_counter))
 	#if Input.is_action_just_pressed("start_event"):
 		#spawn_event()
 
@@ -51,12 +53,15 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	
+	event_index = 1
 	match event_index:
 		0:
 			banished_events.append(event_index)
 			fish_spawner.do_red_rain()
 		1:
+			ScreenShake.do_screen_shake(3, 0.15)
+			blink_scenary()
+			await get_tree().create_timer(0.2).timeout
 			fish_spawner.do_shiny_rain()
 			big_cooldown = false
 		2:
@@ -106,3 +111,15 @@ func spawn_bad_cloud():
 	add_child(bad_cloud_instance)
 	var bad_cloud: GoldenCloud = bad_cloud_instance as GoldenCloud
 	bad_cloud.start(true)
+
+
+@onready var blink: ColorRect = %blink
+
+func blink_scenary():
+	blink.color = Color(0, 0, 0, 0)
+	
+	var tween = create_tween()
+	tween.tween_property(blink, "color:a", 1.0, 0.08)
+	tween.tween_property(blink, "color:a", 0.0, 0.5)\
+		.set_trans(Tween.TRANS_SINE)\
+		.set_ease(Tween.EASE_OUT)

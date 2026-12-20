@@ -57,7 +57,7 @@ func _process(delta: float) -> void:
 	
 	if game_timer > round_duration:
 		finish_round()
-	game_fps.text = str(Engine.get_frames_per_second())
+	#game_fps.text = str(Engine.get_frames_per_second())
 
 
 func finish_round():
