@@ -10,6 +10,7 @@ var player_name
 @export var golden_fish_list: Array[AnimatedSprite2D]
 @onready var treasure_sprite: AnimatedSprite2D = %treasure_sprite 
 @onready var coin_spawn_area: Area2D = %coin_spawn_area
+@onready var coins_area: Area2D = %CoinsArea
 @onready var bait_sprite: Sprite2D = %BaitSprite
 @export var coin_scene: PackedScene 
 @export var coin_jumping_scene: PackedScene 
@@ -51,8 +52,9 @@ var feedback_tween: Tween
 
 
 func _physics_process(delta):
+	teste()
 	var target_velocity_y = 0.0
-	
+	 
 	if Input.is_action_just_pressed(input_action):
 		boost_controller.do_boost()
 		#EffectSpawner.collect_coin_effect(global_position)
@@ -328,3 +330,57 @@ func _on_fishs_area_area_entered(area: Area2D) -> void:
 				break
 		bubble.destroy_bubble()
 		SfxManager.play_sfx(SoundsList.get_random_bubble())
+
+
+#func _on_check_coins_timer_timeout() -> void:
+	#if bait_sprite.modulate == Color.YELLOW:
+		#bait_sprite.modulate = Color.RED
+	#else:
+		#bait_sprite.modulate = Color.YELLOW
+	#
+	#var overlap_areas:= coins_area.get_overlapping_areas()
+	#var overlap_coins: Array[Node]
+	#
+	#for area in overlap_areas:
+		#if area.is_in_group("coin"):
+			#overlap_coins.append(area)
+	#
+	#for coin in overlap_coins:
+		#var fall_coin: FallingCoin
+		#for child in coin.get_parent().get_children():
+			#if child is FallingCoin:
+				#fall_coin = child as FallingCoin
+				#break
+		#
+		#if !fall_coin.is_alive: return
+		#fall_coin.is_alive = false
+		#EffectSpawner.points_label(fall_coin.points, fall_coin.global_position)
+		#player.add_points(fall_coin.points)
+		#fall_coin.is_collected()
+
+
+func teste() -> void:
+	if bait_sprite.modulate == Color.YELLOW:
+		bait_sprite.modulate = Color.RED
+	else:
+		bait_sprite.modulate = Color.YELLOW
+	
+	var overlap_areas:= coins_area.get_overlapping_areas()
+	var overlap_coins: Array[Node]
+	
+	for area in overlap_areas:
+		if area.is_in_group("coin"):
+			overlap_coins.append(area)
+	
+	for coin in overlap_coins:
+		var fall_coin: FallingCoin
+		for child in coin.get_parent().get_children():
+			if child is FallingCoin:
+				fall_coin = child as FallingCoin
+				break
+		
+		if !fall_coin.is_alive: return
+		fall_coin.is_alive = false
+		EffectSpawner.points_label(fall_coin.points, fall_coin.global_position)
+		player.add_points(fall_coin.points)
+		fall_coin.is_collected()

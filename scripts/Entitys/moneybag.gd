@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if !is_in_sea:
-		if global_position.y > 71:
+		if global_position.y > 84:
 			is_in_sea = true
 			hit_sea()
 			return

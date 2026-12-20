@@ -24,6 +24,7 @@ func _ready() -> void:
 
 
 func start():
+	zigzag_time = randf_range(zigzag_time/1.3, zigzag_time*1.3)
 	if is_fish:
 		zig_zague_tween()
 		return
@@ -97,7 +98,8 @@ func zig_zague_tween():
 
 
 func zig_zague2():
-	zigzag2_step(1)
+	var dir: int = [-1, 1].pick_random()
+	zigzag2_step(dir)
 
 
 func zigzag2_step(direction: int):

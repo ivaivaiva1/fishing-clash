@@ -196,10 +196,10 @@ func lerp_speed(delta: float) -> void:
 
 
 var was_flipedV: bool = false
-var chance_flipV: float = 5
+var chance_flipV: float = 2
 var chance_flipV_again: float = 50
 var was_flipedH: bool = false
-var chance_flipH: float = 5
+var chance_flipH: float = 2
 var chance_flipH_again: float = 50
 func MEME_SHARK():
 	var V_chance: float

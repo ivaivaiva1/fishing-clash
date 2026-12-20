@@ -36,6 +36,9 @@ size = Vector2(43, 54)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5rhwt"]
 size = Vector2(35, 39)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5rhwt"]
+radius = 98.005104
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_kp7mt"]
 atlas = ExtResource("6_xq470")
 region = Rect2(0, 0, 32, 32)
@@ -417,6 +420,7 @@ visible = false
 polygon = PackedVector2Array(6.443405, -0.054451942, 11.037558, -0.007088661, 13.074144, 1.982132, 13.074144, 3.734542, 12.174257, 3.6871786, 12.221621, 6.6236486, 15.016001, 8.660232, 15.016001, 14.248997, 11.132284, 18.085354, 4.5962715, 18.22744, -0.2820568, 13.207025, -0.42414474, 9.654843, 3.6016598, 5.8658495, 3.6016598, 5.8658495, 6.396042, 5.913213, 4.4541836, 4.7291517, 4.4541836, 1.982132)
 
 [node name="FishsArea" type="Area2D" parent="." unique_id=437022260 groups=["fish_on_bait"]]
+visible = false
 
 [node name="blue_fish_area" type="CollisionShape2D" parent="FishsArea" unique_id=1173155383]
 unique_name_in_owner = true
@@ -441,6 +445,19 @@ unique_name_in_owner = true
 position = Vector2(3.5, 17.5)
 shape = SubResource("RectangleShape2D_5rhwt")
 disabled = true
+
+[node name="CoinsArea" type="Area2D" parent="." unique_id=24079301]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CoinsArea" unique_id=505303798]
+position = Vector2(8, 10)
+shape = SubResource("CircleShape2D_5rhwt")
+debug_color = Color(0, 0.12156863, 0.69803923, 0.41960785)
+
+[node name="CheckCoinsTimer" type="Timer" parent="." unique_id=1461353893]
+unique_name_in_owner = true
+wait_time = 0.030000000000000002
+autostart = true
 
 [node name="blue fishs" type="Node2D" parent="." unique_id=1324939844]
 
@@ -795,4 +812,5 @@ position = Vector2(7.9215126, 9.993877)
 
 [connection signal="area_entered" from="BaitArea" to="." method="_on_bait_area_area_entered"]
 [connection signal="area_entered" from="FishsArea" to="." method="_on_fishs_area_area_entered"]
+[connection signal="timeout" from="CheckCoinsTimer" to="." method="_on_check_coins_timer_timeout"]
 [connection signal="area_entered" from="magnetic_behaviour/magnetic_area" to="magnetic_behaviour" method="_on_magnetic_area_area_entered"]
