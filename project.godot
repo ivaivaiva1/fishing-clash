@@ -48,6 +48,7 @@ coin=""
 fish=""
 bubble=""
 player_boat=""
+bait_coins=""
 
 [input]
 

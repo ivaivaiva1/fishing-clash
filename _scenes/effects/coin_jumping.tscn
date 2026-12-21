@@ -84,7 +84,7 @@ animations = [{
 radius = 39.802376
 
 [node name="coin_jumping" type="CharacterBody2D" unique_id=30085995]
-z_index = -50
+z_index = -12
 script = ExtResource("1_0m2je")
 max_pos_y = 800.0
 min_speed = 20.0
@@ -97,6 +97,7 @@ yellow_chance = 80.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=948127719 groups=["coin"]]
 unique_name_in_owner = true
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1063616410]
 modulate = Color(0.8333335, 0, 1, 1)
@@ -105,7 +106,6 @@ shape = SubResource("CircleShape2D_keamy")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=402700216]
 unique_name_in_owner = true
-z_index = 50
 material = SubResource("ShaderMaterial_4njp1")
 texture = ExtResource("3_6p50l")
 hframes = 6
@@ -133,13 +133,13 @@ texture = ExtResource("3_nrt1d")
 
 [node name="destroy_anim" type="AnimatedSprite2D" parent="." unique_id=1670964309]
 unique_name_in_owner = true
-visible = false
 z_index = 51
 material = SubResource("ShaderMaterial_psiw4")
 position = Vector2(-0.43708038, -0.21717072)
 sprite_frames = SubResource("SpriteFrames_8bt66")
-animation = &"reset"
 autoplay = "reset"
+frame = 5
+frame_progress = 1.0
 
 [node name="BaitArea" type="Area2D" parent="." unique_id=359578615]
 visible = false

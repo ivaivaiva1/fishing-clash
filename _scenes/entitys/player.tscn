@@ -192,7 +192,7 @@ texture = ExtResource("3_smehm")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="Sprite_Container" unique_id=1933868422]
 unique_name_in_owner = true
-z_index = -11
+z_index = -15
 material = SubResource("ShaderMaterial_lr3ee")
 position = Vector2(0, -57.09476)
 scale = Vector2(2, 2)

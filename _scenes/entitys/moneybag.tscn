@@ -11,9 +11,13 @@ shader = ExtResource("2_l8wca")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_pct = 0.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_1tq3v"]
+radius = 12.0415945
+
 [node name="moneybag" type="CharacterBody2D" unique_id=145409927]
 z_index = 1
 script = ExtResource("1_iu0r5")
+is_in_sea = null
 
 [node name="sprite_OLD" type="Sprite2D" parent="." unique_id=1555920023]
 unique_name_in_owner = true
@@ -40,3 +44,10 @@ texture = ExtResource("5_7wtpd")
 hframes = 3
 vframes = 4
 frame = 10
+
+[node name="Area2D" type="Area2D" parent="." unique_id=186710]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=970713099]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_1tq3v")

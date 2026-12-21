@@ -2,7 +2,7 @@ extends Node2D
 class_name FallingCoin
 
 var points: int = 10
-var father_obj
+var jumping_coin: CoinJumping
 @onready var sprite: Sprite2D = %Sprite
 var is_alive: bool = true
 @onready var destroy_anim: AnimatedSprite2D = %destroy_anim
@@ -16,55 +16,53 @@ var is_alive: bool = true
 
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
-	father_obj = get_parent()
-	var jumping_coin: CoinJumping = father_obj as CoinJumping
+	jumping_coin = get_parent() as CoinJumping
+	var jumping_coin: CoinJumping = jumping_coin as CoinJumping
 	
-	if randf_range(0, 100) < father_obj.purple_chance:
+	if randf_range(0, 100) < jumping_coin.purple_chance:
 		sprite.texture = texture_purple
-		points = father_obj.purple_value
-		father_obj.scale = Vector2(0.11, 0.11)
+		points = jumping_coin.purple_value
+		jumping_coin.scale = Vector2(0.11, 0.11)
 		jumping_coin.max_velocity = randf_range(70/1.2, 70*1.2)
-	elif randf_range(0, 100) < father_obj.red_chance:
+	elif randf_range(0, 100) < jumping_coin.red_chance:
 		sprite.texture = texture_red
-		points = father_obj.red_value
-		father_obj.scale = Vector2(1.3, 1.3)
+		points = jumping_coin.red_value
+		jumping_coin.scale = Vector2(1.3, 1.3)
 		jumping_coin.max_velocity = randf_range(60/1.2, 60*1.2)
-	elif randf_range(0, 100) < father_obj.blue_chance:
+	elif randf_range(0, 100) < jumping_coin.blue_chance:
 		sprite.texture = texture_blue
-		points = father_obj.blue_value
-		father_obj.scale = Vector2(1.35, 1.35)
+		points = jumping_coin.blue_value
+		jumping_coin.scale = Vector2(1.35, 1.35)
 		jumping_coin.max_velocity = randf_range(50/1.2, 50*1.2)
-	elif randf_range(0, 100) < father_obj.yellow_chance:
+	elif randf_range(0, 100) < jumping_coin.yellow_chance:
 		sprite.texture = texture_gold
-		points = father_obj.yellow_value
-		father_obj.scale = Vector2(1.3, 1.3)
+		points = jumping_coin.yellow_value
+		jumping_coin.scale = Vector2(1.3, 1.3)
 		jumping_coin.max_velocity = randf_range(40/1.2, 40*1.2)
 	else:
 		sprite.texture = texture_mini
-		points = father_obj.mini_value
-		father_obj.scale = Vector2(0.9, 0.9)
+		points = jumping_coin.mini_value
+		jumping_coin.scale = Vector2(0.9, 0.9)
 		jumping_coin.max_velocity = randf_range(30/1.2, 30*1.2)
 
 
-
-
-func is_collected():
-	#if father_obj.is_paused && !father_obj.can_be_picked: return
-	if is_alive: return
-	is_alive = false
+func is_collected(player: Player):
 	var tween = create_tween()
 	
 	tween.parallel().tween_property(sprite.material, "shader_parameter/flash_pct", 0.9, 0.7)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 	
-	tween.finished.connect(func(): destroy_coin_anim())
+	tween.finished.connect(func(): destroy_coin_anim(player))
 
 
-func destroy_coin_anim():
-	father_obj.stop()
+func destroy_coin_anim(player: Player):
+	jumping_coin.stop()
+	player.add_points(points)
+	EffectSpawner.points_label(points, global_position)
 	sprite.visible = false
+	jumping_coin.stop_all = true
 	destroy_anim.play("default")
 	
 	await destroy_anim.animation_finished
-	father_obj.auto_destroy()
+	jumping_coin.auto_destroy()

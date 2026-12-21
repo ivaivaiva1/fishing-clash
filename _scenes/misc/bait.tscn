@@ -37,7 +37,7 @@ size = Vector2(43, 54)
 size = Vector2(35, 39)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5rhwt"]
-radius = 98.005104
+radius = 62.514
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kp7mt"]
 atlas = ExtResource("6_xq470")
@@ -446,17 +446,17 @@ position = Vector2(3.5, 17.5)
 shape = SubResource("RectangleShape2D_5rhwt")
 disabled = true
 
-[node name="CoinsArea" type="Area2D" parent="." unique_id=24079301]
+[node name="CoinsArea" type="Area2D" parent="." unique_id=24079301 groups=["bait_coins"]]
 unique_name_in_owner = true
+position = Vector2(8, 12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoinsArea" unique_id=505303798]
-position = Vector2(8, 10)
 shape = SubResource("CircleShape2D_5rhwt")
 debug_color = Color(0, 0.12156863, 0.69803923, 0.41960785)
 
 [node name="CheckCoinsTimer" type="Timer" parent="." unique_id=1461353893]
 unique_name_in_owner = true
-wait_time = 0.030000000000000002
+wait_time = 0.1
 autostart = true
 
 [node name="blue fishs" type="Node2D" parent="." unique_id=1324939844]
