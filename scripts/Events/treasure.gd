@@ -8,12 +8,8 @@ var spawn_treasure: SpawnTreasure
 @onready var zig_zag: ZigZag = %zig_zag
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#global_position.x = get_viewport().get_camera_2d().get_screen_center_position().x
-	#global_position.y = 800
 	treasure_appear()
-
 
 
 func treasure_appear():
@@ -24,7 +20,6 @@ func treasure_appear():
 		.set_ease(Tween.EASE_OUT)
 	await tween.finished
 	zig_zag.start()
-
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

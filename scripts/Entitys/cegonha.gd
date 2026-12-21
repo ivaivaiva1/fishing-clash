@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var moneybag_pos: float = randf_range(26, 510) 
+var moneybag_pos: float = randf_range(26, 480) 
 var min_speed: float = 350
 var max_speed: float = 450
 var speed: float = randf_range(min_speed, max_speed)

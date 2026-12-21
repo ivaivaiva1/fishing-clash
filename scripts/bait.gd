@@ -200,8 +200,9 @@ func spawn_coin_falling():
 	
 	var coin = coin_jumping_scene.instantiate()
 	coin.global_position = spawn_pos
-	
 	get_tree().current_scene.add_child(coin)
+	var coin_jumping = coin as CoinJumping
+	coin_jumping.in_sea = true
 
 
 func spawn_coin_jumping():
@@ -321,6 +322,7 @@ func _on_fishs_area_area_entered(area: Area2D) -> void:
 
 
 func _on_check_coins_timer_timeout() -> void:
+	if bait_state == "treasure": return
 	var overlap_areas:= coins_area.get_overlapping_areas()
 	var overlap_coins: Array[Node]
 	

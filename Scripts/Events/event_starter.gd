@@ -40,8 +40,8 @@ func _process(delta: float) -> void:
 			spawn_event()
 	
 	game_fps.text = str(int(spawn_event_counter))
-	#if Input.is_action_just_pressed("start_event"):
-		#spawn_event()
+	if Input.is_action_just_pressed("treasure"):
+		spawn_event()
 
 
 func spawn_event():
@@ -53,7 +53,7 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	event_index = 3
+	event_index = 2
 	match event_index:
 		0:
 			banished_events.append(event_index)
