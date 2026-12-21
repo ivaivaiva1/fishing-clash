@@ -14,28 +14,19 @@ var game_manager: GameManager
 var mass: float = 10
 var collision_timer: float 
 var boat_size: float
-#@onready var sprite: Sprite2D = %Sprite
-#@onready var sprite_arrow: Sprite2D = %arrow_sprite
-#@onready var sprite_bait: Sprite2D = %BaitSprite
 var texture_boat2: Texture2D = load("res://artes joao/13-04-2026/barco_nana_motor_purpledress.png")
 var texture_arrow2: Texture2D = load("res://artes joao/player_arrows/seta roxa.png")
 var texture_bait2: Texture2D = load("res://artes joao/14.04.26/isca/isca 2 cinza rosa.png")
 @onready var col: CollisionShape2D = %CollisionShape2D
-@onready var players_head: Marker2D = %players_head
+@onready var player_head: Marker2D = %players_head
+@onready var sprite: AnimatedSprite2D = %Sprite
+@onready var sprite_container: Node2D = %Sprite_Container
+@onready var label: Label = %Label
 
 
 func _ready() -> void:
 	boat_size = col.shape.size.x
 	skin_handler.set_skins(current_player)
-
-
-func _on_area_2d_area_entered(area: Area2D) -> void:
-	if(area.is_in_group("bait")):
-		var bait: Bait = area.get_parent()
-		if(bait.points == 0): return
-		EffectSpawner.points_label(bait.points, players_head.global_position, self)
-		add_points(bait.points)
-		bait.reset()
 
 
 func add_points(value: int):
@@ -90,3 +81,95 @@ func _physics_process(_delta: float) -> void:
 			else:
 				var other_player: Player = other as Player
 				send_collision_data(other_player)
+
+
+func collect_fish_anim():
+	do_blink()
+	pump_yuumy()
+	jump_yuumy()
+
+
+var blink_tween: Tween
+func do_blink():
+	if blink_tween:
+		blink_tween.kill()
+	
+	sprite.material.set_shader_parameter("flash_pct", 0.0)
+	
+	blink_tween = create_tween()
+	blink_tween.set_trans(Tween.TRANS_BACK)
+	blink_tween.set_ease(Tween.EASE_OUT)
+	
+	blink_tween.tween_property(
+		sprite.material,
+		"shader_parameter/flash_pct",
+		1,
+		0.05
+	)
+	
+	blink_tween.tween_property(
+		sprite.material,
+		"shader_parameter/flash_pct",
+		0.0,
+		0.02
+	)
+
+
+var pump_tween: Tween
+func pump_yuumy():
+	if pump_tween:
+		pump_tween.kill()
+	
+	var original_scale := Vector2(2, 2)
+	sprite.scale = original_scale
+	
+	pump_tween = create_tween()
+	pump_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pump_tween.tween_property(
+		sprite,
+		"scale",
+		original_scale * 1.05,
+		0.08
+	)
+	
+	pump_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	pump_tween.tween_property(
+		sprite,
+		"scale",
+		original_scale,
+		0.12
+	)
+
+var jump_tween: Tween
+func jump_yuumy():
+	if jump_tween:
+		jump_tween.kill()
+	sprite.rotation_degrees = 0
+	jump_tween = create_tween()
+	jump_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	jump_tween.parallel().tween_property(
+		sprite,
+		"offset:y",
+		-2.5,
+		0.07
+	)
+	jump_tween.parallel().tween_property(
+		sprite,
+		"rotation_degrees",
+		-3.5,
+		0.07
+	)
+	
+	jump_tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	jump_tween.tween_property(
+		sprite,
+		"offset:y",
+		0,
+		0.03
+	)
+	jump_tween.parallel().tween_property(
+		sprite,
+		"rotation_degrees",
+		0,
+		0.03
+	)

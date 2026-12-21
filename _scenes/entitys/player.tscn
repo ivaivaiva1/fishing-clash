@@ -29,11 +29,11 @@ shader_parameter/flash_pct = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7aift"]
 atlas = ExtResource("4_itioc")
-region = Rect2(0, 0, 64, 64)
+region = Rect2(0, 0, 64, 25)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_27r0q"]
 atlas = ExtResource("4_itioc")
-region = Rect2(64, 0, 64, 64)
+region = Rect2(64, 0, 64, 25)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_bjv7e"]
 animations = [{
@@ -169,10 +169,12 @@ script = ExtResource("1_tuyoq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1127423675 groups=["player_boat"]]
 unique_name_in_owner = true
+visible = false
 position = Vector2(-0.06036949, -48.452816)
 shape = SubResource("RectangleShape2D_tuyoq")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1660507717]
+visible = false
 position = Vector2(-0.12500381, -0.7496753)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1227957482]
@@ -180,6 +182,7 @@ position = Vector2(0.0031776428, 1.0859885)
 shape = SubResource("RectangleShape2D_1kice")
 
 [node name="Sprite_Container" type="Node2D" parent="." unique_id=1050047663]
+unique_name_in_owner = true
 
 [node name="SpriteOld" type="Sprite2D" parent="Sprite_Container" unique_id=1452784344]
 visible = false
@@ -194,10 +197,11 @@ texture = ExtResource("3_smehm")
 unique_name_in_owner = true
 z_index = -15
 material = SubResource("ShaderMaterial_lr3ee")
-position = Vector2(0, -57.09476)
+position = Vector2(0, -21.09476)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_bjv7e")
 autoplay = "default"
+frame_progress = 0.847215
 
 [node name="Sprite2" type="AnimatedSprite2D" parent="Sprite_Container" unique_id=627679052]
 unique_name_in_owner = true
@@ -223,7 +227,7 @@ texture = ExtResource("16_a8ls1")
 
 [node name="bait" parent="." unique_id=2134355700 instance=ExtResource("8_smehm")]
 unique_name_in_owner = true
-position = Vector2(-7.9215126, 2.786106)
+position = Vector2(0, -0.094760895)
 
 [node name="collision_effect" type="Node2D" parent="." unique_id=181386071]
 unique_name_in_owner = true
@@ -239,6 +243,16 @@ script = ExtResource("4_qfm1y")
 
 [node name="players_head" type="Marker2D" parent="." unique_id=776894364]
 unique_name_in_owner = true
-position = Vector2(0, -56.754818)
+position = Vector2(0, -27.09476)
+
+[node name="Label" type="Label" parent="." unique_id=1957374662]
+unique_name_in_owner = true
+offset_left = -19.0
+offset_top = -73.09476
+offset_right = 21.0
+offset_bottom = -50.094757
+text = "20"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -80,10 +80,16 @@ size = Vector2(815, 435)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rf3b4"]
 size = Vector2(262, 531)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22kd2"]
+size = Vector2(1473, 49.999992)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ug3l"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
 size = Vector2(1473, 24.999994)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ug3l"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75lj5"]
+size = Vector2(1473, 16.499996)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ir15t"]
 size = Vector2(89.443, 41.139)
@@ -443,8 +449,8 @@ position = Vector2(-14, -56.099174)
 position = Vector2(-1, -1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=1412709921]
-position = Vector2(274, 127.599174)
-shape = SubResource("RectangleShape2D_264po")
+position = Vector2(274, 140.09918)
+shape = SubResource("RectangleShape2D_22kd2")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=1182121680]
 material = SubResource("ShaderMaterial_3ug3l")
@@ -452,8 +458,8 @@ position = Vector2(274, 81.161804)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=939987592]
-position = Vector2(312, 550.0992)
-shape = SubResource("RectangleShape2D_264po")
+position = Vector2(312, 554.3492)
+shape = SubResource("RectangleShape2D_75lj5")
 
 [node name="BOAT_CLONE1" type="StaticBody2D" parent="Game/limits" unique_id=1406970048 groups=["player"]]
 position = Vector2(-1, -1)

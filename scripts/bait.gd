@@ -17,6 +17,8 @@ var treasure_scale: Vector2
 var points = 0
 @onready var bait_fishs: BaitFishs = %bait_fishs
 @onready var treasure_sprite: AnimatedSprite2D = %treasure_sprite 
+var sell_fish_cooldown: float = 0.15
+var sell_fish_timer: float = 0
 
 
 func _ready() -> void:
@@ -28,7 +30,6 @@ func _ready() -> void:
 	bait_sprite.material = bait_sprite.material.duplicate()
 
 
-
 const SWIM_FORCE = 500.0
 const MAX_SPEED = 100
 const ACCELERATION = 300
@@ -38,9 +39,10 @@ const boost_time = 0.2
 var peso: float = 1
 @onready var boost_controller: BoostController = %boost_controller
 var feedback_tween: Tween
-
-
 func _physics_process(delta):
+	player.label.text = str(peso)
+	check_sell_fish(delta)
+	
 	var target_velocity_y = 0.0
 	 
 	if Input.is_action_just_pressed(input_action):
@@ -67,11 +69,18 @@ func _physics_process(delta):
 	var adjusted_boost = actual_boost / (peso / 2)
 	if(actual_boost > 0): target_velocity_y -= adjusted_boost
 	
-	
-	# Ajusta suavemente a velocidade atual em direção àvelocidade alvo
 	velocity.y = move_toward(velocity.y, target_velocity_y, ACCELERATION * delta)
 	
 	move_and_slide()
+
+
+func check_sell_fish(delta: float):
+	if sell_fish_timer <= 0:
+		if abs(global_position.y - player.global_position.y) < 20:
+			sell_fish_timer = sell_fish_cooldown
+			bait_fishs.sell_fish()
+	else:
+		sell_fish_timer -= delta
 
 
 func get_treasure(treasure_peso: float, treasure_points: float) -> void:
@@ -99,7 +108,7 @@ func get_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny:
 	elif player_name == "player4":
 		GlobalVars.player4_peso = peso
 	
-	bait_fishs.update_fishs(fish_name, is_shiny)
+	bait_fishs.add_fish(fish_name, fish_peso, fish_points, is_shiny)
 
 
 func reset():

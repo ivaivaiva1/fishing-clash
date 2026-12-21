@@ -25,7 +25,7 @@ func _physics_process(delta):
 		direction = Input.get_axis("move_left4", "move_right4")
 	
 	if direction != 0:
-		sprite.flip_h = direction < 0
+		player.sprite_container.scale.x = abs(player.sprite_container.scale.x) * (-1 if direction < 0 else 1)
 	
 	var current_velocity = player.character_body.velocity.x
 	

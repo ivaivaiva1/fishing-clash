@@ -395,7 +395,7 @@ unique_name_in_owner = true
 z_index = -10
 texture_filter = 1
 material = SubResource("ShaderMaterial_f1ej7")
-position = Vector2(7.3990955, 8.591688)
+position = Vector2(-0.5018234, -1.3674688)
 texture = ExtResource("4_xr7ih")
 
 [node name="body" type="CollisionShape2D" parent="." unique_id=34252366]
@@ -413,6 +413,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="bait_fishs" type="Node2D" parent="." unique_id=2017171586 node_paths=PackedStringArray("blue_fish_list", "red_fish_list", "golden_fish_list")]
 unique_name_in_owner = true
+position = Vector2(-7.900919, -9.959157)
 script = ExtResource("6_opc6d")
 blue_fish_list = [NodePath("../blue fishs/blue_fish 1"), NodePath("../blue fishs/blue_fish 2"), NodePath("../blue fishs/blue_fish 3"), NodePath("../blue fishs/blue_fish 4"), NodePath("../blue fishs/blue_fish 5"), NodePath("../blue fishs/blue_fish 6"), NodePath("../blue fishs/blue_fish 7"), NodePath("../blue fishs/blue_fish 8"), NodePath("../blue fishs/blue_fish 9"), NodePath("../blue fishs/blue_fish 10")]
 red_fish_list = [NodePath("../red fishs/red_fish 0"), NodePath("../red fishs/red_fish 1"), NodePath("../red fishs/red_fish 2"), NodePath("../red fishs/red_fish 3"), NodePath("../red fishs/red_fish 4"), NodePath("../red fishs/red_fish 20"), NodePath("../red fishs/red_fish 21"), NodePath("../red fishs/red_fish 22"), NodePath("../red fishs/red_fish 23"), NodePath("../red fishs/red_fish 24")]
@@ -453,6 +454,7 @@ disabled = true
 
 [node name="CoinsArea" type="Area2D" parent="." unique_id=24079301 groups=["bait_coins"]]
 unique_name_in_owner = true
+visible = false
 position = Vector2(8, 12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoinsArea" unique_id=505303798]
@@ -465,6 +467,7 @@ wait_time = 0.1
 autostart = true
 
 [node name="blue fishs" type="Node2D" parent="." unique_id=1324939844]
+position = Vector2(-7.900919, -9.959157)
 
 [node name="blue_fish 6" type="AnimatedSprite2D" parent="blue fishs" unique_id=1404290910]
 unique_name_in_owner = true
@@ -587,6 +590,7 @@ frame_progress = 0.0103795
 flip_h = true
 
 [node name="red fishs" type="Node2D" parent="." unique_id=965937025]
+position = Vector2(-7.900919, -9.959157)
 
 [node name="red_fish 24" type="AnimatedSprite2D" parent="red fishs" unique_id=157052520]
 unique_name_in_owner = true
@@ -709,6 +713,7 @@ frame_progress = 0.716382
 flip_h = true
 
 [node name="golden fish" type="Node2D" parent="." unique_id=1293734848]
+position = Vector2(-7.900919, -9.959157)
 
 [node name="golden_fish 5" type="AnimatedSprite2D" parent="golden fish" unique_id=329191062]
 unique_name_in_owner = true
@@ -809,11 +814,11 @@ shape = SubResource("CircleShape2D_er5pq")
 
 [node name="coin_pos" type="Marker2D" parent="." unique_id=949209663]
 unique_name_in_owner = true
-position = Vector2(8.936768, -5.5390196)
+position = Vector2(0.122117996, -15.498177)
 
 [node name="middle_pos" type="Marker2D" parent="." unique_id=698584008]
 unique_name_in_owner = true
-position = Vector2(7.9215126, 9.993877)
+position = Vector2(0.020593643, 0.03472042)
 
 [connection signal="area_entered" from="BaitArea" to="." method="_on_bait_area_area_entered"]
 [connection signal="area_entered" from="FishsArea" to="." method="_on_fishs_area_area_entered"]
