@@ -5,36 +5,25 @@ class_name Bait
 var input_action := ""
 var player: Player
 var player_name
-@export var blue_fish_list: Array[AnimatedSprite2D] 
-@export var red_fish_list: Array[AnimatedSprite2D] 
-@export var golden_fish_list: Array[AnimatedSprite2D]
-@onready var treasure_sprite: AnimatedSprite2D = %treasure_sprite 
 @onready var coin_spawn_area: Area2D = %coin_spawn_area
 @onready var coins_area: Area2D = %CoinsArea
 @onready var bait_sprite: Sprite2D = %BaitSprite
 @export var coin_scene: PackedScene 
 @export var coin_jumping_scene: PackedScene 
 var bait_state: String = "free"
-var points = 0
-var has_blue_fishs = 0
-var has_red_fishs = 0
-var has_golden_fishs = 0
 var treasure_scale: Vector2
 @onready var coin_pos: Marker2D = %coin_pos
 @onready var middle_pos: Marker2D = %middle_pos
-
-
-# Areas
-@onready var blue_fish_area: CollisionShape2D = %blue_fish_area
-@onready var red_fish_area: CollisionShape2D = %red_fish_area
-@onready var golden_fish_area: CollisionShape2D = %golden_fish_area
-@onready var treasure_fish_area: CollisionShape2D = %treasure_fish_area
+var points = 0
+@onready var bait_fishs: BaitFishs = %bait_fishs
+@onready var treasure_sprite: AnimatedSprite2D = %treasure_sprite 
 
 
 func _ready() -> void:
 	player = get_parent()
 	player_name = player.player_name
 	input_action = player.player_name
+	bait_fishs.start(self)
 	treasure_sprite.material = treasure_sprite.material.duplicate()
 	bait_sprite.material = bait_sprite.material.duplicate()
 
@@ -85,6 +74,18 @@ func _physics_process(delta):
 	move_and_slide()
 
 
+func get_treasure(treasure_peso: float, treasure_points: float) -> void:
+	bait_state = "treasure"
+	peso += treasure_peso
+	points += treasure_points
+	if(player_name == "player1"):
+		GlobalVars.player1_peso = peso
+	else:
+		GlobalVars.player2_peso = peso
+	
+	bait_fishs.update_fishs("treasure")
+
+
 func get_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny: bool) -> void:
 	bait_state = "catch"
 	peso += fish_peso 
@@ -98,90 +99,14 @@ func get_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny:
 	elif player_name == "player4":
 		GlobalVars.player4_peso = peso
 	
-	update_fishs(fish_name, is_shiny)
-
-
-func get_treasure(treasure_peso: float, treasure_points: float) -> void:
-	bait_state = "treasure"
-	peso += treasure_peso
-	points += treasure_points
-	if(player_name == "player1"):
-		GlobalVars.player1_peso = peso
-	else:
-		GlobalVars.player2_peso = peso
-	
-	update_fishs("treasure")
-
-
-func update_fishs(fish_name: String, is_shiny: bool = false):
-	match fish_name:
-		"blue":
-			has_blue_fishs += 1
-			if(blue_fish_list.size() < has_blue_fishs): return
-			var target_sprite = blue_fish_list[has_blue_fishs - 1]
-			target_sprite.visible = true
-			if !is_shiny:
-				target_sprite.play("default")
-			else:
-				target_sprite.play("shiny")
-		"red":
-			has_red_fishs += 1
-			if(red_fish_list.size() < has_red_fishs): return
-			var target_sprite = red_fish_list[has_red_fishs - 1]
-			target_sprite.visible = true
-			if !is_shiny:
-				target_sprite.play("default")
-			else:
-				target_sprite.play("shiny")
-		"golden":
-			has_golden_fishs += 1
-			if(golden_fish_list.size() < has_golden_fishs): return
-			var target_sprite = golden_fish_list[has_golden_fishs - 1]
-			target_sprite.visible = true
-			if !is_shiny:
-				target_sprite.play("default")
-			else:
-				target_sprite.play("shiny")
-		"treasure":
-			treasure_sprite.visible = true
-		_:
-			pass
-	
-	#print("Blue fishs: ", has_blue_fishs)
-	#print("Red fishs: ", has_red_fishs)
-	#print("Golden fishs: ", has_golden_fishs)
-	#
-	#print("Blue fish area disabled: ", has_blue_fishs == 0)
-	blue_fish_area.set_deferred("disabled", has_blue_fishs == 0)
-
-	#print("Red fish area disabled: ", has_red_fishs == 0)
-	red_fish_area.set_deferred("disabled", has_red_fishs == 0)
-
-	#print("Golden fish area disabled: ", has_golden_fishs == 0)
-	golden_fish_area.set_deferred("disabled", has_golden_fishs == 0)
-
-	#print("Treasure fish area disabled: ", bait_state == "treasure")
-	treasure_fish_area.set_deferred("disabled", bait_state == "treasure")
-
-
-func reset_fishs():
-	for fish in blue_fish_list:
-		fish.visible = false
-	for fish in red_fish_list:
-		fish.visible = false
-	for fish in golden_fish_list:
-		fish.visible = false
-	treasure_sprite.visible = false
-	has_blue_fishs = 0
-	has_red_fishs = 0
-	has_golden_fishs = 0
+	bait_fishs.update_fishs(fish_name, is_shiny)
 
 
 func reset():
 	bait_state = "free"
 	peso = 1
 	points = 0
-	reset_fishs()
+	bait_fishs.reset_fishs()
 
 
 func spawn_coin_falling():

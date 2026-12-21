@@ -6,6 +6,7 @@
 [ext_resource type="Shader" uid="uid://dltsjnvd5v5sk" path="res://Shaders/shake.gdshader" id="3_yu7fc"]
 [ext_resource type="Texture2D" uid="uid://bfknudkvo2ya4" path="res://artes joao/14.04.26/isca/isca 2.png" id="4_xr7ih"]
 [ext_resource type="Texture2D" uid="uid://oxc2xlbgd8xw" path="res://Sprites/Fish Sprites/gold_fish.png" id="5_up2ac"]
+[ext_resource type="Script" uid="uid://blm0w2x3nk3pw" path="res://Scripts/Player/bait_fishs.gd" id="6_opc6d"]
 [ext_resource type="Texture2D" uid="uid://bsw56ryji4eos" path="res://Sprites/Fish Sprites/blue_fish.png" id="6_xq470"]
 [ext_resource type="Texture2D" uid="uid://cd1ve8npy0abc" path="res://Sprites/Fish Sprites/blue_fish_shiny.png" id="7_5rhwt"]
 [ext_resource type="Texture2D" uid="uid://bj7iplhc0ajfs" path="res://Sprites/Fish Sprites/big_fish.png" id="7_up2ac"]
@@ -384,11 +385,8 @@ size = Vector2(10.912278, 2.0125682)
 [sub_resource type="CircleShape2D" id="CircleShape2D_er5pq"]
 radius = 49.839355
 
-[node name="bait" type="CharacterBody2D" unique_id=2134355700 node_paths=PackedStringArray("blue_fish_list", "red_fish_list", "golden_fish_list")]
+[node name="bait" type="CharacterBody2D" unique_id=2134355700]
 script = ExtResource("1_er5pq")
-blue_fish_list = [NodePath("blue fishs/blue_fish 1"), NodePath("blue fishs/blue_fish 2"), NodePath("blue fishs/blue_fish 3"), NodePath("blue fishs/blue_fish 4"), NodePath("blue fishs/blue_fish 5"), NodePath("blue fishs/blue_fish 6"), NodePath("blue fishs/blue_fish 7"), NodePath("blue fishs/blue_fish 8"), NodePath("blue fishs/blue_fish 9"), NodePath("blue fishs/blue_fish 10")]
-red_fish_list = [NodePath("red fishs/red_fish 0"), NodePath("red fishs/red_fish 1"), NodePath("red fishs/red_fish 2"), NodePath("red fishs/red_fish 3"), NodePath("red fishs/red_fish 4"), NodePath("red fishs/red_fish 24"), NodePath("red fishs/red_fish 23"), NodePath("red fishs/red_fish 22"), NodePath("red fishs/red_fish 21"), NodePath("red fishs/red_fish 20")]
-golden_fish_list = [NodePath("golden fish/golden_fish 1"), NodePath("golden fish/golden_fish 2"), NodePath("golden fish/golden_fish 3"), NodePath("golden fish/golden_fish 4"), NodePath("golden fish/golden_fish 5")]
 coin_scene = ExtResource("2_5nkbj")
 coin_jumping_scene = ExtResource("3_xq470")
 
@@ -412,6 +410,13 @@ offset_right = 15.0
 offset_bottom = 15.0
 color = Color(1, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
+
+[node name="bait_fishs" type="Node2D" parent="." unique_id=2017171586 node_paths=PackedStringArray("blue_fish_list", "red_fish_list", "golden_fish_list")]
+unique_name_in_owner = true
+script = ExtResource("6_opc6d")
+blue_fish_list = [NodePath("../blue fishs/blue_fish 1"), NodePath("../blue fishs/blue_fish 2"), NodePath("../blue fishs/blue_fish 3"), NodePath("../blue fishs/blue_fish 4"), NodePath("../blue fishs/blue_fish 5"), NodePath("../blue fishs/blue_fish 6"), NodePath("../blue fishs/blue_fish 7"), NodePath("../blue fishs/blue_fish 8"), NodePath("../blue fishs/blue_fish 9"), NodePath("../blue fishs/blue_fish 10")]
+red_fish_list = [NodePath("../red fishs/red_fish 0"), NodePath("../red fishs/red_fish 1"), NodePath("../red fishs/red_fish 2"), NodePath("../red fishs/red_fish 3"), NodePath("../red fishs/red_fish 4"), NodePath("../red fishs/red_fish 20"), NodePath("../red fishs/red_fish 21"), NodePath("../red fishs/red_fish 22"), NodePath("../red fishs/red_fish 23"), NodePath("../red fishs/red_fish 24")]
+golden_fish_list = [NodePath("../golden fish/golden_fish 1"), NodePath("../golden fish/golden_fish 2"), NodePath("../golden fish/golden_fish 3"), NodePath("../golden fish/golden_fish 4"), NodePath("../golden fish/golden_fish 5")]
 
 [node name="BaitArea" type="Area2D" parent="." unique_id=446967912 groups=["bait"]]
 visible = false
