@@ -52,72 +52,96 @@ func update_fishs(fish_name: String, is_shiny: bool = false) -> AnimatedSprite2D
 	match fish_name:
 		"blue":
 			has_blue_fishs += 1
-			if blue_fish_list.size() < has_blue_fishs: return null
-
-			var target_sprite = blue_fish_list[has_blue_fishs - 1]
-			target_sprite.visible = true
-			target_sprite.play("shiny" if is_shiny else "default")
-			return target_sprite
-
+			return show_fish(blue_fish_list, has_blue_fishs, is_shiny)
+	
 		"red":
 			has_red_fishs += 1
-			if red_fish_list.size() < has_red_fishs: return null
-
-			var target_sprite = red_fish_list[has_red_fishs - 1]
-			target_sprite.visible = true
-			target_sprite.play("shiny" if is_shiny else "default")
-			return target_sprite
-
+			return show_fish(red_fish_list, has_red_fishs, is_shiny)
+	
 		"golden":
 			has_golden_fishs += 1
-			if golden_fish_list.size() < has_golden_fishs: return null
-	
-			var target_sprite = golden_fish_list[has_golden_fishs - 1]
-			target_sprite.visible = true
-			target_sprite.play("shiny" if is_shiny else "default")
-			return target_sprite
+			return show_fish(golden_fish_list, has_golden_fishs, is_shiny)
 	
 		"treasure":
 			treasure_sprite.visible = true
+			return treasure_sprite
 	
 	return null
 
 
-func sell_fish() -> void:
-	var fish_info: FishInfo = caught_fishs.pop_back()
-	var fish_sprite = fish_info.sprite
+func show_fish(fish_list: Array[AnimatedSprite2D], amount: int, is_shiny: bool) -> AnimatedSprite2D:
+	if amount > fish_list.size():
+		return null
 	
-	if fish_sprite == null:
-		return
+	var target_sprite = fish_list[amount - 1]
+	target_sprite.visible = true
+	target_sprite.play("shiny" if is_shiny else "default")
+	return target_sprite
+
+
+func sell_fish() -> void:
+	if caught_fishs.is_empty(): return
+	
+	var fish_info: FishInfo = caught_fishs.pop_back()
+	var player = bait.player
+	var template: AnimatedSprite2D = fish_info.sprite
+	
+	if template != null: template.visible = false
+	
+	match fish_info.fish_name:
+		"blue":
+			has_blue_fishs -= 1
+			if template == null: template = blue_fish_list.slice(-5).pick_random()
+		"red":
+			has_red_fishs -= 1
+			if template == null: template = red_fish_list.slice(-5).pick_random()
+		"golden":
+			has_golden_fishs -= 1
+			if template == null: template = golden_fish_list.slice(-5).pick_random()
 	
 	bait.peso = max(1, bait.peso - fish_info.peso)
-	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_BACK)
-	tween.set_ease(Tween.EASE_IN)
 	
-	tween.tween_property(fish_sprite, "global_position", bait.player.player_head.global_position, 0.35)
+	if template != null:
+		await animate_fish(template, player, fish_info.is_shiny)
+		player.collect_fish_anim()
+	
+	player.add_points(fish_info.points)
+
+
+func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool) -> void:
+	var flying: AnimatedSprite2D = template.duplicate()
+	template.add_sibling(flying) # entra na árvore logo depois do molde
+	flying.global_transform = template.global_transform
+	flying.visible = true
+	flying.play("shiny" if is_shiny else "default")
+	
+	var start_pos := flying.global_position
+	var follow := func(t: float):
+		flying.global_position = start_pos.lerp(player.player_head.global_position, t)
+	
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tween.tween_method(follow, 0.0, 1.0, 0.35)
 	
 	await tween.finished
 	
-	fish_sprite.visible = false
-	bait.player.add_points(fish_info.points)
-	bait.player.collect_fish_anim()
+	flying.queue_free()
 
 
 func reset_fishs() -> void:
 	for fish in blue_fish_list:
 		fish.visible = false
-
+	
 	for fish in red_fish_list:
 		fish.visible = false
-
+	
 	for fish in golden_fish_list:
 		fish.visible = false
-
+	
 	treasure_sprite.visible = false
-
+	
 	has_blue_fishs = 0
 	has_red_fishs = 0
 	has_golden_fishs = 0
-
+	
 	caught_fishs.clear()

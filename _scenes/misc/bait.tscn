@@ -412,9 +412,9 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 position = Vector2(-7.900919, -9.959157)
 script = ExtResource("6_opc6d")
-blue_fish_list = [NodePath("../blue fishs/blue_fish 1"), NodePath("../blue fishs/blue_fish 2"), NodePath("../blue fishs/blue_fish 3"), NodePath("../blue fishs/blue_fish 4"), NodePath("../blue fishs/blue_fish 5"), NodePath("../blue fishs/blue_fish 6"), NodePath("../blue fishs/blue_fish 7"), NodePath("../blue fishs/blue_fish 8"), NodePath("../blue fishs/blue_fish 9"), NodePath("../blue fishs/blue_fish 10")]
-red_fish_list = [NodePath("../red fishs/red_fish 0"), NodePath("../red fishs/red_fish 1"), NodePath("../red fishs/red_fish 2"), NodePath("../red fishs/red_fish 3"), NodePath("../red fishs/red_fish 4"), NodePath("../red fishs/red_fish 20"), NodePath("../red fishs/red_fish 21"), NodePath("../red fishs/red_fish 22"), NodePath("../red fishs/red_fish 23"), NodePath("../red fishs/red_fish 24")]
-golden_fish_list = [NodePath("../golden fish/golden_fish 1"), NodePath("../golden fish/golden_fish 2"), NodePath("../golden fish/golden_fish 3"), NodePath("../golden fish/golden_fish 4"), NodePath("../golden fish/golden_fish 5")]
+blue_fish_list = [NodePath("../blue fishs/blue_fish 1"), NodePath("../blue fishs/blue_fish 2"), NodePath("../blue fishs/blue_fish 3"), NodePath("../blue fishs/blue_fish 4"), NodePath("../blue fishs/blue_fish 5"), NodePath("../blue fishs/blue_fish 6"), NodePath("../blue fishs/blue_fish 7"), NodePath("../blue fishs/blue_fish 8"), NodePath("../blue fishs/blue_fish 9"), NodePath("../blue fishs/blue_fish 10"), NodePath("../blue fishs/blue_fish 11"), NodePath("../blue fishs/blue_fish 12"), NodePath("../blue fishs/blue_fish 13"), NodePath("../blue fishs/blue_fish 14"), NodePath("../blue fishs/blue_fish 15"), NodePath("../blue fishs/blue_fish 16"), NodePath("../blue fishs/blue_fish 17"), NodePath("../blue fishs/blue_fish 18"), NodePath("../blue fishs/blue_fish 19"), NodePath("../blue fishs/blue_fish 20")]
+red_fish_list = [NodePath("../red fishs/red_fish 0"), NodePath("../red fishs/red_fish 1"), NodePath("../red fishs/red_fish 2"), NodePath("../red fishs/red_fish 3"), NodePath("../red fishs/red_fish 4"), NodePath("../red fishs/red_fish 20"), NodePath("../red fishs/red_fish 21"), NodePath("../red fishs/red_fish 22"), NodePath("../red fishs/red_fish 23"), NodePath("../red fishs/red_fish 24"), NodePath("../red fishs/red_fish 30"), NodePath("../red fishs/red_fish 31"), NodePath("../red fishs/red_fish 32"), NodePath("../red fishs/red_fish 33"), NodePath("../red fishs/red_fish 34"), NodePath("../red fishs/red_fish 35"), NodePath("../red fishs/red_fish 36"), NodePath("../red fishs/red_fish 37"), NodePath("../red fishs/red_fish 38"), NodePath("../red fishs/red_fish 39")]
+golden_fish_list = [NodePath("../golden fish/golden_fish 1"), NodePath("../golden fish/golden_fish 2"), NodePath("../golden fish/golden_fish 3"), NodePath("../golden fish/golden_fish 4"), NodePath("../golden fish/golden_fish 5"), NodePath("../golden fish/golden_fish 6"), NodePath("../golden fish/golden_fish 7"), NodePath("../golden fish/golden_fish 8"), NodePath("../golden fish/golden_fish 9"), NodePath("../golden fish/golden_fish 10")]
 
 [node name="BaitArea" type="Area2D" parent="." unique_id=446967912 groups=["bait"]]
 visible = false
@@ -468,13 +468,133 @@ autostart = true
 [node name="blue fishs" type="Node2D" parent="." unique_id=1324939844]
 position = Vector2(-7.900919, -9.959157)
 
+[node name="blue_fish 16" type="AnimatedSprite2D" parent="blue fishs" unique_id=1121775769]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(-3.3905656, 45.25723)
+rotation = -1.44862
+scale = Vector2(1.3499999, 1.3499999)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.0103795
+flip_h = true
+
+[node name="blue_fish 17" type="AnimatedSprite2D" parent="blue fishs" unique_id=26320544]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(3.0255485, 45.04155)
+rotation = -1.51844
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.8017927
+flip_h = true
+
+[node name="blue_fish 18" type="AnimatedSprite2D" parent="blue fishs" unique_id=122861351]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(7.7685003, 44.680042)
+rotation = -1.5708
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.39534628
+flip_h = true
+
+[node name="blue_fish 19" type="AnimatedSprite2D" parent="blue fishs" unique_id=2116301845]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(12.2325, 45.287697)
+rotation = -1.62316
+scale = Vector2(1.3500001, 1.3500001)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.0103795
+flip_h = true
+
+[node name="blue_fish 20" type="AnimatedSprite2D" parent="blue fishs" unique_id=712584747]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(17.685713, 45.451115)
+rotation = -1.69297
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.0103795
+flip_h = true
+
+[node name="blue_fish 11" type="AnimatedSprite2D" parent="blue fishs" unique_id=1604859966]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(-0.82230794, 38.623825)
+rotation = -1.44862
+scale = Vector2(1.3499999, 1.3499999)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.0103795
+flip_h = true
+
+[node name="blue_fish 12" type="AnimatedSprite2D" parent="blue fishs" unique_id=183393541]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(3.8945365, 39.233852)
+rotation = -1.51844
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.8017927
+flip_h = true
+
+[node name="blue_fish 13" type="AnimatedSprite2D" parent="blue fishs" unique_id=1095757236]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(7.7685003, 39.422634)
+rotation = -1.5708
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.39534628
+flip_h = true
+
+[node name="blue_fish 14" type="AnimatedSprite2D" parent="blue fishs" unique_id=1741028793]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(11.363504, 39.3293)
+rotation = -1.62316
+scale = Vector2(1.3500001, 1.3500001)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.0103795
+flip_h = true
+
+[node name="blue_fish 15" type="AnimatedSprite2D" parent="blue fishs" unique_id=1116218537]
+unique_name_in_owner = true
+visible = false
+z_index = -6
+position = Vector2(15.65314, 38.848244)
+rotation = -1.69297
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_pl11u")
+autoplay = "default"
+frame_progress = 0.0103795
+flip_h = true
+
 [node name="blue_fish 6" type="AnimatedSprite2D" parent="blue fishs" unique_id=1404290910]
 unique_name_in_owner = true
 visible = false
 z_index = -6
-position = Vector2(2.1109524, 28.79523)
+position = Vector2(0.72979844, 28.62564)
 rotation = -1.44862
-scale = Vector2(1.35, 1.35)
+scale = Vector2(1.3499999, 1.3499999)
 sprite_frames = SubResource("SpriteFrames_pl11u")
 autoplay = "default"
 frame_progress = 0.0103795
@@ -508,7 +628,7 @@ flip_h = true
 unique_name_in_owner = true
 visible = false
 z_index = -6
-position = Vector2(10.097216, 28.543512)
+position = Vector2(10.44675, 28.543512)
 rotation = -1.62316
 scale = Vector2(1.35, 1.35)
 sprite_frames = SubResource("SpriteFrames_pl11u")
@@ -520,7 +640,7 @@ flip_h = true
 unique_name_in_owner = true
 visible = false
 z_index = -6
-position = Vector2(13.006498, 28.711323)
+position = Vector2(13.697076, 28.711323)
 rotation = -1.69297
 scale = Vector2(1.35, 1.35)
 sprite_frames = SubResource("SpriteFrames_pl11u")
@@ -590,6 +710,126 @@ flip_h = true
 
 [node name="red fishs" type="Node2D" parent="." unique_id=965937025]
 position = Vector2(-7.900919, -9.959157)
+
+[node name="red_fish 35" type="AnimatedSprite2D" parent="red fishs" unique_id=321306139]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(-1.6409357, 44.26259)
+rotation = -1.44862
+scale = Vector2(1.3499999, 1.3499999)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.765977
+flip_h = true
+
+[node name="red_fish 36" type="AnimatedSprite2D" parent="red fishs" unique_id=837878708]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(3.8686476, 43.66333)
+rotation = -1.51844
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.765977
+flip_h = true
+
+[node name="red_fish 37" type="AnimatedSprite2D" parent="red fishs" unique_id=1267218406]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(8.1956625, 43.780632)
+rotation = -1.5708
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.0951693
+flip_h = true
+
+[node name="red_fish 38" type="AnimatedSprite2D" parent="red fishs" unique_id=717774929]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(11.537397, 43.798042)
+rotation = -1.62316
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.716382
+flip_h = true
+
+[node name="red_fish 39" type="AnimatedSprite2D" parent="red fishs" unique_id=510979954]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(16.599808, 43.442505)
+rotation = -1.69297
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.716382
+flip_h = true
+
+[node name="red_fish 30" type="AnimatedSprite2D" parent="red fishs" unique_id=572039731]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(0.4412065, 35.78064)
+rotation = -1.44862
+scale = Vector2(1.3499999, 1.3499999)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.765977
+flip_h = true
+
+[node name="red_fish 31" type="AnimatedSprite2D" parent="red fishs" unique_id=286650893]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(4.9201307, 36.317772)
+rotation = -1.51844
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.765977
+flip_h = true
+
+[node name="red_fish 32" type="AnimatedSprite2D" parent="red fishs" unique_id=1533125859]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(8.1956625, 36.45531)
+rotation = -1.5708
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.0951693
+flip_h = true
+
+[node name="red_fish 33" type="AnimatedSprite2D" parent="red fishs" unique_id=1728246101]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(11.186903, 36.148605)
+rotation = -1.62316
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.716382
+flip_h = true
+
+[node name="red_fish 34" type="AnimatedSprite2D" parent="red fishs" unique_id=99781366]
+unique_name_in_owner = true
+visible = false
+z_index = -5
+position = Vector2(15.1762705, 35.55563)
+rotation = -1.69297
+scale = Vector2(1.35, 1.35)
+sprite_frames = SubResource("SpriteFrames_v2yb1")
+autoplay = "default"
+frame_progress = 0.716382
+flip_h = true
 
 [node name="red_fish 24" type="AnimatedSprite2D" parent="red fishs" unique_id=157052520]
 unique_name_in_owner = true
@@ -713,6 +953,66 @@ flip_h = true
 
 [node name="golden fish" type="Node2D" parent="." unique_id=1293734848]
 position = Vector2(-7.900919, -9.959157)
+
+[node name="golden_fish 6" type="AnimatedSprite2D" parent="golden fish" unique_id=689652837]
+unique_name_in_owner = true
+visible = false
+z_index = -7
+position = Vector2(2.0428693, 32.013145)
+rotation = -1.5184364
+scale = Vector2(1.4999999, 1.4999999)
+sprite_frames = SubResource("SpriteFrames_8ool0")
+autoplay = "default"
+frame_progress = 0.474755
+flip_h = true
+
+[node name="golden_fish 7" type="AnimatedSprite2D" parent="golden fish" unique_id=1883436528]
+unique_name_in_owner = true
+visible = false
+z_index = -7
+position = Vector2(5.8694954, 32.087906)
+rotation = -1.5358897
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8ool0")
+autoplay = "default"
+frame_progress = 0.474755
+flip_h = true
+
+[node name="golden_fish 8" type="AnimatedSprite2D" parent="golden fish" unique_id=1103075987]
+unique_name_in_owner = true
+visible = false
+z_index = -7
+position = Vector2(8.585827, 31.165115)
+rotation = -1.5708
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8ool0")
+autoplay = "default"
+frame_progress = 0.048093878
+flip_h = true
+
+[node name="golden_fish 9" type="AnimatedSprite2D" parent="golden fish" unique_id=1017898621]
+unique_name_in_owner = true
+visible = false
+z_index = -7
+position = Vector2(10.841019, 30.690495)
+rotation = -1.6057029
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8ool0")
+autoplay = "default"
+frame_progress = 0.474755
+flip_h = true
+
+[node name="golden_fish 10" type="AnimatedSprite2D" parent="golden fish" unique_id=238802109]
+unique_name_in_owner = true
+visible = false
+z_index = -7
+position = Vector2(13.729414, 30.985561)
+rotation = -1.6231562
+scale = Vector2(1.4999999, 1.4999999)
+sprite_frames = SubResource("SpriteFrames_8ool0")
+autoplay = "default"
+frame_progress = 0.474755
+flip_h = true
 
 [node name="golden_fish 5" type="AnimatedSprite2D" parent="golden fish" unique_id=329191062]
 unique_name_in_owner = true
