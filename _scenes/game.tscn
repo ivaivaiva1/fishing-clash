@@ -430,6 +430,7 @@ position = Vector2(284.01764, 243.56773)
 texture = ExtResource("19_prxok")
 
 [node name="sea_area" type="Area2D" parent="Game/SHADERS" unique_id=7727577 groups=["sea"]]
+visible = false
 position = Vector2(280, 272)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Game/SHADERS/sea_area" unique_id=769876424]
@@ -437,6 +438,7 @@ position = Vector2(-21.5, 39.5)
 shape = SubResource("RectangleShape2D_1jmul")
 
 [node name="out_screen" type="Area2D" parent="Game/SHADERS" unique_id=1266893401 groups=["out_screen"]]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Game/SHADERS/out_screen" unique_id=888864233]
 position = Vector2(-131, 226.5)
@@ -447,6 +449,7 @@ position = Vector2(671, 226.5)
 shape = SubResource("RectangleShape2D_rf3b4")
 
 [node name="limits" type="Node2D" parent="Game" unique_id=1792116995]
+visible = false
 position = Vector2(-14, -56.099174)
 
 [node name="BAIT_LIMITS" type="StaticBody2D" parent="Game/limits" unique_id=1351911903]

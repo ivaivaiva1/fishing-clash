@@ -30,8 +30,29 @@ var has_red_fishs = 0
 var has_golden_fishs = 0
 
 
+func _ready() -> void:
+	setup_fish_areas()
+
+
 func start(new_bait: Bait) -> void:
 	bait = new_bait
+
+
+func setup_fish_areas() -> void:
+	for fish in blue_fish_list + red_fish_list + golden_fish_list + [treasure_sprite]:
+		for area in fish.find_children("*", "Area2D", false, false):
+			area.add_to_group("fish_on_bait")
+		
+		var sync := sync_hitbox.bind(fish)
+		fish.visibility_changed.connect(sync)
+		sync.call() 
+
+
+func sync_hitbox(fish: AnimatedSprite2D) -> void:
+	var disabled := not fish.is_visible_in_tree()
+	for area in fish.find_children("*", "Area2D", false, false):
+		for shape in area.find_children("*", "CollisionShape2D", false, false):
+			shape.set_deferred("disabled", disabled)
 
 
 func add_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny: bool = false) -> void:
@@ -53,15 +74,15 @@ func update_fishs(fish_name: String, is_shiny: bool = false) -> AnimatedSprite2D
 		"blue":
 			has_blue_fishs += 1
 			return show_fish(blue_fish_list, has_blue_fishs, is_shiny)
-	
+		
 		"red":
 			has_red_fishs += 1
 			return show_fish(red_fish_list, has_red_fishs, is_shiny)
-	
+		
 		"golden":
 			has_golden_fishs += 1
 			return show_fish(golden_fish_list, has_golden_fishs, is_shiny)
-	
+		
 		"treasure":
 			treasure_sprite.visible = true
 			return treasure_sprite
@@ -108,7 +129,12 @@ func sell_fish() -> void:
 
 func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool, points: float) -> void:
 	var flying: AnimatedSprite2D = template.duplicate()
-	template.add_sibling(flying) 
+	
+	for area in flying.find_children("*", "Area2D", false, false):
+		flying.remove_child(area)
+		area.free()
+	
+	template.add_sibling(flying)
 	flying.global_transform = template.global_transform
 	flying.visible = true
 	flying.play("shiny" if is_shiny else "default")
@@ -124,12 +150,11 @@ func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool, points: fl
 	await tween.finished
 	
 	player.add_points(points)
-	EffectSpawner.points_label(points, Vector2(randf_range(bait.player.coins_left.global_position.x, bait.player.coins_right.global_position.x), bait.player.coins_left.global_position.y), bait.player)
+	EffectSpawner.points_label(points, Vector2(randf_range(player.coins_left.global_position.x, player.coins_right.global_position.x), player.coins_left.global_position.y), player)
 	flying.queue_free()
 
 
 func reset_fishs() -> void:
-	bait.peso = 1
 	for fish in blue_fish_list:
 		fish.visible = false
 	

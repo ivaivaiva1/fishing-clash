@@ -385,6 +385,7 @@ size = Vector2(562, 52)
 
 [node name="shark" type="CharacterBody2D" unique_id=1898177955 groups=["shark"]]
 z_index = -30
+scale = Vector2(1.1, 1.1)
 motion_mode = 1
 script = ExtResource("1_po4rd")
 

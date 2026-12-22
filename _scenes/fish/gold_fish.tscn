@@ -160,7 +160,6 @@ autoplay = "default"
 flip_h = true
 
 [node name="Area2D" type="Area2D" parent="." unique_id=654270335 groups=["fish"]]
-visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1010580157]
 polygon = PackedVector2Array(-6, -9, 4, -9, 4, -9, 12, -2, 12, 2, 8, 6, 0, 6, -6, 3, -8, 5, -12, 5, -12, -5, -5, -5, -6, -6)

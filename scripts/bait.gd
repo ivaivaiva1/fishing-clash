@@ -17,7 +17,7 @@ var treasure_scale: Vector2
 var points = 0
 @onready var bait_fishs: BaitFishs = %bait_fishs
 @onready var treasure_sprite: AnimatedSprite2D = %treasure_sprite 
-var sell_fish_cooldown: float = 0.1
+var sell_fish_cooldown: float = 0.15
 var sell_fish_timer: float = 0
 
 
