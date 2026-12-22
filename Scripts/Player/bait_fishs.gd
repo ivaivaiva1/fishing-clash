@@ -102,15 +102,13 @@ func sell_fish() -> void:
 	bait.peso = max(1, bait.peso - fish_info.peso)
 	
 	if template != null:
-		await animate_fish(template, player, fish_info.is_shiny)
+		await animate_fish(template, player, fish_info.is_shiny, fish_info.points)
 		player.collect_fish_anim()
-	
-	player.add_points(fish_info.points)
 
 
-func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool) -> void:
+func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool, points: float) -> void:
 	var flying: AnimatedSprite2D = template.duplicate()
-	template.add_sibling(flying) # entra na árvore logo depois do molde
+	template.add_sibling(flying) 
 	flying.global_transform = template.global_transform
 	flying.visible = true
 	flying.play("shiny" if is_shiny else "default")
@@ -125,10 +123,13 @@ func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool) -> void:
 	
 	await tween.finished
 	
+	player.add_points(points)
+	EffectSpawner.points_label(points, Vector2(randf_range(bait.player.coins_left.global_position.x, bait.player.coins_right.global_position.x), bait.player.coins_left.global_position.y), bait.player)
 	flying.queue_free()
 
 
 func reset_fishs() -> void:
+	bait.peso = 1
 	for fish in blue_fish_list:
 		fish.visible = false
 	

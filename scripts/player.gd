@@ -22,6 +22,8 @@ var texture_bait2: Texture2D = load("res://artes joao/14.04.26/isca/isca 2 cinza
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var sprite_container: Node2D = %Sprite_Container
 @onready var label: Label = %Label
+@onready var coins_left: Marker2D = %coins_left
+@onready var coins_right: Marker2D = %coins_right
 
 
 func _ready() -> void:

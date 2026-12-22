@@ -113,8 +113,7 @@ func is_collected(bait: Bait, player_color: String):
 func make_shiny(is_borning: bool = false):
 	if is_shiny: return
 	is_shiny = true
-	points *= 5
-	peso *= 2
+	points *= 2
 	
 	if is_borning:
 		sprite.play("shiny")

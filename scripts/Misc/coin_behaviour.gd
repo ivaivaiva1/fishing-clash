@@ -13,9 +13,17 @@ var is_alive: bool = true
 @onready var texture_red: Texture2D = preload("uid://iqap0e5xbpys")
 @onready var texture_purple: Texture2D = preload("uid://cqe3c6qaxdpxh")
 
+var mini_color: Color = Color("fee3d2")
+var gold_color: Color = Color("fffc3d")
+var blue_color: Color = Color("00e6ff")
+var red_color: Color = Color("ff0000")
+var purple_color: Color = Color("5500ff")
+
 
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
+	destroy_anim.material = destroy_anim.material.duplicate()
+	var coin_color: Color
 	jumping_coin = get_parent() as CoinJumping
 	var jumping_coin: CoinJumping = jumping_coin as CoinJumping
 	
@@ -24,26 +32,32 @@ func _ready() -> void:
 		points = jumping_coin.purple_value
 		jumping_coin.scale = Vector2(0.11, 0.11)
 		jumping_coin.max_velocity = randf_range(70/1.2, 70*1.2)
+		coin_color = purple_color
 	elif randf_range(0, 100) < jumping_coin.red_chance:
 		sprite.texture = texture_red
 		points = jumping_coin.red_value
 		jumping_coin.scale = Vector2(1.3, 1.3)
 		jumping_coin.max_velocity = randf_range(60/1.2, 60*1.2)
+		coin_color = red_color
 	elif randf_range(0, 100) < jumping_coin.blue_chance:
 		sprite.texture = texture_blue
 		points = jumping_coin.blue_value
 		jumping_coin.scale = Vector2(1.35, 1.35)
 		jumping_coin.max_velocity = randf_range(50/1.2, 50*1.2)
+		coin_color = blue_color
 	elif randf_range(0, 100) < jumping_coin.yellow_chance:
 		sprite.texture = texture_gold
 		points = jumping_coin.yellow_value
 		jumping_coin.scale = Vector2(1.3, 1.3)
 		jumping_coin.max_velocity = randf_range(40/1.2, 40*1.2)
+		coin_color = gold_color
 	else:
 		sprite.texture = texture_mini
 		points = jumping_coin.mini_value
 		jumping_coin.scale = Vector2(0.9, 0.9)
 		jumping_coin.max_velocity = randf_range(30/1.2, 30*1.2)
+		coin_color = mini_color
+	destroy_anim.material.set_shader_parameter("flash_color", coin_color)
 
 
 func is_collected(player: Player):
