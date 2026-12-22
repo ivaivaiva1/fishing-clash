@@ -84,9 +84,6 @@ func update_fishs(fish_name: String, is_shiny: bool = false) -> AnimatedSprite2D
 
 
 func sell_fish() -> void:
-	if caught_fishs.is_empty():
-		return
-	
 	var fish_info: FishInfo = caught_fishs.pop_back()
 	var fish_sprite = fish_info.sprite
 	

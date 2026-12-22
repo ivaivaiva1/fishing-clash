@@ -40,7 +40,6 @@ var peso: float = 1
 @onready var boost_controller: BoostController = %boost_controller
 var feedback_tween: Tween
 func _physics_process(delta):
-	player.label.text = str(peso)
 	check_sell_fish(delta)
 	
 	var target_velocity_y = 0.0
@@ -76,11 +75,16 @@ func _physics_process(delta):
 
 func check_sell_fish(delta: float):
 	if sell_fish_timer <= 0:
-		if abs(global_position.y - player.global_position.y) < 20:
+		if abs(global_position.y - player.global_position.y) < 30:
+			player.label.text = "true"
+			if bait_fishs.caught_fishs.is_empty(): return
 			sell_fish_timer = sell_fish_cooldown
 			bait_fishs.sell_fish()
+		else:
+			player.label.text = "false"
 	else:
 		sell_fish_timer -= delta
+		player.label.text = "false"
 
 
 func get_treasure(treasure_peso: float, treasure_points: float) -> void:
