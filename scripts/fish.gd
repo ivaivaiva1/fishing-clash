@@ -29,7 +29,7 @@ func _ready():
 	if shiny_rain:
 		make_shiny(true)
 	elif red_rain && fish_name == "red":
-		if randf_range(0, 100) < 10:
+		if randf_range(0, 100) < 20:
 			make_shiny(true)
 	elif randf_range(0, 100) < 2:
 		make_shiny(true)
