@@ -19,7 +19,7 @@ var has_pingente = false
 @onready var fish_characterbody: CharacterBody2D = self
 @export var pescavel: bool = true
 var is_shiny: bool = false
-
+var red_rain: bool = false
 
 
 func _ready():
@@ -28,6 +28,9 @@ func _ready():
 	
 	if shiny_rain:
 		make_shiny(true)
+	elif red_rain && fish_name == "red":
+		if randf_range(0, 100) < 10:
+			make_shiny(true)
 	elif randf_range(0, 100) < 2:
 		make_shiny(true)
 	

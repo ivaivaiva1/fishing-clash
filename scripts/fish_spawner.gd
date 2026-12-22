@@ -37,7 +37,6 @@ func spawn_fish_counter(delta: float):
 
 
 func spawn_fish():
-	# Decide qual peixe vai spawnar
 	var is_big_fish 
 	if(randi() % big_fish_rate == 0):
 		is_big_fish = true
@@ -61,7 +60,7 @@ func spawn_fish():
 	
 	
 	var fish_instance
-	if red_rain && randf() <= 0.9:
+	if red_rain:
 		fish_instance = red_fish.instantiate()
 	elif is_big_fish:
 		fish_instance = big_fish.instantiate()
@@ -76,6 +75,7 @@ func spawn_fish():
 	fish_instance.global_position = Vector2(posX, posY)
 	if shiny_rain: fish_instance.shiny_rain = true
 	if pingente: fish_instance.pingente_rain = true
+	if red_rain: fish_instance.red_rain = true
 	add_child(fish_instance)
 	spawned_fish.append(fish_instance)
 

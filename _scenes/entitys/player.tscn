@@ -247,6 +247,7 @@ position = Vector2(0, -27.09476)
 
 [node name="Label" type="Label" parent="." unique_id=1957374662]
 unique_name_in_owner = true
+visible = false
 offset_left = -19.0
 offset_top = -73.09476
 offset_right = 21.0

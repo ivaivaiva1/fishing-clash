@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://qb5owawq05gt" path="res://Sprites/SpearFishing Assets Pack/Sprites/Bubble - 8x8.png" id="2_6h5b0"]
 [ext_resource type="Script" uid="uid://ckfagl1vsm3lg" path="res://Scripts/Effects/bubble.gd" id="3_3jkn6"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_crspo"]
+[ext_resource type="Script" uid="uid://cbm1rham4o5mu" path="res://Scripts/Effects/pulse_effect.gd" id="5_6h5b0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h2k0n"]
 radius = 3.0621638
@@ -118,3 +119,6 @@ script = ExtResource("3_3jkn6")
 [node name="sea_zigzag" type="Node2D" parent="." unique_id=1542819117]
 script = ExtResource("4_crspo")
 zigzag_distance = 3.0
+
+[node name="pulse_effect" type="Node2D" parent="." unique_id=1718516675]
+script = ExtResource("5_6h5b0")

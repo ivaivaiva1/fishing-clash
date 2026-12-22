@@ -39,8 +39,8 @@ func add_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny:
 	
 	var fish_info = FishInfo.new(
 		fish_name,
-		fish_peso,
 		fish_points,
+		fish_peso,
 		is_shiny,
 		fish_sprite
 	)
@@ -93,7 +93,7 @@ func sell_fish() -> void:
 	if fish_sprite == null:
 		return
 	
-	bait.peso -= fish_info.peso
+	bait.peso = max(1, bait.peso - fish_info.peso)
 	var tween = create_tween()
 	tween.set_trans(Tween.TRANS_BACK)
 	tween.set_ease(Tween.EASE_IN)

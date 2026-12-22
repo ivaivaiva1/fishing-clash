@@ -22,8 +22,7 @@ shader = ExtResource("3_yu7fc")
 shader_parameter/amplitude = 0.0
 shader_parameter/speed = 1.6000000760000002
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ssvqc"]
-size = Vector2(15.264904, 18.167534)
+[sub_resource type="CircleShape2D" id="CircleShape2D_opc6d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5newe"]
 size = Vector2(18, 31)
@@ -399,9 +398,7 @@ position = Vector2(-0.5018234, -1.3674688)
 texture = ExtResource("4_xr7ih")
 
 [node name="body" type="CollisionShape2D" parent="." unique_id=34252366]
-visible = false
-position = Vector2(7.376299, 9.083767)
-shape = SubResource("RectangleShape2D_ssvqc")
+shape = SubResource("CircleShape2D_opc6d")
 
 [node name="coloRect" type="ColorRect" parent="." unique_id=2117417475]
 visible = false
@@ -423,6 +420,7 @@ golden_fish_list = [NodePath("../golden fish/golden_fish 1"), NodePath("../golde
 visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BaitArea" unique_id=1279988013]
+position = Vector2(-8, -9)
 polygon = PackedVector2Array(6.443405, -0.054451942, 11.037558, -0.007088661, 13.074144, 1.982132, 13.074144, 3.734542, 12.174257, 3.6871786, 12.221621, 6.6236486, 15.016001, 8.660232, 15.016001, 14.248997, 11.132284, 18.085354, 4.5962715, 18.22744, -0.2820568, 13.207025, -0.42414474, 9.654843, 3.6016598, 5.8658495, 3.6016598, 5.8658495, 6.396042, 5.913213, 4.4541836, 4.7291517, 4.4541836, 1.982132)
 
 [node name="FishsArea" type="Area2D" parent="." unique_id=437022260 groups=["fish_on_bait"]]
@@ -458,6 +456,7 @@ visible = false
 position = Vector2(8, 12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CoinsArea" unique_id=505303798]
+position = Vector2(-8, -12)
 shape = SubResource("CircleShape2D_5rhwt")
 debug_color = Color(0, 0.12156863, 0.69803923, 0.41960785)
 
@@ -780,7 +779,7 @@ unique_name_in_owner = true
 visible = false
 z_index = -15
 material = SubResource("ShaderMaterial_oprun")
-position = Vector2(4.154724, 18.775444)
+position = Vector2(-1, 8.000002)
 rotation = -0.007167816
 scale = Vector2(2.27, 2.27)
 sprite_frames = SubResource("SpriteFrames_jej6c")

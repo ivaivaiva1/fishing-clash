@@ -98,7 +98,6 @@ func get_treasure(treasure_peso: float, treasure_points: float) -> void:
 func get_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny: bool) -> void:
 	bait_state = "catch"
 	peso += fish_peso 
-	points += fish_points
 	if player_name == "player1":
 		GlobalVars.player1_peso = peso
 	elif player_name == "player2":
