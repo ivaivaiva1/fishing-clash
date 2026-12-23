@@ -385,14 +385,13 @@ size = Vector2(562, 52)
 
 [node name="shark" type="CharacterBody2D" unique_id=1898177955 groups=["shark"]]
 z_index = -30
-scale = Vector2(1.1, 1.1)
 motion_mode = 1
 script = ExtResource("1_po4rd")
 
 [node name="sprite" type="AnimatedSprite2D" parent="." unique_id=1489043711]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_m5x1b")
-scale = Vector2(2, 2)
+scale = Vector2(2.3, 2.3)
 sprite_frames = SubResource("SpriteFrames_irb4t")
 animation = &"attack_shiny"
 autoplay = "default"

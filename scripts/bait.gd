@@ -18,6 +18,7 @@ var points = 0
 @onready var bait_fishs: BaitFishs = %bait_fishs
 @onready var treasure_sprite: AnimatedSprite2D = %treasure_sprite 
 var sell_fish_cooldown: float = 0.15
+var sell_fish_modifier_per_caught: float = 0.001
 var sell_fish_timer: float = 0
 
 
@@ -78,7 +79,8 @@ func check_sell_fish(delta: float):
 		if abs(global_position.y - player.global_position.y) < 30:
 			player.label.text = "true"
 			if bait_fishs.caught_fishs.is_empty(): return
-			sell_fish_timer = sell_fish_cooldown
+			var cooldown_modifier: float = bait_fishs.caught_fishs.size() * sell_fish_modifier_per_caught
+			sell_fish_timer = sell_fish_cooldown - cooldown_modifier
 			bait_fishs.sell_fish()
 		else:
 			player.label.text = "false"

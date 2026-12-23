@@ -121,6 +121,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("31_3fbtg")
 
 [node name="BLACK MARGINS" type="Node2D" parent="." unique_id=1766270913]
+visible = false
 
 [node name="BLACK COLOR RECTS3" type="ColorRect" parent="BLACK MARGINS" unique_id=492680641]
 z_index = 4010
@@ -198,7 +199,6 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("34_j2pq6")
 
 [node name="ArcadeNodes" type="CanvasLayer" parent="." unique_id=1652421793]
-visible = false
 
 [node name="Control" type="Control" parent="ArcadeNodes" unique_id=853950399]
 layout_mode = 3
