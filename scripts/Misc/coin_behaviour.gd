@@ -22,8 +22,13 @@ var purple_color: Color = Color("5500ff")
 var idle_anim: String
 var spin_anim: String
 
+const COIN_IN_SEA = preload("uid://v4c28pntdd6q")
+var water_material: ShaderMaterial
+const BLINK = preload("uid://d1yqqtu208nmx")
+var blink_material: ShaderMaterial
+
 func _ready() -> void:
-	sprite.material = sprite.material.duplicate()
+	set_up_shader()
 	destroy_anim.material = destroy_anim.material.duplicate()
 	var coin_color: Color
 	jumping_coin = get_parent() as CoinJumping
@@ -67,10 +72,24 @@ func _ready() -> void:
 	destroy_anim.material.set_shader_parameter("flash_color", coin_color)
 
 
-func is_collected(player: Player):
-	var tween = create_tween()
+func set_up_shader():
+	water_material = ShaderMaterial.new()
+	water_material.shader = COIN_IN_SEA
+	water_material.set_shader_parameter("water_color", Color("4784e6"))
+	water_material.set_shader_parameter("tint", 0.15)
+	water_material.set_shader_parameter("opacity", 0.9)
+	water_material.set_shader_parameter("wave_strength", 0.005)
+	water_material.set_shader_parameter("wave_speed", 3.0)
 	
-	tween.parallel().tween_property(sprite.material, "shader_parameter/flash_pct", 0.9, 0.7)\
+	blink_material = ShaderMaterial.new()
+	blink_material.shader = BLINK
+	blink_material.set_shader_parameter("flash_pct", 0.0)
+
+
+func is_collected(player: Player):
+	sprite.material = blink_material
+	var tween = create_tween()
+	tween.parallel().tween_property(sprite.material, "shader_parameter/flash_pct", 1, 0.7)\
 		.set_trans(Tween.TRANS_SINE)\
 		.set_ease(Tween.EASE_IN)
 	

@@ -184,11 +184,13 @@ func set_bait_direction():
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("sea"):
-		if alive_time < 0.3: return
+		if alive_time < 0.1: return
+		if !coin_behaviour.is_alive: return
 		in_sea = true
 		velocity.y *= 0.1
 		velocity.x = 0
 		if zig_zag != null: zig_zag.start()
+		coin_behaviour.sprite.material = coin_behaviour.water_material
 	if area.is_in_group("out_screen"):
 		velocity.x *= -1.15
 

@@ -109,9 +109,8 @@ shape = SubResource("CircleShape2D_h2k0n")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1735948944]
 unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_qnb83")
+animation = &"kabum"
 autoplay = "default"
-frame = 4
-frame_progress = 1.0
 
 [node name="bubble_behaviour" type="Node2D" parent="." unique_id=1367413273]
 script = ExtResource("3_3jkn6")

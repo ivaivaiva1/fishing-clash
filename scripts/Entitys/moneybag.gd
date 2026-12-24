@@ -62,6 +62,8 @@ func picked_tween():
 	await get_tree().create_timer(0.2).timeout
 	sprite.visible = false
 	destroy_anim.play("default")
+	await destroy_anim.animation_finished
+	queue_free()
 
 
 func blink_tween():

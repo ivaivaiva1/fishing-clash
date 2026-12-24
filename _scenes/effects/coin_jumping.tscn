@@ -14,9 +14,7 @@
 radius = 5.0990195
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4njp1"]
-shader = ExtResource("2_6p50l")
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-shader_parameter/flash_pct = 0.0
+resource_local_to_scene = true
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8qrbl"]
 atlas = ExtResource("3_e3wer")
