@@ -1,126 +1,36 @@
-
 shader_type canvas_item;
 
-uniform sampler2D screen_texture : hint_screen_texture, filter_nearest;
-
-// Curvatura das scanlines
-uniform float curvature : hint_range(0.0, 0.3) = 0.10;
-uniform float scanline_count : hint_range(50.0, 600.0) = 270.0;
-uniform float scanline_strength : hint_range(0.0, 0.5) = 0.12;
-
-// Escurecimento das bordas
-uniform float vignette_strength : hint_range(0.0, 1.0) = 0.35;
-uniform float edge_darkening : hint_range(0.0, 1.0) = 0.15;
-
-// Reflexo do vidro
-uniform float reflection_strength : hint_range(0.0, 0.5) = 0.10;
-uniform float reflection_size : hint_range(0.0, 1.0) = 0.35;
-
-// Tonalidade do vidro
-uniform vec3 glass_tint : source_color = vec3(0.92, 0.96, 1.0);
-
-
-// Curvatura matemática
-vec2 curve_uv(vec2 uv) {
-    vec2 centered = uv * 2.0 - 1.0;
-
-    float dist = dot(centered, centered);
-
-    centered *= 1.0 + curvature * dist;
-
-    return centered * 0.5 + 0.5;
-}
-
+uniform float border_size : hint_range(0.0, 0.5) = 0.05;
+uniform float curve_strength : hint_range(0.0, 0.3) = 0.12;
+uniform float center_roundness : hint_range(0.01, 1.0) = 0.15;
+uniform vec4 border_color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform float center_slope : hint_range(0.0, 1.0) = 0.3;
 
 void fragment() {
-    vec2 uv = UV;
+	vec2 uv = UV;
 
-    // Imagem original do jogo
-    vec3 screen = texture(screen_texture, SCREEN_UV).rgb;
+	// Curva convexa: V com a ponta arredondada
+	float y = uv.y * 2.0 - 1.0;
+	float s = center_roundness;
+	float a = abs(uv.y * 2.0 - 1.0);
+	float curve = curve_strength * mix(a * a, a, center_slope);
 
-    // Coordenadas curvadas para as scanlines
-    vec2 curved_uv = curve_uv(uv);
+	// Largura mínima + curvatura
+	float border = border_size + curve;
 
-    // --------------------------------
-    // SCANLINES
-    // --------------------------------
+	float left_mask = 1.0 - smoothstep(
+		border,
+		border + 0.005,
+		uv.x
+	);
 
-    float scan = 0.5 + 0.5 * cos(
-        curved_uv.y * scanline_count * 6.283185
-    );
+	float right_mask = smoothstep(
+		1.0 - border - 0.005,
+		1.0 - border,
+		uv.x
+	);
 
-    screen *= 1.0 - scan * scanline_strength;
+	float mask = max(left_mask, right_mask);
 
-
-    // --------------------------------
-    // VINHETA
-    // --------------------------------
-
-    vec2 centered = uv * 2.0 - 1.0;
-
-    float dist = length(centered);
-
-    float vignette = smoothstep(
-        0.45,
-        1.15,
-        dist
-    );
-
-    screen *= 1.0 - vignette * vignette_strength;
-
-
-    // --------------------------------
-    // ESCURECIMENTO DAS EXTREMIDADES
-    // --------------------------------
-
-    float edge_x = smoothstep(
-        0.0,
-        0.18,
-        min(uv.x, 1.0 - uv.x)
-    );
-
-    float edge_y = smoothstep(
-        0.0,
-        0.18,
-        min(uv.y, 1.0 - uv.y)
-    );
-
-    float edges = edge_x * edge_y;
-
-    screen *= mix(
-        1.0 - edge_darkening,
-        1.0,
-        edges
-    );
-
-
-    // --------------------------------
-    // REFLEXO DO VIDRO
-    // --------------------------------
-
-    float reflection = smoothstep(
-        reflection_size,
-        0.0,
-        uv.y
-    );
-
-    // Reflexo diagonal
-    float diagonal = smoothstep(
-        0.65,
-        0.0,
-        abs(uv.x - uv.y * 0.35 - 0.15)
-    );
-
-    reflection *= diagonal;
-
-    screen += vec3(1.0) * reflection * reflection_strength;
-
-
-    // --------------------------------
-    // TONALIDADE DO VIDRO
-    // --------------------------------
-
-    screen *= glass_tint;
-
-    COLOR = vec4(screen, 1.0);
+	COLOR = vec4(border_color.rgb, border_color.a * mask);
 }
