@@ -7,7 +7,6 @@ var cegonha_cooldown: float = 3
 const cegonha: PackedScene = preload("uid://bvpehhb1kmmc3")
 
 
-
 func _process(delta: float) -> void:
 	spawn_counter(delta)
 	cegonhas_timer_counter(delta)
@@ -28,13 +27,14 @@ func spawn_cegonha():
 
 
 var cegonhas_enabled: bool = false
-var cegonhas_cooldown: float = 10
+var cegonhas_cooldown: float = 16
 var cegonhas_timer: float
 func do_cegonhas():
 	if cegonhas_enabled: return
 	cegonhas_enabled = true
 	cegonhas_timer = cegonhas_cooldown
 	cegonhas_enabled = true
+	spawn_cegonha()
 func cegonhas_timer_counter(delta: float):
 	if cegonhas_timer > 0:
 		cegonhas_timer -= delta

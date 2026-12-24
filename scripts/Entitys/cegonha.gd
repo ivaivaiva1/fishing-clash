@@ -16,12 +16,12 @@ var moneybag: PackedScene = preload("uid://mboxchoqsmho")
 func _ready() -> void:
 	dir = [-1, 1].pick_random()
 	if dir > 0:
-		global_position.x = -185
+		global_position.x = -71
 		sprite.flip_h = false
 		moneybag_sprite.position = marker_right.position
 	else:
 		sprite.flip_h = true
-		global_position.x = 680
+		global_position.x = 549
 		moneybag_sprite.position = marker_left.position
 
 
