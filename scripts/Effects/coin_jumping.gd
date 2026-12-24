@@ -11,6 +11,7 @@ enum COIN_STATE{
 
 @onready var area: Area2D = %Area2D
 var in_sea: bool = false
+var spawn_picked: bool = false
 var alive_time: float = 0
 var max_velocity: float = 40
 @export_category("Movement Vars")
@@ -189,6 +190,7 @@ func collect(player: Player):
 	velocity *= 0.05
 
 
-func spawn_picked(player: Player):
+func early_collect(player: Player):
+	spawn_picked = true
 	coin_behaviour.is_alive = false
 	coin_behaviour.is_collected(player)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l85evopm8f7a"
-path="res://.godot/imported/24_Pixels.png-06c18258dd8feeaefb24183029c6d270.ctex"
+uid="uid://clml7xtlyp24i"
+path="res://.godot/imported/explosion.png-6edd46b845298243463aed32f7baf435.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Graksyn/24_Pixels.png"
-dest_files=["res://.godot/imported/24_Pixels.png-06c18258dd8feeaefb24183029c6d270.ctex"]
+source_file="res://Sprites/Effects/Graksyn/explosion.png"
+dest_files=["res://.godot/imported/explosion.png-6edd46b845298243463aed32f7baf435.ctex"]
 
 [params]
 

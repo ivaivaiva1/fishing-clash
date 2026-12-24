@@ -150,7 +150,7 @@ func animate_fish(template: AnimatedSprite2D, player, is_shiny: bool, points: fl
 	await tween.finished
 	
 	player.add_points(points)
-	EffectSpawner.points_label(points, Vector2(randf_range(player.coins_left.global_position.x, player.coins_right.global_position.x), player.coins_left.global_position.y), player)
+	EffectSpawner.points_label(points, Vector2(randf_range(player.coins_left.global_position.x, player.coins_right.global_position.x), player.coins_left.global_position.y), player, is_shiny)
 	flying.queue_free()
 
 

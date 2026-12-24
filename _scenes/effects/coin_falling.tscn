@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://bjewni5mjqepg" path="res://Scripts/Misc/coin_behaviour.gd" id="4_h1iv5"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="5_dv2fo"]
 [ext_resource type="Texture2D" uid="uid://gok3wms5rh5r" path="res://artes joao/14.04.26/coin/Coin dark brown.png" id="6_psiw4"]
-[ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Graksyn/24_Pixels.png" id="7_psiw4"]
+[ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Effects/Graksyn/24_Pixels.png" id="7_psiw4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4njp1"]
 shader = ExtResource("2_nmbro")

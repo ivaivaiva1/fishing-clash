@@ -76,7 +76,8 @@ func destroy_coin_anim(player: Player):
 	EffectSpawner.points_label(points, global_position)
 	sprite.visible = false
 	jumping_coin.stop_all = true
-	destroy_anim.play("default")
+	if jumping_coin.in_sea && !jumping_coin.spawn_picked: destroy_anim.play("on_sea")
+	else: destroy_anim.play("default")
 	
 	await destroy_anim.animation_finished
 	jumping_coin.auto_destroy()

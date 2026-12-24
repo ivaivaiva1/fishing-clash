@@ -5,10 +5,11 @@ var gravity: float = 200
 @export var is_in_sea: bool = false
 @onready var rotation_dir: float = [-1, 1].pick_random()
 @onready var rotation_speed: float = randf_range(0, 0.7)
-@onready var sprite: Sprite2D = %sprite
+@onready var sprite: AnimatedSprite2D = %sprite
 const COIN_CONTAINER: PackedScene = preload("uid://v5n215wsuiuk")
 @onready var area: Area2D = %Area2D
 var luck_player: Player
+@onready var destroy_anim: AnimatedSprite2D = %destroy_anim
 
 
 func _ready() -> void:
@@ -33,15 +34,34 @@ func hit_sea():
 	look_for_luck_player()
 	ScreenShake.do_screen_shake(3, 0.2)
 	
-	blink_tween()
 	var coin_instance = COIN_CONTAINER.instantiate()
 	get_tree().current_scene.add_child(coin_instance)
 	coin_instance.global_position = global_position
 	
-	if !luck_player: return
+	if !luck_player: 
+		blink_tween()
+		return
+	picked_tween()
 	for coin in coin_instance.get_children():
 		if coin is CoinJumping:
-			coin.spawn_picked(luck_player)
+			coin.early_collect(luck_player)
+
+
+func picked_tween():
+	var tween = create_tween()
+	
+	tween.set_trans(Tween.TRANS_BACK)
+	tween.set_ease(Tween.EASE_OUT)
+	
+	tween.tween_property(
+		sprite.material,
+		"shader_parameter/flash_pct",
+		1.0,
+		0.2
+	)
+	await get_tree().create_timer(0.2).timeout
+	sprite.visible = false
+	destroy_anim.play("default")
 
 
 func blink_tween():

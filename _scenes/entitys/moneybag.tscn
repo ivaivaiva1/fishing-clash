@@ -2,14 +2,116 @@
 
 [ext_resource type="Script" uid="uid://ccwngsnpftvm1" path="res://Scripts/Entitys/moneybag.gd" id="1_iu0r5"]
 [ext_resource type="Shader" uid="uid://d1yqqtu208nmx" path="res://Shaders/blink.gdshader" id="2_l8wca"]
-[ext_resource type="Texture2D" uid="uid://4wh1y6x35spf" path="res://Sprites/Entitys/Cegonha/moneybag nana.png" id="4_4h2x1"]
-[ext_resource type="Texture2D" uid="uid://cuhmvu3b7rbtd" path="res://Sprites/Entitys/Cegonha/saco dinhero.png" id="4_7wtpd"]
+[ext_resource type="Texture2D" uid="uid://clml7xtlyp24i" path="res://Sprites/Effects/Graksyn/explosion.png" id="3_l8wca"]
 [ext_resource type="Texture2D" uid="uid://c2v0q036gh2ok" path="res://Sprites/Entitys/Cegonha/cegonha_new.png" id="5_7wtpd"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_4h2x1"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wtpd"]
 shader = ExtResource("2_l8wca")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_pct = 0.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8wca"]
+atlas = ExtResource("5_7wtpd")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h2x1"]
+atlas = ExtResource("5_7wtpd")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l8wca"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8wca")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h2x1")
+}],
+"loop": 0,
+"name": &"in_sea",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_l8wca"]
+shader = ExtResource("2_l8wca")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_pct = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrt1d"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3wer"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liwj7"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1cmw"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh13c"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(0, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yreny"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(30, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_522ab"]
+atlas = ExtResource("3_l8wca")
+region = Rect2(60, 30, 30, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dr61x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrt1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3wer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liwj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1cmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1cmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh13c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yreny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yreny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_522ab")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_522ab")
+}],
+"loop": 0,
+"name": &"reset",
+"speed": 5.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1tq3v"]
 radius = 12.0415945
@@ -17,33 +119,22 @@ radius = 12.0415945
 [node name="moneybag" type="CharacterBody2D" unique_id=145409927]
 z_index = 1
 script = ExtResource("1_iu0r5")
-is_in_sea = null
 
-[node name="sprite_OLD" type="Sprite2D" parent="." unique_id=1555920023]
+[node name="sprite" type="AnimatedSprite2D" parent="." unique_id=493934683]
 unique_name_in_owner = true
-visible = false
-material = SubResource("ShaderMaterial_4h2x1")
-position = Vector2(0.25215912, 0.6733475)
-scale = Vector2(0.51, 0.51)
-texture = ExtResource("4_4h2x1")
-
-[node name="sprite_ablublble" type="Sprite2D" parent="." unique_id=1966014457]
-unique_name_in_owner = true
-visible = false
-material = SubResource("ShaderMaterial_4h2x1")
-position = Vector2(0, 2)
-scale = Vector2(1.11, 1.11)
-texture = ExtResource("4_7wtpd")
-
-[node name="sprite" type="Sprite2D" parent="." unique_id=1058383773]
-unique_name_in_owner = true
-material = SubResource("ShaderMaterial_4h2x1")
-position = Vector2(0, -0.99999994)
+material = SubResource("ShaderMaterial_7wtpd")
 scale = Vector2(1.6, 1.6)
-texture = ExtResource("5_7wtpd")
-hframes = 3
-vframes = 4
-frame = 10
+sprite_frames = SubResource("SpriteFrames_l8wca")
+animation = &"in_sea"
+autoplay = "in_sea"
+
+[node name="destroy_anim" type="AnimatedSprite2D" parent="." unique_id=5202102]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_l8wca")
+position = Vector2(0, 3)
+scale = Vector2(1.6, 1.6)
+sprite_frames = SubResource("SpriteFrames_dr61x")
+autoplay = "reset"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=186710]
 unique_name_in_owner = true

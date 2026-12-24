@@ -7,7 +7,8 @@
 [ext_resource type="Script" uid="uid://bjewni5mjqepg" path="res://Scripts/Misc/coin_behaviour.gd" id="4_e3wer"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="5_liwj7"]
 [ext_resource type="Texture2D" uid="uid://b2x6im0m3h30j" path="res://artes joao/14.04.26/coin/Coin brown.png" id="6_i1cmw"]
-[ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Graksyn/24_Pixels.png" id="7_bh13c"]
+[ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Effects/Graksyn/24_Pixels.png" id="7_bh13c"]
+[ext_resource type="Texture2D" uid="uid://clml7xtlyp24i" path="res://Sprites/Effects/Graksyn/explosion.png" id="9_nrt1d"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_keamy"]
 radius = 5.0990195
@@ -46,6 +47,38 @@ region = Rect2(72, 216, 24, 24)
 atlas = ExtResource("7_bh13c")
 region = Rect2(96, 216, 24, 24)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrt1d"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3wer"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liwj7"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1cmw"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bh13c"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(0, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yreny"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(30, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_522ab"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(60, 30, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00wd0"]
+atlas = ExtResource("9_nrt1d")
+region = Rect2(90, 30, 30, 30)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_8bt66"]
 animations = [{
 "frames": [{
@@ -69,6 +102,41 @@ animations = [{
 }],
 "loop": 0,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrt1d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3wer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liwj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1cmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1cmw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bh13c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yreny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yreny")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_522ab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00wd0")
+}],
+"loop": 0,
+"name": &"on_sea",
 "speed": 5.0
 }, {
 "frames": [{
@@ -143,7 +211,7 @@ material = SubResource("ShaderMaterial_psiw4")
 position = Vector2(-0.43708038, -0.21717072)
 scale = Vector2(1.2, 1.2)
 sprite_frames = SubResource("SpriteFrames_8bt66")
-animation = &"reset"
+animation = &"on_sea"
 autoplay = "reset"
 
 [node name="BaitArea" type="Area2D" parent="." unique_id=359578615]

@@ -69,7 +69,7 @@ func collect_coin_effect(target_pos: Vector2):
 	effect.global_position = target_pos
 
 
-func points_label(label_value: int, target_pos: Vector2, target_father: Node2D = null):
+func points_label(label_value: int, target_pos: Vector2, target_father: Node2D = null, is_shiny: bool = false):
 	var effect = points_label_scene.instantiate()
 	if target_father == null: target_father = get_tree().current_scene
 	target_father.add_child(effect)
@@ -80,4 +80,4 @@ func points_label(label_value: int, target_pos: Vector2, target_father: Node2D =
 	effect.global_position = target_pos
 	
 	var label = effect as PointsLabel
-	label.start(label_value)
+	label.start(label_value, is_shiny)
