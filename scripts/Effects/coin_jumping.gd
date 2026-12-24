@@ -139,6 +139,8 @@ func start_follow(bait: Bait):
 
 func _process(delta: float) -> void:
 	if stop_all: return
+	anim_handler()
+	
 	alive_time += delta
 	if is_paused: return
 	if is_up:
@@ -151,6 +153,18 @@ func _physics_process(delta: float) -> void:
 	if stop_all: return
 	state_handler(current_state, delta)
 	move_and_slide()
+
+
+func anim_handler():
+	if coin_behaviour.sprite.animation != coin_behaviour.spin_anim:
+		coin_behaviour.sprite.play(coin_behaviour.spin_anim)
+	
+	if velocity.x > 0:
+		if coin_behaviour.sprite.speed_scale != 5:
+			coin_behaviour.sprite.speed_scale = 5
+	else:
+		if coin_behaviour.sprite.speed_scale != 1:
+			coin_behaviour.sprite.speed_scale = 1
 
 
 func stop():
@@ -172,7 +186,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("sea"):
 		if alive_time < 0.3: return
 		in_sea = true
-		velocity.y *= 0.5
+		velocity.y *= 0.1
 		velocity.x = 0
 		if zig_zag != null: zig_zag.start()
 	if area.is_in_group("out_screen"):
