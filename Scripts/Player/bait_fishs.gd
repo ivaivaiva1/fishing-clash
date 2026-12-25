@@ -121,6 +121,8 @@ func sell_fish() -> void:
 			if template == null: template = golden_fish_list.slice(-5).pick_random()
 	
 	bait.peso = max(1, bait.peso - fish_info.peso)
+	if caught_fishs.is_empty():
+		bait.bait_state = "free"
 	
 	if template != null:
 		await animate_fish(template, player, fish_info.is_shiny, fish_info.points)

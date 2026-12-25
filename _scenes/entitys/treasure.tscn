@@ -21,7 +21,7 @@ shape = SubResource("CircleShape2D_sm2ty")
 debug_color = Color(0.697773, 0.49397373, 0, 0.41960785)
 
 [node name="Bubble4" type="Sprite2D" parent="." unique_id=1047352690]
-modulate = Color(1, 1, 1, 0.7058824)
+modulate = Color(1, 1, 1, 0.54901963)
 z_index = 100
 texture = ExtResource("2_0g4qu")
 

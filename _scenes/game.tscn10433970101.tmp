@@ -1,0 +1,668 @@
+[gd_scene format=3 uid="uid://ebbi0lca86e4"]
+
+[ext_resource type="PackedScene" uid="uid://c1fnyt64wu0b1" path="res://_scenes/entitys/shark.tscn" id="1_gee14"]
+[ext_resource type="PackedScene" uid="uid://cpddqal215nxs" path="res://_scenes/fish/blue_fish.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://beda33vgka2r" path="res://Scripts/Global/game_manager.gd" id="2_ir15t"]
+[ext_resource type="PackedScene" uid="uid://bb6ifiejbxjb7" path="res://_scenes/entitys/player.tscn" id="2_trtic"]
+[ext_resource type="PackedScene" uid="uid://by4oxgbthjk4u" path="res://_scenes/fish/big_fish.tscn" id="2_yqjtg"]
+[ext_resource type="Script" uid="uid://ddvlq8luidfup" path="res://Scripts/fish_spawner.gd" id="3_lnu2h"]
+[ext_resource type="Shader" uid="uid://dftd0pk6ql231" path="res://Shaders/water_distortion.gdshader" id="7_gee14"]
+[ext_resource type="PackedScene" uid="uid://dy5jp3gig3bp8" path="res://_scenes/fish/gold_fish.tscn" id="7_ir15t"]
+[ext_resource type="Script" uid="uid://8ibfv0m8mvo7" path="res://Scripts/Entitys/spawn_treasure.gd" id="8_w7lom"]
+[ext_resource type="Script" uid="uid://blhgj1a31tpky" path="res://Scripts/Effects/spawn_shine.gd" id="9_gkrq6"]
+[ext_resource type="Script" uid="uid://bu06qdm3jqlpp" path="res://Scripts/Events/events_timer.gd" id="10_2lena"]
+[ext_resource type="Script" uid="uid://dnf7xjxrhtet3" path="res://Scripts/Events/cegonha_spawner.gd" id="11_3fbtg"]
+[ext_resource type="Script" uid="uid://vt3ganurqkyu" path="res://Scripts/Player/boat_clone.gd" id="11_ca42v"]
+[ext_resource type="Script" uid="uid://by1ljeh6kvemg" path="res://Scripts/Events/event_starter.gd" id="12_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://8eqegqf0gvmk" path="res://Ceu01.png" id="13_6urtb"]
+[ext_resource type="Texture2D" uid="uid://cqddnnvhn0r5c" path="res://nuvens double.png" id="14_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://5qv7nmcjftw2" path="res://Sprites/mar 2.png" id="15_4suqf"]
+[ext_resource type="Script" uid="uid://cvsnu68h37b16" path="res://_scenes/4_background_clouds.gd" id="15_lkaj3"]
+[ext_resource type="Texture2D" uid="uid://c3w6d0f0471i5" path="res://Sprites/mar 3.png" id="16_orwkc"]
+[ext_resource type="FontFile" uid="uid://jftlu6i4v8kh" path="res://Fonts/madspixel/madspixel.ttf" id="17_1kice"]
+[ext_resource type="Texture2D" uid="uid://cyj8rt37sxm2f" path="res://Sprites/mar5.png" id="17_orwkc"]
+[ext_resource type="LabelSettings" uid="uid://uqdlbglqj00m" path="res://Fonts/_label_settings/time_labell.tres" id="18_1kice"]
+[ext_resource type="Texture2D" uid="uid://bbhh048s27tqx" path="res://Sprites/mar profundo 1.png" id="19_prxok"]
+[ext_resource type="Script" uid="uid://c0vxvn8t5gu1x" path="res://Scripts/clone_boats.gd" id="21_5newe"]
+[ext_resource type="Shader" uid="uid://biug62tv1oe0q" path="res://Shaders/Post Processing/color_limitation.gdshader" id="21_gkrq6"]
+[ext_resource type="Shader" uid="uid://dxah2eq0yyd4l" path="res://Shaders/test_test_test.gdshader" id="23_6urtb"]
+[ext_resource type="Shader" uid="uid://bimqhb28ph5g" path="res://Shaders/Post Processing/emerald_shader.gdshader" id="23_gkrq6"]
+[ext_resource type="Texture2D" uid="uid://b7li6toutie14" path="res://Aqua mar muito legal legal B.png" id="23_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://dkpesntnrp5ug" path="res://Sprites/GRAFXKID/Tropics/3 - Floating_clouds.png" id="23_w7lom"]
+[ext_resource type="Texture2D" uid="uid://dfrnxcdg02msw" path="res://Aqua mar muito legal legal A.png" id="25_j2pq6"]
+[ext_resource type="PackedScene" uid="uid://bcrse5ombb3ow" path="res://_scenes/menus/player_info.tscn" id="27_sntvj"]
+[ext_resource type="Texture2D" uid="uid://btyhn1ur144p6" path="res://Sprites/mar corpo 1.png" id="29_fdh18"]
+[ext_resource type="Texture2D" uid="uid://bjgivjbi6ryan" path="res://Sprites/SpearFishing Assets Pack/Sprite names.png" id="31_3fbtg"]
+[ext_resource type="Texture2D" uid="uid://7t1e0od1dsbw" path="res://Sprites/Sea/Superficie.png" id="31_mj01u"]
+[ext_resource type="Texture2D" uid="uid://b3wp5jqy4fu0q" path="res://regua.png" id="34_j2pq6"]
+[ext_resource type="Texture2D" uid="uid://j7nb3jfsx55w" path="res://Sprites/Arcade/arcade art - california.png" id="35_22kd2"]
+[ext_resource type="Texture2D" uid="uid://0i807x0je5ed" path="res://Sprites/Arcade/arcade screen.png" id="36_75lj5"]
+[ext_resource type="Texture2D" uid="uid://cc12sce76nb2e" path="res://hjjfhsldfs.png" id="37_lkaj3"]
+[ext_resource type="PackedScene" uid="uid://dbhym14agoktd" path="res://_scenes/entitys/eletronic.tscn" id="39_75lj5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sntvj"]
+shader = ExtResource("23_6urtb")
+shader_parameter/border_size = 0.0030000001425
+shader_parameter/curve_strength = 0.0130000006175
+shader_parameter/center_roundness = 0.20000000880148
+shader_parameter/border_color = Color(1, 1, 0.92941177, 1)
+shader_parameter/center_slope = 0.2000000095
+
+[sub_resource type="Gradient" id="Gradient_sntvj"]
+interpolation_mode = 2
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6urtb"]
+gradient = SubResource("Gradient_sntvj")
+width = 222
+height = 543
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2lena"]
+shader = ExtResource("21_gkrq6")
+shader_parameter/red_levels = 5
+shader_parameter/green_levels = 5
+shader_parameter/blue_levels = 5
+shader_parameter/saturation = 1.50000007125
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lx0f2"]
+shader = ExtResource("23_gkrq6")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w7lom"]
+shader = ExtResource("7_gee14")
+shader_parameter/frequency = 8.0
+shader_parameter/intensity = 0.005
+shader_parameter/speed = 0.9
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1jmul"]
+size = Vector2(815, 435)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rf3b4"]
+size = Vector2(262, 531)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22kd2"]
+size = Vector2(1473, 31.999989)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ug3l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
+size = Vector2(1473, 24.999994)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75lj5"]
+size = Vector2(1473, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ir15t"]
+size = Vector2(89.443, 41.139)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kice"]
+size = Vector2(89.443, 38.67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e1j6l"]
+size = Vector2(49, 64)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_22kd2"]
+light_mode = 1
+
+[node name="game" type="Node2D" unique_id=760273511]
+
+[node name="Artes Iniciais" type="ColorRect" parent="." unique_id=838513848]
+visible = false
+z_index = 4010
+offset_left = 1552.0
+offset_top = -1005.0
+offset_right = 2837.0
+offset_bottom = -173.0
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+
+[node name="sprite" type="Sprite2D" parent="Artes Iniciais" unique_id=961108562]
+z_index = 4096
+position = Vector2(609, 417)
+scale = Vector2(3, 3)
+texture = ExtResource("31_3fbtg")
+
+[node name="BLACK MARGINS" type="Node2D" parent="." unique_id=1766270913]
+visible = false
+
+[node name="BLACK COLOR RECTS3" type="ColorRect" parent="BLACK MARGINS" unique_id=492680641]
+z_index = 4010
+offset_left = -271.0
+offset_top = 493.0
+offset_right = 808.0
+offset_bottom = 526.0
+color = Color(1, 1, 0.93, 1)
+
+[node name="BLACK COLOR RECTS4" type="ColorRect" parent="BLACK MARGINS" unique_id=1897365595]
+z_index = 4010
+offset_left = -271.0
+offset_top = -74.0
+offset_right = 808.0
+offset_bottom = -39.0
+color = Color(1, 1, 0.93, 1)
+
+[node name="BLACK COLOR RECTS" type="ColorRect" parent="BLACK MARGINS" unique_id=1340791473]
+z_index = 4010
+offset_left = -271.0
+offset_top = -53.405777
+offset_right = 0.10498047
+offset_bottom = 492.78027
+color = Color(1, 1, 0.93, 1)
+
+[node name="BLACK COLOR RECTS2" type="ColorRect" parent="BLACK MARGINS" unique_id=1627553549]
+z_index = 4010
+offset_left = 540.3882
+offset_top = -51.88469
+offset_right = 808.0
+offset_bottom = 497.1761
+color = Color(1, 1, 0.93, 1)
+
+[node name="ArcadeArtCalifornia" type="Sprite2D" parent="BLACK MARGINS" unique_id=902775992]
+visible = false
+z_index = 4096
+position = Vector2(270, 226)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("35_22kd2")
+
+[node name="ArcadeScreen" type="Sprite2D" parent="BLACK MARGINS" unique_id=1915652462]
+visible = false
+z_index = 4096
+position = Vector2(270, 226)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("36_75lj5")
+
+[node name="regua_vertical" type="Sprite2D" parent="." unique_id=244591340]
+visible = false
+z_index = 4020
+position = Vector2(222.27502, -72)
+scale = Vector2(61.285, 2)
+texture = ExtResource("37_lkaj3")
+
+[node name="regua_vertical2" type="Sprite2D" parent="." unique_id=770251229]
+visible = false
+z_index = 4020
+position = Vector2(222.27502, 523)
+scale = Vector2(61.285, 2)
+texture = ExtResource("37_lkaj3")
+
+[node name="regua_horizontal" type="Sprite2D" parent="." unique_id=933583339]
+visible = false
+z_index = 4011
+position = Vector2(-171, 232)
+rotation = -3.1415925
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("34_j2pq6")
+
+[node name="regua_horizontal2" type="Sprite2D" parent="." unique_id=256537058]
+visible = false
+z_index = 4011
+position = Vector2(710.00006, 231)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("34_j2pq6")
+
+[node name="ArcadeNodes" type="CanvasLayer" parent="." unique_id=1652421793]
+
+[node name="Control" type="Control" parent="ArcadeNodes" unique_id=853950399]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="ArcadeNodes/Control" unique_id=924065829]
+texture_filter = 3
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("35_22kd2")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="ArcadeNodes/Control" unique_id=737277816]
+texture_filter = 3
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("36_75lj5")
+stretch_mode = 2
+
+[node name="CRT" type="ColorRect" parent="ArcadeNodes/Control" unique_id=803030843]
+z_index = 4000
+material = SubResource("ShaderMaterial_sntvj")
+layout_mode = 0
+offset_left = 237.0
+offset_top = 31.0
+offset_right = 723.0
+offset_bottom = 512.0
+
+[node name="Game" type="Node2D" parent="." unique_id=1737794335]
+
+[node name="sea_shadow" type="PointLight2D" parent="Game" unique_id=2053128144]
+position = Vector2(269, 420)
+rotation = 1.5707964
+energy = 0.7
+blend_mode = 1
+texture = SubResource("GradientTexture2D_6urtb")
+
+[node name="Camera2D" type="Camera2D" parent="Game" unique_id=937120604]
+position = Vector2(270, 226)
+zoom = Vector2(0.9, 0.9)
+limit_enabled = false
+
+[node name="Game_Manager" type="Node2D" parent="Game" unique_id=75664626]
+unique_name_in_owner = true
+script = ExtResource("2_ir15t")
+player_scene = ExtResource("2_trtic")
+
+[node name="Fish_Spawner" type="Node2D" parent="Game" unique_id=167932852]
+unique_name_in_owner = true
+z_as_relative = false
+position = Vector2(0, -28.099174)
+script = ExtResource("3_lnu2h")
+blue_fish = ExtResource("1_uwrxv")
+red_fish = ExtResource("7_ir15t")
+big_fish = ExtResource("2_yqjtg")
+
+[node name="CloneBoats" type="Node2D" parent="Game" unique_id=352021503]
+unique_name_in_owner = true
+position = Vector2(0, -28.099174)
+script = ExtResource("21_5newe")
+
+[node name="SpawnTreasure" type="Node2D" parent="Game" unique_id=1565602299]
+unique_name_in_owner = true
+script = ExtResource("8_w7lom")
+
+[node name="SpawnShine" type="Node2D" parent="Game" unique_id=495107154]
+script = ExtResource("9_gkrq6")
+
+[node name="EventsTimer" type="Node2D" parent="Game" unique_id=651635868]
+script = ExtResource("10_2lena")
+
+[node name="CegonhaSpawner" type="Node2D" parent="Game" unique_id=1031139942]
+unique_name_in_owner = true
+script = ExtResource("11_3fbtg")
+
+[node name="EventStarter" type="Node2D" parent="Game" unique_id=476574326]
+script = ExtResource("12_j2pq6")
+
+[node name="Céu" type="Node2D" parent="Game" unique_id=602447243]
+
+[node name="sky color" type="ColorRect" parent="Game/Céu" unique_id=1347254917]
+z_index = -4090
+offset_left = -6.4119034
+offset_top = -47.420273
+offset_right = 555.2409
+offset_bottom = 114.89375
+color = Color(0.18431373, 0.73333335, 1, 1)
+
+[node name="Sky" type="Sprite2D" parent="Game/Céu" unique_id=1985969898]
+z_index = -4080
+position = Vector2(271, 179)
+texture = ExtResource("13_6urtb")
+
+[node name="4BackgroundClouds" type="Sprite2D" parent="Game/Céu" unique_id=536658208]
+z_index = -4080
+position = Vector2(343, -6)
+texture = ExtResource("14_j2pq6")
+script = ExtResource("15_lkaj3")
+
+[node name="3FloatingClouds" type="Sprite2D" parent="Game/Céu" unique_id=1137145952]
+visible = false
+z_index = -1000
+position = Vector2(267.56274, -13.731842)
+scale = Vector2(2.040282, 2.0402818)
+texture = ExtResource("23_w7lom")
+
+[node name="Mar" type="Node2D" parent="Game" unique_id=165544676]
+visible = false
+
+[node name="Superficie" type="Sprite2D" parent="Game/Mar" unique_id=1568365985]
+z_index = -200
+position = Vector2(282.3143, 402.70966)
+texture = ExtResource("31_mj01u")
+
+[node name="SuperficieFrente" type="Sprite2D" parent="Game/Mar" unique_id=1052953395]
+self_modulate = Color(1, 1, 1, 0.39215687)
+z_index = 100
+position = Vector2(282.3143, 402.70966)
+texture = ExtResource("31_mj01u")
+
+[node name="MarProfundo" type="Sprite2D" parent="Game/Mar" unique_id=659576819]
+z_index = -200
+position = Vector2(283.24484, 243.51984)
+texture = ExtResource("19_prxok")
+
+[node name="MarCorpo" type="Sprite2D" parent="Game/Mar" unique_id=1367007321]
+z_index = -1000
+position = Vector2(265.20328, 408.65707)
+texture = ExtResource("29_fdh18")
+
+[node name="SHADERS" type="Node2D" parent="Game" unique_id=1224380565]
+
+[node name="MASTER_SYSTEM" type="ColorRect" parent="Game/SHADERS" unique_id=874511029]
+visible = false
+z_index = 4096
+material = SubResource("ShaderMaterial_2lena")
+offset_left = -0.60257244
+offset_top = -43.582962
+offset_right = 540.5069
+offset_bottom = 501.29382
+
+[node name="EMERALD" type="ColorRect" parent="Game/SHADERS" unique_id=197930919]
+visible = false
+z_index = 3700
+material = SubResource("ShaderMaterial_lx0f2")
+offset_left = -0.60257244
+offset_top = -43.582962
+offset_right = 540.5069
+offset_bottom = 501.29382
+
+[node name="WATER_DISTORTION" type="ColorRect" parent="Game/SHADERS" unique_id=781337332]
+visible = false
+z_index = 2000
+material = SubResource("ShaderMaterial_w7lom")
+offset_left = -29.130035
+offset_top = 85.71173
+offset_right = 599.2001
+offset_bottom = 559.6411
+
+[node name="CRT" type="ColorRect" parent="Game/SHADERS" unique_id=266838565]
+visible = false
+z_index = 4000
+material = SubResource("ShaderMaterial_sntvj")
+offset_left = -1.0
+offset_top = -51.000008
+offset_right = 540.0
+offset_bottom = 495.0
+
+[node name="Parallax2D2" type="Parallax2D" parent="Game/SHADERS" unique_id=147046596]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-70, 0)
+repeat_times = 2
+
+[node name="mar2" type="Sprite2D" parent="Game/SHADERS/Parallax2D2" unique_id=1506439885]
+z_index = -100
+position = Vector2(320, 327)
+scale = Vector2(1, 0.85)
+texture = ExtResource("23_j2pq6")
+
+[node name="Parallax2D" type="Parallax2D" parent="Game/SHADERS" unique_id=1254904288]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(130, 0)
+repeat_times = 2
+
+[node name="mar" type="Sprite2D" parent="Game/SHADERS/Parallax2D" unique_id=1899638409]
+z_index = -100
+position = Vector2(326, 334.6)
+scale = Vector2(1, 0.85)
+texture = ExtResource("25_j2pq6")
+
+[node name="mar 2" type="Sprite2D" parent="Game/SHADERS" unique_id=2138885595]
+visible = false
+z_index = -500
+position = Vector2(275.3258, 286.94034)
+scale = Vector2(0.8896102, 0.6383503)
+texture = ExtResource("15_4suqf")
+
+[node name="mar 3" type="Sprite2D" parent="Game/SHADERS" unique_id=462332272]
+visible = false
+z_index = -100
+position = Vector2(275.3258, 286.94034)
+scale = Vector2(0.8896102, 0.6383503)
+texture = ExtResource("16_orwkc")
+
+[node name="mar 4" type="Sprite2D" parent="Game/SHADERS" unique_id=557390868]
+visible = false
+modulate = Color(1, 1, 1, 0.39215687)
+z_index = -100
+position = Vector2(275.3258, 286.94034)
+scale = Vector2(0.8896102, 0.6383503)
+texture = ExtResource("17_orwkc")
+
+[node name="mar 4 back" type="Sprite2D" parent="Game/SHADERS" unique_id=17438873]
+visible = false
+z_index = -200
+position = Vector2(275.3258, 286.94034)
+scale = Vector2(0.8896102, 0.6383503)
+texture = ExtResource("17_orwkc")
+
+[node name="MarCorpo1" type="Sprite2D" parent="Game/SHADERS" unique_id=274267960]
+visible = false
+z_index = -400
+position = Vector2(277.86548, 307.72757)
+scale = Vector2(1, 0.5992739)
+texture = ExtResource("29_fdh18")
+
+[node name="MarProfundoBack" type="Sprite2D" parent="Game/SHADERS" unique_id=1790718723]
+z_index = -190
+position = Vector2(284.01764, 243.56773)
+texture = ExtResource("19_prxok")
+
+[node name="sea_area" type="Area2D" parent="Game/SHADERS" unique_id=7727577 groups=["sea"]]
+visible = false
+position = Vector2(280, 272)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/SHADERS/sea_area" unique_id=769876424]
+position = Vector2(-21.5, 39.5)
+shape = SubResource("RectangleShape2D_1jmul")
+
+[node name="out_screen" type="Area2D" parent="Game/SHADERS" unique_id=1266893401 groups=["out_screen"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/SHADERS/out_screen" unique_id=888864233]
+position = Vector2(-131, 226.5)
+shape = SubResource("RectangleShape2D_rf3b4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/SHADERS/out_screen" unique_id=715338193]
+position = Vector2(671, 226.5)
+shape = SubResource("RectangleShape2D_rf3b4")
+
+[node name="limits" type="Node2D" parent="Game" unique_id=1792116995]
+visible = false
+position = Vector2(-14, -56.099174)
+
+[node name="BAIT_LIMITS" type="StaticBody2D" parent="Game/limits" unique_id=1351911903]
+position = Vector2(-1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=1412709921]
+position = Vector2(274, 131.09918)
+shape = SubResource("RectangleShape2D_22kd2")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=1182121680]
+material = SubResource("ShaderMaterial_3ug3l")
+position = Vector2(274, 81.161804)
+shape = SubResource("RectangleShape2D_264po")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/limits/BAIT_LIMITS" unique_id=939987592]
+position = Vector2(312, 571.5992)
+shape = SubResource("RectangleShape2D_75lj5")
+
+[node name="BOAT_CLONE1" type="StaticBody2D" parent="Game/limits" unique_id=1406970048 groups=["player"]]
+position = Vector2(-1, -1)
+
+[node name="BOAT1_CLONE" type="CollisionShape2D" parent="Game/limits/BOAT_CLONE1" unique_id=1562343741]
+unique_name_in_owner = true
+z_index = 4096
+position = Vector2(-462.47012, 83.09421)
+shape = SubResource("RectangleShape2D_ir15t")
+script = ExtResource("11_ca42v")
+
+[node name="ColorRect" type="ColorRect" parent="Game/limits/BOAT_CLONE1/BOAT1_CLONE" unique_id=829575885]
+visible = false
+offset_left = -44.559555
+offset_top = -20.282948
+offset_right = 44.883446
+offset_bottom = 20.343052
+color = Color(0.19166654, 0.04600001, 0.92, 1)
+
+[node name="BOAT_CLONE2" type="StaticBody2D" parent="Game/limits" unique_id=2065052030 groups=["player"]]
+position = Vector2(-1, -1)
+
+[node name="BOAT2_CLONE" type="CollisionShape2D" parent="Game/limits/BOAT_CLONE2" unique_id=68244066]
+unique_name_in_owner = true
+z_index = 4096
+position = Vector2(1259.7488, 92.93303)
+shape = SubResource("RectangleShape2D_1kice")
+debug_color = Color(0, 0.5950001, 0.7, 0.85490197)
+script = ExtResource("11_ca42v")
+
+[node name="ColorRect" type="ColorRect" parent="Game/limits/BOAT_CLONE2/BOAT2_CLONE" unique_id=954553213]
+visible = false
+offset_left = -44.877197
+offset_top = -19.053402
+offset_right = 44.565804
+offset_bottom = 19.460598
+color = Color(0.93, 0, 0, 1)
+
+[node name="BOAT_CLONE3" type="StaticBody2D" parent="Game/limits" unique_id=1974979866 groups=["player"]]
+position = Vector2(139.1145, -210.3663)
+
+[node name="BOAT3_CLONE" type="CollisionShape2D" parent="Game/limits/BOAT_CLONE3" unique_id=642539977]
+unique_name_in_owner = true
+z_index = 4096
+position = Vector2(1226.0745, 303.76343)
+shape = SubResource("RectangleShape2D_1kice")
+debug_color = Color(0, 0.5950001, 0.7, 0.85490197)
+script = ExtResource("11_ca42v")
+
+[node name="ColorRect" type="ColorRect" parent="Game/limits/BOAT_CLONE3/BOAT3_CLONE" unique_id=586392674]
+visible = false
+offset_left = -44.877197
+offset_top = -19.053402
+offset_right = 44.565804
+offset_bottom = 19.460598
+color = Color(0.8091787, 0.8464265, 0, 1)
+
+[node name="BOAT_CLONE4" type="StaticBody2D" parent="Game/limits" unique_id=156030304 groups=["player"]]
+position = Vector2(438.66934, 314.66003)
+
+[node name="BOAT4_CLONE" type="CollisionShape2D" parent="Game/limits/BOAT_CLONE4" unique_id=977358717]
+unique_name_in_owner = true
+z_index = 4096
+position = Vector2(1037.2053, -221.84851)
+shape = SubResource("RectangleShape2D_1kice")
+debug_color = Color(0, 0.5950001, 0.7, 0.85490197)
+script = ExtResource("11_ca42v")
+
+[node name="ColorRect" type="ColorRect" parent="Game/limits/BOAT_CLONE4/BOAT4_CLONE" unique_id=385644271]
+visible = false
+offset_left = -44.877197
+offset_top = -19.053402
+offset_right = 44.565804
+offset_bottom = 19.460598
+color = Color(0, 0, 0, 1)
+
+[node name="SHARK_LIMITS" type="Node2D" parent="Game/limits" unique_id=1937436028]
+
+[node name="shark_limits_left" type="Area2D" parent="Game/limits/SHARK_LIMITS" unique_id=2041098511 groups=["shark_limit_left"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Game/limits/SHARK_LIMITS/shark_limits_left" unique_id=2055380176]
+z_index = 4096
+position = Vector2(-127, 197)
+shape = SubResource("RectangleShape2D_e1j6l")
+
+[node name="shark_limits_right" type="Area2D" parent="Game/limits/SHARK_LIMITS" unique_id=44177726 groups=["shark_limit_right"]]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Game/limits/SHARK_LIMITS/shark_limits_right" unique_id=255024537]
+z_index = 4096
+position = Vector2(686, 197)
+shape = SubResource("RectangleShape2D_e1j6l")
+
+[node name="shark" parent="Game" unique_id=2121875249 instance=ExtResource("1_gee14")]
+unique_name_in_owner = true
+position = Vector2(-98, 138)
+
+[node name="PLAYERS INFO" type="HBoxContainer" parent="Game" unique_id=267023238]
+offset_left = 21.459335
+offset_top = -5.5980988
+offset_right = 21.459335
+offset_bottom = -5.5980988
+
+[node name="PLAYER1INFO" parent="Game/PLAYERS INFO" unique_id=603717198 instance=ExtResource("27_sntvj")]
+unique_name_in_owner = true
+position = Vector2(-2.3173065, -39.97368)
+
+[node name="active_ui" parent="Game/PLAYERS INFO/PLAYER1INFO" index="0" unique_id=2054770254]
+visible = true
+
+[node name="PLAYER2INFO" parent="Game/PLAYERS INFO" unique_id=2001832068 instance=ExtResource("27_sntvj")]
+unique_name_in_owner = true
+position = Vector2(112.39, -39.974)
+
+[node name="active_ui" parent="Game/PLAYERS INFO/PLAYER2INFO" index="0" unique_id=2054770254]
+visible = true
+
+[node name="PLAYER3INFO" parent="Game/PLAYERS INFO" unique_id=152538890 instance=ExtResource("27_sntvj")]
+unique_name_in_owner = true
+position = Vector2(229.533, -39.974)
+
+[node name="empty_ui" parent="Game/PLAYERS INFO/PLAYER3INFO" index="1" unique_id=803360265]
+visible = true
+
+[node name="PLAYER4INFO" parent="Game/PLAYERS INFO" unique_id=672852278 instance=ExtResource("27_sntvj")]
+unique_name_in_owner = true
+position = Vector2(342.636, -39.974)
+
+[node name="empty_ui" parent="Game/PLAYERS INFO/PLAYER4INFO" index="1" unique_id=803360265]
+visible = true
+
+[node name="game_countdown" type="Label" parent="Game" unique_id=1392337292]
+unique_name_in_owner = true
+offset_left = 483.46738
+offset_top = -40.17307
+offset_right = 529.4674
+offset_bottom = -8.173069
+theme_override_fonts/font = ExtResource("17_1kice")
+text = "2:30"
+label_settings = ExtResource("18_1kice")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="game_fps" type="Label" parent="Game" unique_id=1344983389]
+unique_name_in_owner = true
+visible = false
+material = SubResource("CanvasItemMaterial_22kd2")
+offset_left = 2.0
+offset_top = 463.0
+offset_right = 539.0
+offset_bottom = 495.0
+theme_override_fonts/font = ExtResource("17_1kice")
+text = "60 FPS"
+label_settings = ExtResource("18_1kice")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="blink" type="ColorRect" parent="Game" unique_id=526980852]
+unique_name_in_owner = true
+z_index = 4096
+offset_left = -114.0
+offset_top = -54.0
+offset_right = 806.0
+offset_bottom = 641.0
+color = Color(0, 0, 0, 0)
+
+[node name="Eletronic" parent="." unique_id=1190474615 instance=ExtResource("39_75lj5")]
+position = Vector2(68, 641)
+rise_distance = null
+grow_duration = null
+
+[node name="Eletronic2" parent="." unique_id=1045814103 instance=ExtResource("39_75lj5")]
+position = Vector2(197, 752)
+rise_distance = null
+grow_duration = null
+
+[node name="Eletronic3" parent="." unique_id=952772027 instance=ExtResource("39_75lj5")]
+position = Vector2(295, 684)
+rise_distance = null
+grow_duration = null
+
+[node name="Eletronic4" parent="." unique_id=593107802 instance=ExtResource("39_75lj5")]
+position = Vector2(406, 752)
+rise_distance = null
+grow_duration = null
+
+[node name="Eletronic5" parent="." unique_id=128566615 instance=ExtResource("39_75lj5")]
+position = Vector2(476, 686)
+rise_distance = null
+grow_duration = null
+
+[editable path="Game/PLAYERS INFO/PLAYER1INFO"]
+[editable path="Game/PLAYERS INFO/PLAYER2INFO"]
+[editable path="Game/PLAYERS INFO/PLAYER3INFO"]
+[editable path="Game/PLAYERS INFO/PLAYER4INFO"]

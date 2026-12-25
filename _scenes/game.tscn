@@ -38,6 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://j7nb3jfsx55w" path="res://Sprites/Arcade/arcade art - california.png" id="35_22kd2"]
 [ext_resource type="Texture2D" uid="uid://0i807x0je5ed" path="res://Sprites/Arcade/arcade screen.png" id="36_75lj5"]
 [ext_resource type="Texture2D" uid="uid://cc12sce76nb2e" path="res://hjjfhsldfs.png" id="37_lkaj3"]
+[ext_resource type="PackedScene" uid="uid://dbhym14agoktd" path="res://_scenes/entitys/eletronic.tscn" id="39_75lj5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sntvj"]
 shader = ExtResource("23_6urtb")
@@ -635,6 +636,21 @@ offset_top = -54.0
 offset_right = 806.0
 offset_bottom = 641.0
 color = Color(0, 0, 0, 0)
+
+[node name="Eletronic" parent="." unique_id=1190474615 instance=ExtResource("39_75lj5")]
+position = Vector2(68, 641)
+
+[node name="Eletronic2" parent="." unique_id=1045814103 instance=ExtResource("39_75lj5")]
+position = Vector2(197, 752)
+
+[node name="Eletronic3" parent="." unique_id=952772027 instance=ExtResource("39_75lj5")]
+position = Vector2(295, 684)
+
+[node name="Eletronic4" parent="." unique_id=593107802 instance=ExtResource("39_75lj5")]
+position = Vector2(406, 752)
+
+[node name="Eletronic5" parent="." unique_id=128566615 instance=ExtResource("39_75lj5")]
+position = Vector2(476, 686)
 
 [editable path="Game/PLAYERS INFO/PLAYER1INFO"]
 [editable path="Game/PLAYERS INFO/PLAYER2INFO"]

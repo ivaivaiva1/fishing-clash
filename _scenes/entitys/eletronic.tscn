@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://dbhym14agoktd"]
+
+[ext_resource type="Script" uid="uid://d2ci0lthjr62i" path="res://Scripts/Events/eletronic.gd" id="1_bbych"]
+[ext_resource type="Texture2D" uid="uid://d4nuiuhkb4a3y" path="res://Sprites/Bubbles/Greyscale/64x64/bubble_3.png" id="2_na8xm"]
+[ext_resource type="Texture2D" uid="uid://dqsxh62q6wipv" path="res://Sprites/Entitys/Eletronics/tv preta e branco recortada.png" id="3_bbych"]
+[ext_resource type="Shader" uid="uid://v4c28pntdd6q" path="res://Shaders/coin_in_sea.gdshader" id="3_na8xm"]
+[ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_6cqmt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sm2ty"]
+radius = 32.050472
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_na8xm"]
+shader = ExtResource("3_na8xm")
+shader_parameter/water_color = Color(0.9490196, 0.98039216, 0.99607843, 1)
+shader_parameter/tint = 0.2850000135375
+shader_parameter/opacity = 1.0
+shader_parameter/wave_strength = 0.0050000002375
+shader_parameter/wave_speed = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bbych"]
+shader = ExtResource("3_na8xm")
+shader_parameter/water_color = Color(0.30980393, 0.45490196, 0.53333336, 1)
+shader_parameter/tint = 0.4510000214225
+shader_parameter/opacity = 1.0
+shader_parameter/wave_strength = 0.0
+shader_parameter/wave_speed = 0.0
+
+[node name="Eletronic" type="Node2D" unique_id=1190474615]
+position = Vector2(0, 14.295)
+script = ExtResource("1_bbych")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1929635131]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1047955084]
+position = Vector2(-0.44988155, -0.113447666)
+shape = SubResource("CircleShape2D_sm2ty")
+debug_color = Color(0.697773, 0.49397373, 0, 0.41960785)
+
+[node name="bubble" type="Sprite2D" parent="." unique_id=1047352690]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.54901963)
+z_index = 250
+material = SubResource("ShaderMaterial_na8xm")
+position = Vector2(0, -3.295)
+scale = Vector2(1.11, 1.11)
+texture = ExtResource("2_na8xm")
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1668223515]
+unique_name_in_owner = true
+z_index = 200
+material = SubResource("ShaderMaterial_bbych")
+position = Vector2(0, -2.394)
+scale = Vector2(2, 2)
+texture = ExtResource("3_bbych")
+
+[node name="zig_zag" type="Node2D" parent="." unique_id=1424919162]
+unique_name_in_owner = true
+script = ExtResource("4_6cqmt")
+zigzag_distance = 5.0
+zigzag_time = 0.8
+is_horizontal = false
+is_fish = true
+need_to_start = true
+
+[node name="points_pos" type="Marker2D" parent="." unique_id=1668356735]
+unique_name_in_owner = true
+position = Vector2(0, -29.295)
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
