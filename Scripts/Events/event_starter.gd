@@ -11,7 +11,8 @@ enum EVENTS_LIST{
 	PINGENTE,
 	GOOD_CLOUD,
 	BAD_CLOUD,
-	ELETRONICS
+	ELETRONICS,
+	CLOUD_RAIN
 }
 
 @onready var fish_spawner: FishSpawner = %Fish_Spawner
@@ -55,7 +56,7 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	event_index = 5
+	event_index = 9
 	match event_index:
 		0:
 			banished_events.append(event_index)
@@ -86,6 +87,9 @@ func spawn_event():
 			spawn_bad_cloud()
 		8:
 			spawn_eletronics.start()
+		9:
+			banished_events.append(event_index)
+			fish_spawner.do_cloud_rain()
 		null:
 			push_error("evento invalido")
 	set_event_counter(big_cooldown)

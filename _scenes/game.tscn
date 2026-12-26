@@ -24,6 +24,7 @@
 [ext_resource type="Texture2D" uid="uid://cyj8rt37sxm2f" path="res://Sprites/mar5.png" id="17_orwkc"]
 [ext_resource type="LabelSettings" uid="uid://uqdlbglqj00m" path="res://Fonts/_label_settings/time_labell.tres" id="18_1kice"]
 [ext_resource type="Texture2D" uid="uid://bbhh048s27tqx" path="res://Sprites/mar profundo 1.png" id="19_prxok"]
+[ext_resource type="Script" uid="uid://262c1v3uajxu" path="res://Scripts/Entitys/steal_coin.gd" id="20_vbuku"]
 [ext_resource type="Script" uid="uid://c0vxvn8t5gu1x" path="res://Scripts/clone_boats.gd" id="21_5newe"]
 [ext_resource type="Shader" uid="uid://biug62tv1oe0q" path="res://Shaders/Post Processing/color_limitation.gdshader" id="21_gkrq6"]
 [ext_resource type="Shader" uid="uid://dxah2eq0yyd4l" path="res://Shaders/test_test_test.gdshader" id="23_6urtb"]
@@ -284,6 +285,10 @@ script = ExtResource("11_3fbtg")
 
 [node name="EventStarter" type="Node2D" parent="Game" unique_id=476574326]
 script = ExtResource("12_j2pq6")
+
+[node name="StealCoin" type="Node2D" parent="Game" unique_id=531420715]
+unique_name_in_owner = true
+script = ExtResource("20_vbuku")
 
 [node name="Céu" type="Node2D" parent="Game" unique_id=602447243]
 

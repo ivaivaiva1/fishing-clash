@@ -1,8 +1,11 @@
 extends CharacterBody2D
 class_name Fish
 
+var fish_spawner_instance: FishSpawner
+
 @export var fish_name: String
 @export var speed: float
+var cloud_original_scale: Vector2
 @export var auto_destruction_timer: float
 @export var peso: float
 @export var points: float
@@ -10,21 +13,25 @@ class_name Fish
 @export var do_bubble: bool = true
 var move_right: bool = true
 @onready var sprite: AnimatedSprite2D = %AnimatedSprite2D
+@onready var cloud_sprite: Sprite2D = %CloudSprite
 @onready var right_effectPos: Marker2D = %right_effectPos
 @onready var left_effectPos: Marker2D = %left_effectPos
 @onready var pingente: Pingente = %Pingente
 var shiny_rain = false
 var pingente_rain = false
+var cloud_rain = false
 var has_pingente = false
 @onready var fish_characterbody: CharacterBody2D = self
 @export var pescavel: bool = true
 var is_shiny: bool = false
 var red_rain: bool = false
+var is_cloud: bool = false
 
 
 func _ready():
 	if !pescavel: return
 	sprite.material = sprite.material.duplicate()
+	cloud_original_scale = scale
 	
 	if shiny_rain:
 		make_shiny(true)
@@ -39,6 +46,11 @@ func _ready():
 			pingente.visible = true
 			has_pingente = true
 	
+	
+	if cloud_rain:
+		make_cloud(true)
+	
+	
 	if(!move_right):
 		speed = speed * -1
 		scale.x = -1
@@ -46,14 +58,20 @@ func _ready():
 	if(fish_name != "red"): 
 		speed = randf_range(speed * 0.8, speed * 1.2)
 	
+	setup_sprite(sprite)
+	setup_sprite(cloud_sprite)
+
+
+
+func setup_sprite(target_sprite):
 	var rendering_index: int = randi_range(0, 10)
-	z_index = rendering_index
+	target_sprite.z_index = -30 + rendering_index 
 	
 	var reduction_percent = (10 - rendering_index) * 0.01
 	reduction_percent = clamp(reduction_percent, 0.0, 0.10)
 	
-	var final_scale = sprite.scale * (1.0 - reduction_percent)
-	sprite.scale = Vector2(
+	var final_scale = target_sprite.scale * (1.0 - reduction_percent)
+	target_sprite.scale = Vector2(
 		snappedf(final_scale.x, 0.01),
 		snappedf(final_scale.y, 0.01)
 	)
@@ -123,6 +141,15 @@ func make_shiny(is_borning: bool = false):
 	await get_tree().create_timer(0.3).timeout
 	sprite.play("shiny")
 
+
+func make_cloud(is_borning: bool = false):
+	is_cloud = true
+	pescavel = false
+	sprite.hide()
+	cloud_sprite.show()
+	#if is_borning:
+		#sprite.play("shiny")
+		#return
 
 
 func do_blink():
@@ -195,3 +222,31 @@ func shiny_pump():
 		original_scale,
 		0.1
 	)
+
+
+var pump_steal: Tween
+func pump_steal_tween():
+	if pump_steal:
+		pump_steal.kill()
+	print("tamo aq galera")
+	
+	cloud_sprite.scale = cloud_original_scale
+	
+	pump_steal = create_tween()
+	pump_steal.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pump_steal.tween_property(
+		cloud_sprite,
+		"scale",
+		cloud_original_scale * 1.2,
+		0.08
+	)
+	pump_steal.tween_property(
+		cloud_sprite,
+		"scale",
+		cloud_original_scale,
+		0.012
+	)
+
+
+func steal_player(player: Player):
+	fish_spawner_instance.steal_coin.do_steal(player, self)

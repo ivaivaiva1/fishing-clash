@@ -421,6 +421,7 @@ red_fish_list = [NodePath("../red fishs/red_fish 0"), NodePath("../red fishs/red
 golden_fish_list = [NodePath("../golden fish/golden_fish 1"), NodePath("../golden fish/golden_fish 2"), NodePath("../golden fish/golden_fish 3"), NodePath("../golden fish/golden_fish 4"), NodePath("../golden fish/golden_fish 5"), NodePath("../golden fish/golden_fish 6"), NodePath("../golden fish/golden_fish 7"), NodePath("../golden fish/golden_fish 8"), NodePath("../golden fish/golden_fish 9"), NodePath("../golden fish/golden_fish 10")]
 
 [node name="BaitArea" type="Area2D" parent="." unique_id=446967912 groups=["bait"]]
+unique_name_in_owner = true
 visible = false
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="BaitArea" unique_id=1279988013]

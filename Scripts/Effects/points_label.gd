@@ -5,6 +5,7 @@ class_name PointsLabel
 @onready var timer: Timer = %Timer
 var shiny_color0: Color = Color("ffd500")
 var shiny_color1: Color = Color("aeb4b8ff")
+var shiny_color2: Color = Color("ff9494")
 var tick_numbers: int = 15
 var middle_ticks: int = 6
 var up_pos: float = 1
@@ -16,8 +17,10 @@ func start(value: int, is_shiny: bool, target_size: int = 20, shiny_color: int =
 		var target_color: Color
 		if shiny_color == 0:
 			target_color = shiny_color0
-		else:
+		elif shiny_color == 1:
 			target_color = shiny_color1
+		elif shiny_color == 2:
+			target_color = shiny_color2
 		label.add_theme_color_override("default_color", target_color)
 		label.add_theme_font_size_override("normal_font_size", target_size)
 		label.z_index += 1

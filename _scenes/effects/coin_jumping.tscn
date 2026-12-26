@@ -407,7 +407,7 @@ shape = SubResource("CircleShape2D_keamy")
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_4njp1")
 sprite_frames = SubResource("SpriteFrames_1tq3v")
-animation = &"idle_blue"
+animation = &"spin_mini"
 
 [node name="coin_behaviour" type="Node2D" parent="." unique_id=433791429]
 unique_name_in_owner = true

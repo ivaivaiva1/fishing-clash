@@ -5,6 +5,7 @@ class_name Bait
 var input_action := ""
 var player: Player
 var player_name
+@onready var bait_area: Area2D = %BaitArea
 @onready var coin_spawn_area: Area2D = %coin_spawn_area
 @onready var coins_area: Area2D = %CoinsArea
 @onready var treasure_area: Area2D = %treasure_area
@@ -242,6 +243,7 @@ func _on_fishs_area_area_entered(area: Area2D) -> void:
 
 
 func _on_check_coins_timer_timeout() -> void:
+	check_clouds()
 	if bait_state == "treasure": return
 	var overlap_areas:= coins_area.get_overlapping_areas()
 	var overlap_coins: Array[Node]
@@ -255,3 +257,16 @@ func _on_check_coins_timer_timeout() -> void:
 		if !jumping_coin.in_sea: return
 		#if jumping_coin.current_state == CoinJumping.COIN_STATE.FOLLOW: return
 		jumping_coin.start_follow(self)
+
+
+func check_clouds():
+	var overlap_areas:= bait_area.get_overlapping_areas()
+	var overlap_fishs: Array[Fish]
+	
+	for area in overlap_areas:
+		if area.is_in_group("fish"):
+			overlap_fishs.append(area.get_parent())
+	
+	for fish in overlap_fishs:
+		if fish.is_cloud:
+			fish.steal_player(player)

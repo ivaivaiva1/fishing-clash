@@ -1,6 +1,8 @@
 extends Node2D
 class_name FishSpawner
 
+@onready var steal_coin: StealCoin = %StealCoin
+
 var spawned_fish: Array[Node2D] = []
 var chest_fish: PackedScene = preload("uid://pj5f4o6fc50o")
 
@@ -73,9 +75,11 @@ func spawn_fish():
 	
 	fish_instance.move_right = move_right
 	fish_instance.global_position = Vector2(posX, posY)
+	fish_instance.fish_spawner_instance = self as FishSpawner
 	if shiny_rain: fish_instance.shiny_rain = true
 	if pingente: fish_instance.pingente_rain = true
 	if red_rain: fish_instance.red_rain = true
+	if cloud_rain: fish_instance.cloud_rain = true
 	add_child(fish_instance)
 	spawned_fish.append(fish_instance)
 
@@ -90,6 +94,11 @@ func shiny_all_fish():
 		if is_instance_valid(fish):
 			fish.make_shiny()
 
+
+func cloud_all_fish():
+	for fish in spawned_fish:
+		if is_instance_valid(fish):
+			fish.make_cloud()
 
 
 var red_rain: bool = false
@@ -133,3 +142,18 @@ func pingente_counter(delta: float):
 		pingente_timer -= delta
 		if pingente_timer <= 0:
 			pingente = false
+
+
+var cloud_rain: bool = false
+var cloud_rain_duration: float = 10
+var cloud_rain_timer: float
+func do_cloud_rain():
+	if cloud_rain: return
+	cloud_rain = true
+	cloud_rain_timer = cloud_rain_duration
+	cloud_all_fish()
+func cloud_rain_counter(delta: float):
+	if cloud_rain:
+		cloud_rain_timer -= delta
+		if cloud_rain_timer <= 0:
+			cloud_rain = false

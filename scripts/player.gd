@@ -86,16 +86,17 @@ func _physics_process(_delta: float) -> void:
 
 
 func collect_fish_anim():
-	do_blink()
+	do_blink(Color.WHITE)
 	pump_yuumy()
 	jump_yuumy()
 
 
 var blink_tween: Tween
-func do_blink():
+func do_blink(blink_color: Color):
 	if blink_tween:
 		blink_tween.kill()
 	
+	sprite.material.set_shader_parameter("flash_color", blink_color)
 	sprite.material.set_shader_parameter("flash_pct", 0.0)
 	
 	blink_tween = create_tween()
@@ -141,6 +142,33 @@ func pump_yuumy():
 		original_scale,
 		0.12
 	)
+
+
+var pump_steal: Tween
+func pump_steal_tween():
+	if pump_tween:
+		pump_tween.kill()
+	if pump_steal:
+		pump_steal.kill()
+	
+	var original_scale := Vector2(2, 2)
+	sprite.scale = original_scale
+	
+	pump_steal = create_tween()
+	pump_steal.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pump_steal.tween_property(
+		sprite,
+		"scale:y",
+		original_scale.y / 1.1,
+		0.08
+	)
+	pump_steal.tween_property(
+		sprite,
+		"scale",
+		original_scale,
+		0.012
+	)
+
 
 var jump_tween: Tween
 func jump_yuumy():

@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://d1yqqtu208nmx" path="res://Shaders/blink.gdshader" id="2_vu2ot"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_c3pe1"]
 [ext_resource type="Texture2D" uid="uid://k3vyhqbyr7oe" path="res://Sprites/Fish Sprites/big_fish_shiny.png" id="4_vu2ot"]
+[ext_resource type="Texture2D" uid="uid://w43m12db6uqr" path="res://Sprites/Entitys/CloudFish/nuvem_feia.png" id="5_2ncq5"]
 [ext_resource type="PackedScene" uid="uid://5n5ruuiimy7b" path="res://_scenes/entitys/pingente.tscn" id="6_354b3"]
 [ext_resource type="Script" uid="uid://3ere2y01j8w4" path="res://Scripts/Effects/bubble_destroyer.gd" id="6_ctx04"]
 
@@ -159,6 +160,14 @@ sprite_frames = SubResource("SpriteFrames_jrlim")
 animation = &"shiny"
 autoplay = "default"
 flip_h = true
+
+[node name="CloudSprite" type="Sprite2D" parent="." unique_id=243945389]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+position = Vector2(-4, -5)
+scale = Vector2(2.365, 2.365)
+texture = ExtResource("5_2ncq5")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1186832392 groups=["fish"]]
 visible = false

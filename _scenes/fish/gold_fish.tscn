@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dgxpd2sca0c1o" path="res://Sprites/Fish Sprites/gold_fish_shiny2.png" id="3_wqbv3"]
 [ext_resource type="PackedScene" uid="uid://5n5ruuiimy7b" path="res://_scenes/entitys/pingente.tscn" id="5_8783r"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="6_kgg0y"]
+[ext_resource type="Texture2D" uid="uid://w43m12db6uqr" path="res://Sprites/Entitys/CloudFish/nuvem_feia.png" id="7_rqlcc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_oc0xf"]
 shader = ExtResource("2_ktlce")
@@ -158,6 +159,14 @@ sprite_frames = SubResource("SpriteFrames_4gy1e")
 animation = &"shiny"
 autoplay = "default"
 flip_h = true
+
+[node name="CloudSprite" type="Sprite2D" parent="." unique_id=471055496]
+unique_name_in_owner = true
+visible = false
+z_index = 100
+position = Vector2(-1, -2.9999998)
+scale = Vector2(1.19, 1.19)
+texture = ExtResource("7_rqlcc")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=654270335 groups=["fish"]]
 

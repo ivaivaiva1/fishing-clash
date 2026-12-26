@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://dnbfa062vaqcq"]
+
+[ext_resource type="Texture2D" uid="uid://b4cta5mi3igl2" path="res://Sprites/Entitys/Coins/all_coins.png" id="1_r2mlq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i7seq"]
+resource_local_to_scene = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qrbl"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_quqew"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pu88f"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehyfb"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsixy"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0o1l7"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hsg1"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh23m"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ew3l5"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2bg3k"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2r41t"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seqe5"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t755g"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wh8kt"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo7bs"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j8au6"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgvs0"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8prjo"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhs8s"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(16, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mymo"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(32, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qra2r"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(48, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1dfd"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3s8t"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l4ao"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1yi1g"]
+atlas = ExtResource("1_r2mlq")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4joha"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qrbl")
+}],
+"loop": 0,
+"name": &"idle_blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_quqew")
+}],
+"loop": 0,
+"name": &"idle_gold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pu88f")
+}],
+"loop": 0,
+"name": &"idle_mini",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehyfb")
+}],
+"loop": 0,
+"name": &"idle_purple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsixy")
+}],
+"loop": 0,
+"name": &"idle_red",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0o1l7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hsg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eh23m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ew3l5")
+}],
+"loop": 1,
+"name": &"spin_blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2bg3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2r41t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_seqe5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t755g")
+}],
+"loop": 1,
+"name": &"spin_gold",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wh8kt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo7bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j8au6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgvs0")
+}],
+"loop": 1,
+"name": &"spin_mini",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8prjo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lhs8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mymo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qra2r")
+}],
+"loop": 1,
+"name": &"spin_purple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1dfd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3s8t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l4ao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1yi1g")
+}],
+"loop": 1,
+"name": &"spin_red",
+"speed": 5.0
+}]
+
+[node name="follower_coin" type="Node2D" unique_id=177908705]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1077270844]
+material = SubResource("ShaderMaterial_i7seq")
+scale = Vector2(1.3, 1.3)
+sprite_frames = SubResource("SpriteFrames_4joha")
+animation = &"spin_gold"
+autoplay = "spin_gold"
+speed_scale = 5.0
