@@ -10,11 +10,13 @@ enum EVENTS_LIST{
 	CHEST_FISH,
 	PINGENTE,
 	GOOD_CLOUD,
-	BAD_CLOUD
+	BAD_CLOUD,
+	ELETRONICS
 }
 
 @onready var fish_spawner: FishSpawner = %Fish_Spawner
 @onready var spawn_treasure: SpawnTreasure = %SpawnTreasure
+@onready var spawn_eletronics: SpawnEletronics = %SpawnEletronics
 @onready var cegonha_spawner: CegonhasSpawner = %CegonhaSpawner
 var banished_events: Array[int] = []
 @onready var spawn_event_counter: float = randf_range(20, 40)
@@ -53,7 +55,7 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	event_index = 1
+	event_index = 8
 	match event_index:
 		0:
 			banished_events.append(event_index)
@@ -82,6 +84,8 @@ func spawn_event():
 		7:
 			banished_events.append(event_index)
 			spawn_bad_cloud()
+		8:
+			spawn_eletronics.start()
 		null:
 			push_error("evento invalido")
 	set_event_counter(big_cooldown)

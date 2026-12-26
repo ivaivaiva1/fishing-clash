@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bcylen0ukfqwa"]
+
+[ext_resource type="PackedScene" uid="uid://dyruejh301o1y" path="res://_scenes/effects/bubble.tscn" id="1_4vwog"]
+[ext_resource type="PackedScene" uid="uid://dbhym14agoktd" path="res://_scenes/entitys/eletronic.tscn" id="3_u5rd3"]
+
+[node name="eletronic_container" type="Node2D" unique_id=1341208970]
+z_as_relative = false
+
+[node name="BubbleNORMAL22" parent="." unique_id=165428783 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(-11, 83.00001)
+scale = Vector2(1.414, 1.414)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleNORMAL23" parent="." unique_id=1296111023 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(1.0000002, 83)
+scale = Vector2(1.414, 1.414)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleNORMAL24" parent="." unique_id=1375172625 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(11.000001, 82)
+scale = Vector2(1.414, 1.414)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI2" parent="." unique_id=656842715 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(-12, 84)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI3" parent="." unique_id=1831164952 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(-1.1920929e-07, 81)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI4" parent="." unique_id=278430074 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(11, 83)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI13" parent="." unique_id=1440344777 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(-12, 83)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI14" parent="." unique_id=894547149 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(0.99999994, 81)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI15" parent="." unique_id=270508243 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(11, 83)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI16" parent="." unique_id=1832297690 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(-10.999998, 83)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI17" parent="." unique_id=2009300428 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(-5.9604645e-08, 84)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="BubbleMINI18" parent="." unique_id=964735380 instance=ExtResource("1_4vwog")]
+z_index = -30
+z_as_relative = false
+position = Vector2(11, 83)
+scale = Vector2(1.176, 1.176)
+min_speed = -50.0
+max_speed = -100.0
+
+[node name="Eletronic" parent="." unique_id=951195287 instance=ExtResource("3_u5rd3")]
+position = Vector2(0, 127)

@@ -13,18 +13,18 @@ var blink_count: int = 5
 var blink_duration: float = 0.7
 @onready var points_pos: Marker2D = %points_pos
 
-func _ready() -> void:
+func start(target_y: float) -> void:
 	blink_material = ShaderMaterial.new()
 	blink_material.shader = BLINK
 	blink_material.set_shader_parameter("flash_pct", 0.0)
-	eletronic_appear()
+	eletronic_appear(target_y)
 
 
 var spawn_tween: Tween
-func eletronic_appear():
+func eletronic_appear(target_y: float):
 	spawn_tween = create_tween()
 	
-	spawn_tween.tween_property(self, "global_position:y", 432, 14)\
+	spawn_tween.tween_property(self, "global_position:y", target_y, 14)\
 		.set_trans(Tween.TRANS_QUAD)\
 		.set_ease(Tween.EASE_OUT)
 	await spawn_tween.finished
@@ -56,7 +56,7 @@ func flash_sprite() -> void:
 				tween.tween_property(blink_material, "shader_parameter/flash_pct", 0.0, blink_duration / 5.0)
 	tween.tween_callback(sprite.hide)
 
-@export var rise_distance: float = 20
+@export var rise_distance: float = 30
 @export var rise_duration: float = 5
 func rise_up() -> void:
 	var tween = create_tween()
@@ -87,7 +87,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		if spawn_tween and spawn_tween.is_running():
 			spawn_tween.kill()
 			#zig_zag.start()
-		#if bait.bait_state != "free": return
+		if bait.bait_state != "free": return
 		bubble_popped = true
 		player = bait.player
 		pop_bubble()
