@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cvwh7tdl1kw31" path="res://Sprites/Entitys/Pingente/pingente_vermelho.png" id="1_heito"]
 [ext_resource type="Texture2D" uid="uid://dc57mbk216h87" path="res://Sprites/Entitys/Pingente/pingente_roxo.png" id="1_urb7x"]
 [ext_resource type="Script" uid="uid://biuij4cssxhov" path="res://Scripts/Entitys/pingente.gd" id="1_wg78v"]
+[ext_resource type="Shader" uid="uid://v4c28pntdd6q" path="res://Shaders/coin_in_sea.gdshader" id="2_qt3gx"]
 [ext_resource type="Shader" uid="uid://d1yqqtu208nmx" path="res://Shaders/blink.gdshader" id="2_w8ovl"]
 [ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Effects/Graksyn/24_Pixels.png" id="5_32g3h"]
 [ext_resource type="Texture2D" uid="uid://b2nnf2jeonm4c" path="res://Sprites/Entitys/Pingente/roxo_free.png" id="5_pb7jk"]
@@ -10,9 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://clml7xtlyp24i" path="res://Sprites/Effects/Graksyn/explosion.png" id="8_25q7l"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wg78v"]
-shader = ExtResource("2_w8ovl")
-shader_parameter/flash_color = Color(1, 1, 1, 1)
-shader_parameter/flash_pct = 0.0
+shader = ExtResource("2_qt3gx")
+shader_parameter/water_color = Color(0.2784314, 0.5176471, 0.9019608, 1)
+shader_parameter/tint = 0.150000007125
+shader_parameter/opacity = 0.90000004275
+shader_parameter/wave_strength = 0.0
+shader_parameter/wave_speed = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_32g3h"]
 atlas = ExtResource("1_urb7x")

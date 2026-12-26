@@ -8,6 +8,9 @@ var purple_value: int = 50
 var red_color: Color = Color("ff0000")
 var purple_color: Color = Color("5500ff")
 
+const BLINK = preload("uid://d1yqqtu208nmx")
+var blink_material: ShaderMaterial
+
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var destroy_anim: AnimatedSprite2D = %destroy_anim
 @onready var middle_pos: Marker2D = %middle_pos
@@ -19,6 +22,9 @@ var gravity: float = 5
 var gravity_force: float = 2
 
 func _ready() -> void:
+	blink_material = ShaderMaterial.new()
+	blink_material.shader = BLINK
+	blink_material.set_shader_parameter("flash_pct", 0.0)
 	sprite.material = sprite.material.duplicate()
 	destroy_anim.material = destroy_anim.material.duplicate()
 	if randf_range(0, 100) <= 50:
@@ -51,6 +57,8 @@ func blink():
 		sprite.play("red_free")
 	else:
 		sprite.play("purple_free")
+	
+	sprite.material = blink_material
 	var tween = create_tween()
 	
 	tween.parallel().tween_property(sprite.material, "shader_parameter/flash_pct", 0.9, 1.3)\
