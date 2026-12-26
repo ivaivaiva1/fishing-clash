@@ -56,6 +56,7 @@ func flash_sprite() -> void:
 				tween.tween_property(blink_material, "shader_parameter/flash_pct", 0.0, blink_duration / 5.0)
 	tween.tween_callback(sprite.hide)
 
+
 @export var rise_distance: float = 30
 @export var rise_duration: float = 5
 func rise_up() -> void:
@@ -76,7 +77,7 @@ func inchar() -> void:
 func give_points(amount: float) -> void:
 	player.add_points(amount)
 	EffectSpawner.points_label(amount, points_pos.global_position, self, true, 18, 1)
-	EffectSpawner.spawn_eletronic_pulse(sprite.global_position, 4, 0.7, self)
+	EffectSpawner.spawn_eletronic_pulse(sprite.global_position, 4, 0.5, self)
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

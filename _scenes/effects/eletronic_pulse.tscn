@@ -58,7 +58,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"default",
-"speed": 25.0
+"speed": 35.0
 }]
 
 [node name="eletronic_pulse" type="AnimatedSprite2D" unique_id=18558491]

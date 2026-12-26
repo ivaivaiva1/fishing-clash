@@ -10,12 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://bsw56ryji4eos" path="res://Sprites/Fish Sprites/blue_fish.png" id="6_xq470"]
 [ext_resource type="Texture2D" uid="uid://cd1ve8npy0abc" path="res://Sprites/Fish Sprites/blue_fish_shiny.png" id="7_5rhwt"]
 [ext_resource type="Texture2D" uid="uid://bj7iplhc0ajfs" path="res://Sprites/Fish Sprites/big_fish.png" id="7_up2ac"]
-[ext_resource type="Texture2D" uid="uid://cw54xs24pb6u0" path="res://artes joao/bau_contorno_preto.png" id="8_chrn6"]
 [ext_resource type="Texture2D" uid="uid://dgxpd2sca0c1o" path="res://Sprites/Fish Sprites/gold_fish_shiny2.png" id="8_o6hk6"]
 [ext_resource type="Script" uid="uid://ckinr2aqtxyiu" path="res://Scripts/boost_controller.gd" id="9_16gtk"]
 [ext_resource type="Texture2D" uid="uid://k3vyhqbyr7oe" path="res://Sprites/Fish Sprites/big_fish_shiny.png" id="9_usgw0"]
 [ext_resource type="Script" uid="uid://c55yb58exwhrg" path="res://Scripts/Player/bait_rotation.gd" id="10_7j41f"]
 [ext_resource type="Script" uid="uid://dt5nk2h7obhx5" path="res://Scripts/Player/magnetic_behaviour.gd" id="11_5nkbj"]
+[ext_resource type="Texture2D" uid="uid://bxyjj7tsw64wx" path="res://Sprites/Entitys/treasure.png" id="13_opc6d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f1ej7"]
 shader = ExtResource("3_yu7fc")
@@ -363,15 +363,15 @@ shader = ExtResource("3_yu7fc")
 shader_parameter/amplitude = 0.0
 shader_parameter/speed = 1.234000058615
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
-atlas = ExtResource("8_chrn6")
-region = Rect2(16, 0, 16, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdqiu"]
+atlas = ExtResource("13_opc6d")
+region = Rect2(16, 32, 16, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jej6c"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wnwbv")
+"texture": SubResource("AtlasTexture_qdqiu")
 }],
 "loop": 0,
 "name": &"default",
