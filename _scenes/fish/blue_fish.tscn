@@ -190,6 +190,9 @@ unique_name_in_owner = true
 visible = false
 position = Vector2(3.6375675, 7.9588394)
 
+[node name="Sprite" parent="Pingente" index="0" unique_id=1334405200]
+animation = &"purple"
+
 [node name="sea_zigzag" type="Node2D" parent="." unique_id=190586582]
 script = ExtResource("6_m3obu")
 zigzag_time = 0.6

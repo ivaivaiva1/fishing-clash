@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc57mbk216h87"
-path="res://.godot/imported/pingente_roxo.png-126ab7aa619b82935949060dc0b1a1fa.ctex"
+uid="uid://cvwh7tdl1kw31"
+path="res://.godot/imported/pingente_vermelho.png-e5661a47870f7b6516459d960c9c65de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/Pingente/pingente_roxo.png"
-dest_files=["res://.godot/imported/pingente_roxo.png-126ab7aa619b82935949060dc0b1a1fa.ctex"]
+source_file="res://Sprites/Entitys/Pingente/pingente_vermelho.png"
+dest_files=["res://.godot/imported/pingente_vermelho.png-e5661a47870f7b6516459d960c9c65de.ctex"]
 
 [params]
 

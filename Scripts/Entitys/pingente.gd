@@ -4,6 +4,10 @@ class_name Pingente
 var actual_value: int
 var red_value: int = 20
 var purple_value: int = 50
+
+var red_color: Color = Color("ff0000")
+var purple_color: Color = Color("5500ff")
+
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var destroy_anim: AnimatedSprite2D = %destroy_anim
 @onready var middle_pos: Marker2D = %middle_pos
@@ -16,12 +20,15 @@ var gravity_force: float = 2
 
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
-	if randf_range(0, 100) <= 30:
+	destroy_anim.material = destroy_anim.material.duplicate()
+	if randf_range(0, 100) <= 50:
 		sprite.play("purple")
 		actual_value = purple_value
+		destroy_anim.material.set_shader_parameter("flash_color", purple_color)
 	else:
 		sprite.play("red")
 		actual_value = red_value
+		destroy_anim.material.set_shader_parameter("flash_color", red_color)
 
 
 func start(bait: Bait, fish_speed: float):
@@ -40,6 +47,10 @@ func _physics_process(delta: float) -> void:
 
 
 func blink():
+	if actual_value == red_value:
+		sprite.play("red_free")
+	else:
+		sprite.play("purple_free")
 	var tween = create_tween()
 	
 	tween.parallel().tween_property(sprite.material, "shader_parameter/flash_pct", 0.9, 1.3)\
