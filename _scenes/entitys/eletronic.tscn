@@ -45,7 +45,6 @@ debug_color = Color(0.697773, 0.49397373, 0, 0.41960785)
 
 [node name="bubble" type="Sprite2D" parent="." unique_id=1047352690]
 unique_name_in_owner = true
-visible = false
 modulate = Color(1, 1, 1, 0.54901963)
 z_index = 250
 material = SubResource("ShaderMaterial_na8xm")
