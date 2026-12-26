@@ -7,6 +7,7 @@ var player: Player
 var player_name
 @onready var coin_spawn_area: Area2D = %coin_spawn_area
 @onready var coins_area: Area2D = %CoinsArea
+@onready var treasure_area: Area2D = %treasure_area
 @onready var bait_sprite: Sprite2D = %BaitSprite
 @export var coin_scene: PackedScene 
 @export var coin_jumping_scene: PackedScene 
@@ -76,8 +77,10 @@ func _physics_process(delta):
 
 
 func check_sell_fish(delta: float):
+	var sell_distance: float = 30
+	if bait_state == "treasure": sell_distance -= 15
 	if sell_fish_timer <= 0:
-		if abs(global_position.y - player.global_position.y) < 30:
+		if abs(global_position.y - player.global_position.y) < sell_distance:
 			if bait_fishs.caught_fishs.is_empty(): return
 			var cooldown_modifier: float = bait_fishs.caught_fishs.size() * sell_fish_modifier_per_caught
 			sell_fish_timer = sell_fish_cooldown - cooldown_modifier
@@ -86,30 +89,11 @@ func check_sell_fish(delta: float):
 		sell_fish_timer -= delta
 
 
-func get_treasure(treasure_peso: float, treasure_points: float) -> void:
-	bait_state = "treasure"
-	peso += treasure_peso
-	points += treasure_points
-	if(player_name == "player1"):
-		GlobalVars.player1_peso = peso
+func get_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny: bool = false) -> void:
+	if fish_name == "treasure":
+		bait_state = "treasure"
 	else:
-		GlobalVars.player2_peso = peso
-	
-	bait_fishs.update_fishs("treasure")
-
-
-func get_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny: bool) -> void:
-	bait_state = "catch"
-	peso += fish_peso 
-	if player_name == "player1":
-		GlobalVars.player1_peso = peso
-	elif player_name == "player2":
-		GlobalVars.player2_peso = peso
-	elif player_name == "player3":
-		GlobalVars.player3_peso = peso
-	elif player_name == "player4":
-		GlobalVars.player4_peso = peso
-	
+		bait_state = "catch"
 	bait_fishs.add_fish(fish_name, fish_peso, fish_points, is_shiny)
 
 

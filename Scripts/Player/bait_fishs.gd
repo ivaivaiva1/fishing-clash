@@ -30,16 +30,14 @@ var has_red_fishs = 0
 var has_golden_fishs = 0
 
 
-func _ready() -> void:
-	setup_fish_areas()
-
-
 func start(new_bait: Bait) -> void:
 	bait = new_bait
+	setup_fish_areas()
+	setup_treasure_area()
 
 
 func setup_fish_areas() -> void:
-	for fish in blue_fish_list + red_fish_list + golden_fish_list + [treasure_sprite]:
+	for fish in blue_fish_list + red_fish_list + golden_fish_list:
 		for area in fish.find_children("*", "Area2D", false, false):
 			area.add_to_group("fish_on_bait")
 		
@@ -55,7 +53,21 @@ func sync_hitbox(fish: AnimatedSprite2D) -> void:
 			shape.set_deferred("disabled", disabled)
 
 
+func setup_treasure_area() -> void:
+	bait.treasure_area.add_to_group("treasure_on_bait")
+	var sync := sync_hitbox_treasure.bind(bait.treasure_sprite)
+	bait.treasure_sprite.visibility_changed.connect(sync)
+	sync.call() 
+
+
+func sync_hitbox_treasure(treasure: AnimatedSprite2D) -> void:
+	var disabled := not treasure.is_visible_in_tree()
+	for shape in bait.treasure_area.find_children("*", "CollisionShape2D", false, false):
+		shape.set_deferred("disabled", disabled)
+
+
 func add_fish(fish_name: String, fish_peso: float, fish_points: float, is_shiny: bool = false) -> void:
+	bait.peso += fish_peso
 	var fish_sprite = update_fishs(fish_name, is_shiny)
 	
 	var fish_info = FishInfo.new(

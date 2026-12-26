@@ -9,7 +9,7 @@ z_as_relative = false
 [node name="BubbleNORMAL22" parent="." unique_id=165428783 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(-11, 83.00001)
+position = Vector2(-12, 155)
 scale = Vector2(1.414, 1.414)
 min_speed = -50.0
 max_speed = -100.0
@@ -17,7 +17,7 @@ max_speed = -100.0
 [node name="BubbleNORMAL23" parent="." unique_id=1296111023 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(1.0000002, 83)
+position = Vector2(2.3841858e-07, 155)
 scale = Vector2(1.414, 1.414)
 min_speed = -50.0
 max_speed = -100.0
@@ -25,7 +25,7 @@ max_speed = -100.0
 [node name="BubbleNORMAL24" parent="." unique_id=1375172625 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(11.000001, 82)
+position = Vector2(10.000001, 154)
 scale = Vector2(1.414, 1.414)
 min_speed = -50.0
 max_speed = -100.0
@@ -33,7 +33,7 @@ max_speed = -100.0
 [node name="BubbleMINI2" parent="." unique_id=656842715 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(-12, 84)
+position = Vector2(-13, 156)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -41,7 +41,7 @@ max_speed = -100.0
 [node name="BubbleMINI3" parent="." unique_id=1831164952 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(-1.1920929e-07, 81)
+position = Vector2(-1, 153)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -49,7 +49,7 @@ max_speed = -100.0
 [node name="BubbleMINI4" parent="." unique_id=278430074 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(11, 83)
+position = Vector2(10, 155)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -57,7 +57,7 @@ max_speed = -100.0
 [node name="BubbleMINI13" parent="." unique_id=1440344777 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(-12, 83)
+position = Vector2(-13, 155)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -65,7 +65,7 @@ max_speed = -100.0
 [node name="BubbleMINI14" parent="." unique_id=894547149 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(0.99999994, 81)
+position = Vector2(0, 153)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -73,7 +73,7 @@ max_speed = -100.0
 [node name="BubbleMINI15" parent="." unique_id=270508243 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(11, 83)
+position = Vector2(10, 155)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -81,7 +81,7 @@ max_speed = -100.0
 [node name="BubbleMINI16" parent="." unique_id=1832297690 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(-10.999998, 83)
+position = Vector2(-11.999998, 155)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -89,7 +89,7 @@ max_speed = -100.0
 [node name="BubbleMINI17" parent="." unique_id=2009300428 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(-5.9604645e-08, 84)
+position = Vector2(-1, 156)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0
@@ -97,7 +97,7 @@ max_speed = -100.0
 [node name="BubbleMINI18" parent="." unique_id=964735380 instance=ExtResource("1_4vwog")]
 z_index = -30
 z_as_relative = false
-position = Vector2(11, 83)
+position = Vector2(10, 155)
 scale = Vector2(1.176, 1.176)
 min_speed = -50.0
 max_speed = -100.0

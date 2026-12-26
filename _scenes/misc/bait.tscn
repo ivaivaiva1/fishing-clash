@@ -378,6 +378,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1tq3v"]
+size = Vector2(14.977591, 17.180178)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3v2ag"]
 size = Vector2(10.912278, 2.0125682)
 
@@ -1384,13 +1387,22 @@ visible = false
 z_index = -15
 material = SubResource("ShaderMaterial_oprun")
 position = Vector2(-1, 8.000002)
-rotation = -0.007167816
-scale = Vector2(2.27, 2.27)
+rotation = -0.0071678166
+scale = Vector2(2.2699997, 2.2699997)
 sprite_frames = SubResource("SpriteFrames_jej6c")
 autoplay = "default"
 
+[node name="treasure_area" type="Area2D" parent="treasure_sprite" unique_id=643584810]
+unique_name_in_owner = true
+modulate = Color(0.1333332, 0, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="treasure_sprite/treasure_area" unique_id=1952681824]
+position = Vector2(-0.44051754, -0.2202599)
+shape = SubResource("RectangleShape2D_1tq3v")
+
 [node name="coin_spawn_area" type="Area2D" parent="treasure_sprite" unique_id=1670330344]
 unique_name_in_owner = true
+modulate = Color(1, 0, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="treasure_sprite/coin_spawn_area" unique_id=78758781]
 position = Vector2(0.06856692, -1.748589)

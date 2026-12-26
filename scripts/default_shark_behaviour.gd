@@ -134,28 +134,24 @@ func _on_body_area_area_entered(area: Area2D) -> void:
 		bubble.destroy_bubble()
 		SfxManager.play_sfx(SoundsList.get_random_bubble())
 	
-	#if(area.is_in_group("bait")):
-		#var bait: Bait = area.get_parent()
-		#if !bait.bait_fishs.caught_fishs.is_empty():
-			#var is_blood: int = 0
-			#if bait.bait_state == "treasure":
-				#is_blood = 2
-			#elif is_shiny:
-				#is_blood = 1
-			#eat_fish(is_blood)
-			#bait.reset()
+	if(area.is_in_group("treasure_on_bait")):
+		var bait: Bait = area.get_parent().get_parent()
+		if bait != null: clean_bait(bait)
 	
 	if(area.is_in_group("fish_on_bait")):
 		var bait: Bait = area.get_parent().get_parent().get_parent()
-		if bait == null: return
-		if !bait.bait_fishs.caught_fishs.is_empty():
-			var is_blood: int = 0
-			if bait.bait_state == "treasure":
-				is_blood = 2
-			elif is_shiny:
-				is_blood = 1
-			eat_fish(is_blood)
-			bait.reset()
+		if bait != null: clean_bait(bait)
+
+
+func clean_bait(bait: Bait):
+	if !bait.bait_fishs.caught_fishs.is_empty():
+		var is_blood: int = 0
+		if bait.bait_state == "treasure":
+			is_blood = 2
+		elif is_shiny:
+			is_blood = 1
+		eat_fish(is_blood)
+		bait.reset()
 
 
 
@@ -192,7 +188,7 @@ func spawn_blood(is_blood: int):
 
 
 func check_area(area: Area2D):
-	if(area.is_in_group("fish_on_bait")):
+	if area.is_in_group("fish_on_bait") or area.is_in_group("treasure_on_bait"):
 		start_attack()
 
 

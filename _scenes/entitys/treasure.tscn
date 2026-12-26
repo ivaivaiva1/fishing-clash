@@ -38,6 +38,7 @@ shape = SubResource("CircleShape2D_sm2ty")
 debug_color = Color(0.697773, 0.49397373, 0, 0.41960785)
 
 [node name="treasure_sprite" type="Sprite2D" parent="." unique_id=1668223515]
+unique_name_in_owner = true
 z_index = 99
 material = SubResource("ShaderMaterial_swg6f")
 position = Vector2(0, -2.394)
