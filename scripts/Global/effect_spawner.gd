@@ -2,14 +2,22 @@ extends Node
 
 var fish_spawner: Node2D
 
-var effect_scene: PackedScene = preload("uid://dymjc3rwm5np6")
-var collision_effect_scene: PackedScene = preload("uid://bg645xjsyvikf")
-var bubble_scene: PackedScene = preload("res://_scenes/effects/bubble.tscn")
-var collected_coin_scene: PackedScene = preload("res://_scenes/effects/collected_coin.tscn")
-var blood_scene: PackedScene = preload("res://_scenes/effects/blood.tscn")
-var points_label_scene: PackedScene = preload("res://_scenes/effects/points_label.tscn")
+const effect_scene: PackedScene = preload("uid://dymjc3rwm5np6")
+const collision_effect_scene: PackedScene = preload("uid://bg645xjsyvikf")
+const bubble_scene: PackedScene = preload("res://_scenes/effects/bubble.tscn")
+const collected_coin_scene: PackedScene = preload("res://_scenes/effects/collected_coin.tscn")
+const blood_scene: PackedScene = preload("res://_scenes/effects/blood.tscn")
+const points_label_scene: PackedScene = preload("res://_scenes/effects/points_label.tscn")
+const eletronic_pulse: PackedScene = preload("res://_scenes/effects/eletronic_pulse.tscn")
 
-
+func spawn_eletronic_pulse(target_pos: Vector2, target_scale: float, target_transparency: float = 1, target_parent: Node2D = null):
+	var effect = eletronic_pulse.instantiate()
+	if target_parent == null: target_parent = get_tree().current_scene
+	target_parent.add_child(effect)
+	effect.global_position = target_pos
+	effect.scale = Vector2(target_scale, target_scale)
+	var default_effect = effect as DefaultEffect
+	default_effect.start(target_transparency)
 
 
 func spawn_blood(shark: Shark, is_blood: int, target_pos: Vector2, flip_h: bool, flip_v: bool):

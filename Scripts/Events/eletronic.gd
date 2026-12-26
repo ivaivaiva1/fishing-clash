@@ -76,6 +76,7 @@ func inchar() -> void:
 func give_points(amount: float) -> void:
 	player.add_points(amount)
 	EffectSpawner.points_label(amount, points_pos.global_position, self, true, 18, 1)
+	EffectSpawner.spawn_eletronic_pulse(sprite.global_position, 4, 0.7, self)
 
 
 func _on_area_2d_area_entered(area: Area2D) -> void:

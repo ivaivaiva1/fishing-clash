@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dqsxh62q6wipv" path="res://Sprites/Entitys/Eletronics/tv preta e branco recortada.png" id="3_bbych"]
 [ext_resource type="Shader" uid="uid://v4c28pntdd6q" path="res://Shaders/coin_in_sea.gdshader" id="3_na8xm"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_6cqmt"]
+[ext_resource type="PackedScene" uid="uid://bmv6vrm3g68uc" path="res://_scenes/effects/eletronic_pulse.tscn" id="5_rvxty"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sm2ty"]
 radius = 32.050472
@@ -29,6 +30,11 @@ shader_parameter/wave_speed = 0.0
 position = Vector2(0, 14.295)
 script = ExtResource("1_bbych")
 
+[node name="eletronic_pulse" parent="." unique_id=18558491 instance=ExtResource("5_rvxty")]
+position = Vector2(0, -2.394001)
+scale = Vector2(4, 4)
+frame_progress = 0.0
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1929635131]
 visible = false
 
@@ -39,6 +45,7 @@ debug_color = Color(0.697773, 0.49397373, 0, 0.41960785)
 
 [node name="bubble" type="Sprite2D" parent="." unique_id=1047352690]
 unique_name_in_owner = true
+visible = false
 modulate = Color(1, 1, 1, 0.54901963)
 z_index = 250
 material = SubResource("ShaderMaterial_na8xm")

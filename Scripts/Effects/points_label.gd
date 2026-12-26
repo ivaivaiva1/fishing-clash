@@ -4,7 +4,7 @@ class_name PointsLabel
 @onready var label: RichTextLabel = %Label
 @onready var timer: Timer = %Timer
 var shiny_color0: Color = Color("ffd500")
-var shiny_color1: Color = Color("969b9e")
+var shiny_color1: Color = Color("aeb4b8ff")
 var tick_numbers: int = 15
 var middle_ticks: int = 6
 var up_pos: float = 1
