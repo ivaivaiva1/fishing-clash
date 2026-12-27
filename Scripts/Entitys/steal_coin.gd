@@ -43,10 +43,13 @@ func follow_fish(coin: Node2D, fish: Fish, duration: float):
 		var target = fish_ref.get_ref()
 		if target:
 			coin.global_position = start_pos.lerp(target.global_position, t)
+		else:
+			coin.queue_free()
 	
 	var tween := coin.create_tween()
 	tween.tween_method(follow, 0.0, 1.0, duration).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.tween_callback(coin_arrived.bind(fish, coin))
+
 
 func coin_arrived(fish: Fish, coin: Node2D):
 	fish.pump_steal_tween()

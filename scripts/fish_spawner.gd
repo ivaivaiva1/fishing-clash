@@ -26,6 +26,7 @@ func _process(delta):
 	red_rain_counter(delta)
 	shiny_rain_counter(delta)
 	pingente_counter(delta)
+	cloud_rain_counter(delta)
 	spawn_fish_counter(delta)
 
 
@@ -95,10 +96,10 @@ func shiny_all_fish():
 			fish.make_shiny()
 
 
-func cloud_all_fish():
+func cloud_all_fish(condition: bool):
 	for fish in spawned_fish:
 		if is_instance_valid(fish):
-			fish.make_cloud()
+			fish.make_cloud(condition)
 
 
 var red_rain: bool = false
@@ -145,15 +146,16 @@ func pingente_counter(delta: float):
 
 
 var cloud_rain: bool = false
-var cloud_rain_duration: float = 10
+var cloud_rain_duration: float = 30
 var cloud_rain_timer: float
 func do_cloud_rain():
 	if cloud_rain: return
 	cloud_rain = true
 	cloud_rain_timer = cloud_rain_duration
-	cloud_all_fish()
+	cloud_all_fish(true)
 func cloud_rain_counter(delta: float):
 	if cloud_rain:
 		cloud_rain_timer -= delta
 		if cloud_rain_timer <= 0:
 			cloud_rain = false
+			cloud_all_fish(false)

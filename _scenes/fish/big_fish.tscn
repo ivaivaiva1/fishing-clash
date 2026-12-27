@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://k3vyhqbyr7oe" path="res://Sprites/Fish Sprites/big_fish_shiny.png" id="4_vu2ot"]
 [ext_resource type="Texture2D" uid="uid://w43m12db6uqr" path="res://Sprites/Entitys/CloudFish/nuvem_feia.png" id="5_2ncq5"]
 [ext_resource type="PackedScene" uid="uid://5n5ruuiimy7b" path="res://_scenes/entitys/pingente.tscn" id="6_354b3"]
+[ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Effects/Graksyn/24_Pixels.png" id="6_a3gj1"]
 [ext_resource type="Script" uid="uid://3ere2y01j8w4" path="res://Scripts/Effects/bubble_destroyer.gd" id="6_ctx04"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j2pq6"]
@@ -139,6 +140,85 @@ animations = [{
 "speed": 10.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gmrc"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(0, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk4im"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(22, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht18a"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(44, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wljns"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(88, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb52q"]
+atlas = ExtResource("6_a3gj1")
+region = Rect2(96, 216, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jol6m"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(0, 0, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykcdy"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(44, 0, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35woc"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(66, 0, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5sag"]
+atlas = ExtResource("5_2ncq5")
+region = Rect2(88, 0, 22, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ibrl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gmrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nk4im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ht18a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wljns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb52q")
+}],
+"loop": 0,
+"name": &"hide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb52q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jol6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykcdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35woc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5sag")
+}],
+"loop": 0,
+"name": &"show",
+"speed": 5.0
+}]
+
 [node name="big_fish" type="CharacterBody2D" unique_id=759476320]
 z_index = 3
 script = ExtResource("1_5lic5")
@@ -161,13 +241,13 @@ animation = &"shiny"
 autoplay = "default"
 flip_h = true
 
-[node name="CloudSprite" type="Sprite2D" parent="." unique_id=243945389]
+[node name="CloudSprite" type="AnimatedSprite2D" parent="." unique_id=957827587]
 unique_name_in_owner = true
-visible = false
 z_index = 100
-position = Vector2(-4, -5)
-scale = Vector2(2.365, 2.365)
-texture = ExtResource("5_2ncq5")
+position = Vector2(-3, -5)
+scale = Vector2(2.42, 2.42)
+sprite_frames = SubResource("SpriteFrames_4ibrl")
+animation = &"show"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1186832392 groups=["fish"]]
 visible = false

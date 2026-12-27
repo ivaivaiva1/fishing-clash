@@ -44,7 +44,8 @@ func make_empty():
 func att_money_label(value: int):
 	if money_label == null:
 		money_label = %money_label
-	money_label.text = "$" + format_money(value)
+	#money_label.text = "$" + format_money(value)
+	money_label.text = format_money(value)
 
 
 func att_points_label(value: int):
@@ -59,7 +60,8 @@ func format_money(value: int) -> String:
 	var result := ""
 	
 	while s.length() > 3:
-		result = "." + s.right(3) + result
+		#result = "." + s.right(3) + result
+		result = s.right(3) + result
 		s = s.left(s.length() - 3)
 	
 	return s + result

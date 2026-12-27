@@ -13,7 +13,7 @@ var cloud_original_scale: Vector2
 @export var do_bubble: bool = true
 var move_right: bool = true
 @onready var sprite: AnimatedSprite2D = %AnimatedSprite2D
-@onready var cloud_sprite: Sprite2D = %CloudSprite
+@onready var cloud_sprite: AnimatedSprite2D = %CloudSprite
 @onready var right_effectPos: Marker2D = %right_effectPos
 @onready var left_effectPos: Marker2D = %left_effectPos
 @onready var pingente: Pingente = %Pingente
@@ -31,7 +31,7 @@ var is_cloud: bool = false
 func _ready():
 	if !pescavel: return
 	sprite.material = sprite.material.duplicate()
-	cloud_original_scale = scale
+	cloud_original_scale = cloud_sprite.scale
 	
 	if shiny_rain:
 		make_shiny(true)
@@ -48,7 +48,7 @@ func _ready():
 	
 	
 	if cloud_rain:
-		make_cloud(true)
+		make_cloud(true, true)
 	
 	
 	if(!move_right):
@@ -142,14 +142,40 @@ func make_shiny(is_borning: bool = false):
 	sprite.play("shiny")
 
 
-func make_cloud(is_borning: bool = false):
-	is_cloud = true
-	pescavel = false
+func make_cloud(condition: bool, is_borning: bool = false):
+	if condition:
+		is_cloud = true
+		pescavel = false
+		if is_borning:
+			cloud_sprite.frame = 4
+			sprite.hide()
+		else:
+			cloud_sprite.play("show")
+			await get_tree().create_timer(0.6).timeout
+			hide_sprite()
+
+	else:
+		is_cloud = false
+		pescavel = true
+		cloud_sprite.play("hide")
+		sprite.show()
+
+
+var hide_sprite_tween: Tween
+func hide_sprite():
+	if hide_sprite_tween:
+		hide_sprite_tween.kill()
+	
+	hide_sprite_tween = create_tween()
+	hide_sprite_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	hide_sprite_tween.tween_property(
+		sprite,
+		"scale",
+		Vector2.ZERO,
+		1
+	)
+	await hide_sprite_tween.finished
 	sprite.hide()
-	cloud_sprite.show()
-	#if is_borning:
-		#sprite.play("shiny")
-		#return
 
 
 func do_blink():

@@ -13,7 +13,6 @@ func _ready() -> void:
 
 func get_collision():
 	do_blink()
-	#do_squash()
 	pump_animation.play("pump_1")
 	ScreenShake.do_screen_shake(3, 0.3)
 
@@ -22,6 +21,7 @@ func do_blink():
 	if blink_tween and blink_tween.is_running():
 		blink_tween.kill()
 	
+	sprite.material.set_shader_parameter("flash_color", Color.WHITE)
 	_set_flash(1.0)
 	
 	blink_tween = create_tween()

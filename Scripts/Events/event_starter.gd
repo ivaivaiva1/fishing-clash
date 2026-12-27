@@ -22,6 +22,7 @@ enum EVENTS_LIST{
 var banished_events: Array[int] = []
 @onready var spawn_event_counter: float = randf_range(20, 40)
 var last_event_is_checked: bool = false
+var events_spawned: int = 0
 @onready var game_fps: Label = %game_fps
 
 
@@ -56,7 +57,9 @@ func spawn_event():
 			sort_number = false
 	
 	var big_cooldown: bool = true
-	event_index = 9
+	if events_spawned == 0: event_index = 9
+	events_spawned += 1
+	
 	match event_index:
 		0:
 			banished_events.append(event_index)
