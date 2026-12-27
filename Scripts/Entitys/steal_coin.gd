@@ -10,14 +10,14 @@ func do_steal(player: Player, fish: Fish):
 	var points: int
 	var target_anim: String
 	
-	if randf() < 0.1:
-		points = 10
-		target_scale = 1.35
-		target_anim = "spin_blue"
+	if randf() < 0.5:
+		points = 50
+		target_scale = 1.10
+		target_anim = "spin_purple"
 	else:
-		points = 5
-		target_scale = 1.13
-		target_anim = "spin_gold"
+		points = 20
+		target_scale = 1.3
+		target_anim = "spin_red"
 	
 	player.pump_steal_tween()
 	player.do_blink(player_blink_color)

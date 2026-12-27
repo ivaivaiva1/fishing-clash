@@ -38,7 +38,7 @@ func _ready() -> void:
 		idle_anim = "idle_purple"
 		spin_anim = "spin_purple"
 		points = jumping_coin.purple_value
-		jumping_coin.scale = Vector2(0.11, 0.11)
+		jumping_coin.scale = Vector2(1.11, 1.11)
 		jumping_coin.max_velocity = randf_range(55/1.2, 55*1.2)
 		coin_color = purple_color
 	elif randf_range(0, 100) < jumping_coin.red_chance:

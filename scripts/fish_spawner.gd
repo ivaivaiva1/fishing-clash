@@ -12,9 +12,12 @@ var chest_fish: PackedScene = preload("uid://pj5f4o6fc50o")
 var big_fish_rate: int
 var red_fish_rate: int
 var shrimp_fish_rate: int
-var spawn_pos_y: Array[float] = [205.0, 500.0]
+var spawn_pos_y: Array[float] = [205.0, 522.0]
 var spawn_cooldown: float
 @onready var spawn_timer: float
+var fishs_on_left: int = 0
+var fishs_on_right: int = 0
+
 
 
 func _ready():
@@ -34,8 +37,12 @@ func spawn_fish_counter(delta: float):
 	if(spawn_timer > 0):
 		spawn_timer -= delta
 	else:
-		if red_rain: spawn_timer = randf_range((spawn_cooldown/3.5) * 0.84, (spawn_cooldown/3.5) * 0.16)
-		else: spawn_timer = randf_range(spawn_cooldown * 0.84, spawn_cooldown * 0.16)
+		if red_rain: 
+			spawn_timer = randf_range((spawn_cooldown/3.5) * 0.84, (spawn_cooldown/3.5) * 0.16)
+		elif cloud_rain:
+			spawn_timer = randf_range((spawn_cooldown/2) * 0.84, (spawn_cooldown/2) * 0.16)
+		else: 
+			spawn_timer = randf_range(spawn_cooldown * 0.84, spawn_cooldown * 0.16)
 		spawn_fish()
 
 
@@ -50,15 +57,15 @@ func spawn_fish():
 	var posX
 	var move_right
 	if(randi() % 2 == 0):
-		posX = -100
+		posX = -30
 		move_right = true
 	else:
-		posX = 600
+		posX = 570
 		move_right = false
 	
 	
 	var maxY = spawn_pos_y[1]
-	if(is_big_fish): maxY = 460
+	if(is_big_fish): maxY = 517.0
 	var posY = randf_range(spawn_pos_y[0], maxY)
 	
 	
