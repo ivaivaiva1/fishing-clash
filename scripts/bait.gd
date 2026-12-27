@@ -23,6 +23,8 @@ var sell_fish_cooldown: float = 0.15
 var sell_fish_modifier_per_caught: float = 0.001
 var sell_fish_timer: float = 0
 
+signal steal_coin(player: Player, target: Node2D)
+
 
 func _ready() -> void:
 	player = get_parent()
@@ -31,6 +33,9 @@ func _ready() -> void:
 	bait_fishs.start(self)
 	treasure_sprite.material = treasure_sprite.material.duplicate()
 	bait_sprite.material = bait_sprite.material.duplicate()
+	
+	var steal_coin_instance = get_tree().get_first_node_in_group("steal_coin")
+	steal_coin.connect(steal_coin_instance.do_steal)
 
 
 const SWIM_FORCE = 500.0
@@ -260,13 +265,21 @@ func _on_check_coins_timer_timeout() -> void:
 
 
 func check_clouds():
+	if player.game_manager.FishSpawner_intance.cloud_rain == false: return
 	var overlap_areas:= bait_area.get_overlapping_areas()
 	var overlap_fishs: Array[Fish]
+	var overlap_sharks: Array[Shark]
 	
 	for area in overlap_areas:
 		if area.is_in_group("fish"):
 			overlap_fishs.append(area.get_parent())
+		if area.is_in_group("cloud_shark"):
+			overlap_sharks.append(area.get_parent())
 	
 	for fish in overlap_fishs:
 		if fish.is_cloud:
-			fish.steal_player(player)
+			steal_coin.emit(player, fish)
+	
+	for shark in overlap_sharks:
+		if shark.is_cloud:
+			steal_coin.emit(player, shark)

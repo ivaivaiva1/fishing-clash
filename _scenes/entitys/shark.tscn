@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://ci6nr1yv30juf" path="res://Sprites/Fish Sprites/Sharks/shark.png" id="2_po4rd"]
 [ext_resource type="Script" uid="uid://dgqkcp4w43rxy" path="res://Scripts/Effects/sea_zigzag.gd" id="4_tviky"]
 [ext_resource type="Texture2D" uid="uid://bs61yujx1wgaw" path="res://Sprites/Fish Sprites/Sharks/shark_shiny2.png" id="4_ujamc"]
+[ext_resource type="Texture2D" uid="uid://w43m12db6uqr" path="res://Sprites/Entitys/CloudFish/nuvem_feia.png" id="6_l4xki"]
+[ext_resource type="Texture2D" uid="uid://l85evopm8f7a" path="res://Sprites/Effects/Graksyn/24_Pixels.png" id="7_amf7d"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m5x1b"]
 shader = ExtResource("2_d6m34")
@@ -383,6 +385,97 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_po4rd"]
 size = Vector2(562, 52)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6gmrc"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(0, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nk4im"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(22, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht18a"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(44, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wljns"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(88, 17, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fb52q"]
+atlas = ExtResource("7_amf7d")
+region = Rect2(96, 216, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jol6m"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(0, 0, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ykcdy"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(44, 0, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_35woc"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(66, 0, 22, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5sag"]
+atlas = ExtResource("6_l4xki")
+region = Rect2(88, 0, 22, 17)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fd4sx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6gmrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nk4im")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ht18a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wljns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb52q")
+}],
+"loop": 0,
+"name": &"hide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb52q")
+}],
+"loop": 0,
+"name": &"reset",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fb52q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jol6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ykcdy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_35woc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5sag")
+}],
+"loop": 0,
+"name": &"show",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1jmul"]
+radius = 32.0
+height = 104.0
+
 [node name="shark" type="CharacterBody2D" unique_id=1898177955 groups=["shark"]]
 z_index = -30
 motion_mode = 1
@@ -441,5 +534,88 @@ zigzag_distance = 3.0
 zigzag_time = 1.5
 is_horizontal = false
 is_fish = true
+
+[node name="clouds_container" type="Node2D" parent="." unique_id=1500800848]
+unique_name_in_owner = true
+
+[node name="CloudSprite" type="AnimatedSprite2D" parent="clouds_container" unique_id=1162046600]
+z_index = 100
+position = Vector2(-37, -12)
+scale = Vector2(2.42, 2.42)
+sprite_frames = SubResource("SpriteFrames_fd4sx")
+animation = &"reset"
+autoplay = "reset"
+
+[node name="CloudSprite2" type="AnimatedSprite2D" parent="clouds_container" unique_id=2108296334]
+z_index = 100
+position = Vector2(-35, 11)
+scale = Vector2(2.42, 2.42)
+sprite_frames = SubResource("SpriteFrames_fd4sx")
+animation = &"reset"
+autoplay = "reset"
+
+[node name="CloudSprite3" type="AnimatedSprite2D" parent="clouds_container" unique_id=498067992]
+z_index = 100
+position = Vector2(-2.999998, -14)
+scale = Vector2(2.42, 2.42)
+sprite_frames = SubResource("SpriteFrames_fd4sx")
+animation = &"reset"
+autoplay = "reset"
+
+[node name="CloudSprite4" type="AnimatedSprite2D" parent="clouds_container" unique_id=1577874126]
+z_index = 100
+position = Vector2(6, 13)
+scale = Vector2(2.42, 2.42)
+sprite_frames = SubResource("SpriteFrames_fd4sx")
+animation = &"reset"
+autoplay = "reset"
+
+[node name="CloudSprite5" type="AnimatedSprite2D" parent="clouds_container" unique_id=1265720068]
+z_index = 100
+position = Vector2(29, -3)
+scale = Vector2(2.42, 2.42)
+sprite_frames = SubResource("SpriteFrames_fd4sx")
+animation = &"reset"
+autoplay = "reset"
+
+[node name="cloud_area" type="Area2D" parent="." unique_id=668129539 groups=["cloud_shark"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cloud_area" unique_id=339784135]
+position = Vector2(-7, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1jmul")
+
+[node name="cloud_area2" type="Area2D" parent="." unique_id=774261585 groups=["cloud_shark"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cloud_area2" unique_id=1959812448]
+position = Vector2(-7, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1jmul")
+
+[node name="cloud_area3" type="Area2D" parent="." unique_id=468192751 groups=["cloud_shark"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cloud_area3" unique_id=1133230878]
+position = Vector2(-7, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1jmul")
+
+[node name="cloud_area4" type="Area2D" parent="." unique_id=1297504192 groups=["cloud_shark"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cloud_area4" unique_id=311409274]
+position = Vector2(-7, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1jmul")
+
+[node name="cloud_area5" type="Area2D" parent="." unique_id=1359101357 groups=["cloud_shark"]]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cloud_area5" unique_id=1685845923]
+position = Vector2(-7, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1jmul")
 
 [connection signal="area_entered" from="body_area" to="." method="_on_body_area_area_entered"]

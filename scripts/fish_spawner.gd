@@ -17,7 +17,7 @@ var spawn_cooldown: float
 @onready var spawn_timer: float
 var fishs_on_left: int = 0
 var fishs_on_right: int = 0
-
+@onready var shark_instance: Shark = %shark
 
 
 func _ready():
@@ -83,7 +83,6 @@ func spawn_fish():
 	
 	fish_instance.move_right = move_right
 	fish_instance.global_position = Vector2(posX, posY)
-	fish_instance.fish_spawner_instance = self as FishSpawner
 	if shiny_rain: fish_instance.shiny_rain = true
 	if pingente: fish_instance.pingente_rain = true
 	if red_rain: fish_instance.red_rain = true
@@ -104,6 +103,7 @@ func shiny_all_fish():
 
 
 func cloud_all_fish(condition: bool):
+	shark_instance.do_cloud(condition)
 	for fish in spawned_fish:
 		if is_instance_valid(fish):
 			fish.make_cloud(condition)

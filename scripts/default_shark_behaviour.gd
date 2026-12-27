@@ -17,6 +17,10 @@ var dir: int = 1
 var is_shiny: bool = false
 var shiny_chance: float = 10
 
+@onready var clouds_container: Node2D = %clouds_container
+var cloud_sprites: Array[AnimatedSprite2D]
+var is_cloud: bool = false
+
 func _ready() -> void:
 	sprite.material = sprite.material.duplicate()
 	if randf() < (shiny_chance / 100.0):
@@ -28,6 +32,9 @@ func _ready() -> void:
 		rest_duration = 15
 		attack_duration = 5
 		target_speed = shark_speed
+	var little_clouds:= clouds_container.get_children()
+	for cloud in little_clouds:
+		cloud_sprites.append(cloud as AnimatedSprite2D)
 
 
 func _process(delta: float) -> void:
@@ -67,7 +74,6 @@ func find_fish():
 		check_area(area)
 
 
-
 func start_attack():
 	attack_timer = attack_duration
 	shark_state = SHARK_STATE.ATTACK
@@ -75,6 +81,7 @@ func start_attack():
 		sprite.play("attack_shiny")
 		return
 	sprite.play("attack")
+
 
 var attack_timer: float
 var attack_duration: float = 10
@@ -94,6 +101,7 @@ func start_rest():
 		sprite.play("resting_shiny")
 		return
 	sprite.play("resting")
+
 
 var rest_timer: float
 var rest_duration: float = 8
@@ -185,11 +193,13 @@ func spawn_blood(is_blood: int):
 	EffectSpawner.spawn_blood(self, is_blood, blood_pos, sprite.flip_h, sprite.flip_v)
 
 
-
-
 func check_area(area: Area2D):
-	if area.is_in_group("fish_on_bait") or area.is_in_group("treasure_on_bait"):
-		start_attack()
+	if !is_cloud:
+		if area.is_in_group("fish_on_bait") or area.is_in_group("treasure_on_bait"):
+			start_attack()
+	else:
+		if area.is_in_group("bait"):
+			start_attack()
 
 
 var lerp_force : float = 2
@@ -293,6 +303,42 @@ func do_blink():
 		0.08
 	)
 
+
+func do_cloud(condition: bool):
+	if condition:
+		print(cloud_sprites)
+		is_cloud = true
+		for cloud_sprite in cloud_sprites:
+			print("toca animacao porra")
+			cloud_sprite.play("show")
+	else:
+		is_cloud = false
+		for cloud_sprite in cloud_sprites:
+			cloud_sprite.play("hide")
+
+
+var pump_steal: Tween
+func pump_steal_tween():
+	if pump_steal:
+		pump_steal.kill()
+	print("tamo aq galera")
+	
+	clouds_container.scale = Vector2(1, 1)
+	
+	pump_steal = create_tween()
+	pump_steal.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	pump_steal.tween_property(
+		clouds_container,
+		"scale",
+		Vector2(1, 1) * 1.2,
+		0.08
+	)
+	pump_steal.tween_property(
+		clouds_container,
+		"scale",
+		Vector2(1, 1),
+		0.012
+	)
 
 
 enum SHARK_STATE{

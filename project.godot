@@ -33,12 +33,11 @@ MusicManager="*uid://brvro50hbiy4u"
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=1366
+window/size/viewport_height=768
 window/size/mode=3
 window/stretch/mode="canvas_items"
-window/stretch/scale=2.0
-window/stretch/scale_mode="integer"
+window/stretch/scale=1.5
 
 [global_group]
 
@@ -49,6 +48,8 @@ fish=""
 bubble=""
 player_boat=""
 bait_coins=""
+cloud_shark=""
+steal_coin=""
 
 [input]
 

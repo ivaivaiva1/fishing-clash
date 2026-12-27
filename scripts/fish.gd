@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name Fish
 
-var fish_spawner_instance: FishSpawner
-
 @export var fish_name: String
 @export var speed: float
 var cloud_original_scale: Vector2
@@ -272,7 +270,3 @@ func pump_steal_tween():
 		cloud_original_scale,
 		0.012
 	)
-
-
-func steal_player(player: Player):
-	fish_spawner_instance.steal_coin.do_steal(player, self)
